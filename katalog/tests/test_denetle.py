@@ -92,6 +92,62 @@ def ucret_bilinmiyor(v):  # ucret'e bilinmiyor eklenmedi
     v["yamalar"][0]["ucret"] = "bilinmiyor"
 
 
+# --- Şema 2: kurulum ---
+GECERLI_KURULUM = {
+    "tur": "zip", "izin_tarihi": "2026-11-10",
+    "dosya": {"url": "https://dosya.turkceyama.invalid/ornek-ekip-a/gece-kalesi-tr-1.0.zip",
+              "sha256": "a" * 64, "boyut": 1234},
+    "hedef": {"kok": "oyun_klasoru", "alt_klasor": "Data/Localization", "kontrol_dosyasi": "bin/oyun.exe"},
+}
+
+
+def v2(v):
+    v["sema_surumu"] = 2
+    ekip = next(e for e in v["ekipler"] if e["id"] == v["yamalar"][0]["ekip_id"])
+    ekip["izin_durumu"] = "izin_verdi"
+    v["yamalar"][0]["kurulum"] = copy.deepcopy(GECERLI_KURULUM)
+
+
+def k(f):  # v2 + bozma
+    def g(v):
+        v2(v)
+        f(v["yamalar"][0]["kurulum"], v)
+    return g
+
+
+def exe_bilgi(v):  # GEÇERLİ: exe türü yalnızca bilgi
+    v2(v)
+    v["yamalar"][0]["kurulum"] = {"tur": "exe", "izin_tarihi": "2026-11-10"}
+
+
+V2_VAKALAR = [
+    ("kurulum ama sema_surumu 1", k(lambda ku, v: v.update(sema_surumu=1)), "KURULUM"),
+    ("kurulum ama ekip izin vermemiş", k(lambda ku, v: [e.update(izin_durumu="bilgilendirildi") for e in v["ekipler"]]), "KURULUM"),
+    ("izinsiz alan adı (şema)", k(lambda ku, v: ku["dosya"].update(url="https://kotu.com/a.zip")), "ŞEMA"),
+    ("http adres (şema)", k(lambda ku, v: ku["dosya"].update(url="http://dosya.turkceyama.invalid/a.zip")), "ŞEMA"),
+    ("adreste sorgu (şema)", k(lambda ku, v: ku["dosya"].update(url="https://dosya.turkceyama.invalid/a.zip?x=1")), "ŞEMA"),
+    ("adreste .. (şema)", k(lambda ku, v: ku["dosya"].update(url="https://dosya.turkceyama.invalid/x/../a.zip")), "ŞEMA"),
+    ("alan adı kandırma (şema)", k(lambda ku, v: ku["dosya"].update(url="https://dosya.turkceyama.invalid.kotu.com/a.zip")), "ŞEMA"),
+    ("adres .zip değil", k(lambda ku, v: ku["dosya"].update(url="https://dosya.turkceyama.invalid/a.exe")), "KURULUM"),
+    ("sha256 büyük harf (şema)", k(lambda ku, v: ku["dosya"].update(sha256="A" * 64)), "ŞEMA"),
+    ("sha256 kısa (şema)", k(lambda ku, v: ku["dosya"].update(sha256="a" * 63)), "ŞEMA"),
+    ("boyut 0 (şema)", k(lambda ku, v: ku["dosya"].update(boyut=0)), "ŞEMA"),
+    ("boyut > 2 GB (şema)", k(lambda ku, v: ku["dosya"].update(boyut=2147483649)), "ŞEMA"),
+    ("zip ama dosya yok (şema)", k(lambda ku, v: ku.pop("dosya")), "ŞEMA"),
+    ("exe ama dosya var (şema)", k(lambda ku, v: ku.update(tur="exe")), "ŞEMA"),
+    ("hedef ..'lı (şema)", k(lambda ku, v: ku["hedef"].update(alt_klasor="../Windows")), "ŞEMA"),
+    ("hedef mutlak yol (şema)", k(lambda ku, v: ku["hedef"].update(alt_klasor="C:/Windows")), "ŞEMA"),
+    ("hedef / ile başlar (şema)", k(lambda ku, v: ku["hedef"].update(alt_klasor="/Data")), "ŞEMA"),
+    ("hedef ters eğik çizgi (şema)", k(lambda ku, v: ku["hedef"].update(alt_klasor="Data\\x")), "ŞEMA"),
+    ("hedef sonu nokta (şema)", k(lambda ku, v: ku["hedef"].update(alt_klasor="Data.")), "ŞEMA"),
+    ("hedef ayrılmış ad", k(lambda ku, v: ku["hedef"].update(alt_klasor="Data/NUL.txt")), "KURULUM"),
+    ("kontrol_dosyasi yok (şema)", k(lambda ku, v: ku["hedef"].pop("kontrol_dosyasi")), "ŞEMA"),
+    ("izinsiz uzantı listesi değeri (şema)", k(lambda ku, v: ku.update(izinli_uzantilar=[".txt"])), "ŞEMA"),
+    ("izin_tarihi gelecekte", k(lambda ku, v: ku.update(izin_tarihi="2027-01-01")), "TARİH"),
+    ("bilinmeyen alan (şema)", k(lambda ku, v: ku.update(komut="calistir.bat")), "ŞEMA"),
+    ("sema_surumu 3 (şema)", lambda v: v.update(sema_surumu=3), "ŞEMA"),
+]
+
 VAKALAR = [
     ("yöntem geçersiz değer (şema)", yontem_saçma, "ŞEMA"),
     ("ucret=bilinmiyor kabul edilmemeli (şema)", ucret_bilinmiyor, "ŞEMA"),
@@ -117,8 +173,15 @@ print("temiz örnek: geçti; ornek:true gerçek katalogda: reddedildi")
 h, _ = denetle(kopya(bilinmeyen_yontem_ve_tarih), sema, ornek_izin=True, bugun=BUGUN)
 assert not h, h
 print("yontem=bilinmiyor + guncelleme_tarihi yok: kabul edildi")
+h, _ = denetle(kopya(lambda v: v.update(sema_surumu=2)), sema, ornek_izin=True, bugun=BUGUN)
+assert not h, h
+h, _ = denetle(kopya(v2), sema, ornek_izin=True, bugun=BUGUN)
+assert not h, h
+h, _ = denetle(kopya(exe_bilgi), sema, ornek_izin=True, bugun=BUGUN)
+assert not h, h
+print("şema 2: kurulumsuz, zip kurulumlu ve exe bilgili katalog kabul edildi")
 kacan = 0
-for ad, f, onek in VAKALAR:
+for ad, f, onek in VAKALAR + V2_VAKALAR:
     h, _ = denetle(kopya(f), sema, ornek_izin=True, bugun=BUGUN)
     ok = any(x.startswith(onek) for x in h)
     kacan += not ok

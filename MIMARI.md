@@ -6,6 +6,8 @@ Tarih: 2026-11-16 · Dayanak: `PLAN_V1.md` (adım 3) · Okuyucu: 8–12. adımla
 
 > **Not — katalog şeması (adım 8'de düzeltildi, 2026-11-16):** Bölüm 3 artık `katalog\katalog.schema.json`'a göre. Önceki taslaktan farklar: kök alan `guncelleme_tarihi` → `katalog_tarihi`; kökte isteğe bağlı `ornek: bool` var; `Ekip.izin_durumu` dört değerli (`bilgilendirilmedi` eklendi); `Yama.steam_build_id` metin değil **sayı** (`u64`), bu yüzden `YukluOyun.build_id`, `YamaKarti.beklenen_build/mevcut_build` de sayı; `Oyun.epic_id` yalnızca Epic `AppName` (bu yüzden `YukluOyun.epic_kimlikleri` → tek `epic_id`, `CatalogNamespace`/`CatalogItemId` taşınmaz); `exe_adlari` ve `Yama.uyarilar` katalogda isteğe bağlı (`Option<Vec>`); linkler yalnızca `https`. Şema ile bu belge çelişirse **şema kazanır**. Kod: `uygulama\src-tauri\src\tipler.rs` + `uygulama\src\api\tipler.ts`.
 
+> **Not — şema 2 (K1, 2026-11-17):** `sema_surumu` 1 veya 2. Şema 2 yamaya isteğe bağlı `kurulum` alanı ekler (tek tıkla kur/kaldır). Sözleşme ve akışlar `KURMA_PLANI.md`'de; kurallar `katalog\SEMA_NOTLARI.md`'de. Uygulama tarafı (tipler, `dogrulama.rs`, `kurulum/` modülü) K2–K7 adımlarında yapılır; aşağıdaki bölüm 3 ve 7'deki şema 2 satırları o adımların hedefidir.
+
 ---
 
 ## 1) Klasör yapısı
@@ -101,8 +103,16 @@ Ekip         { id, ad, site: Option, discord: Option, iletisim: Option,
 Yama         { id, oyun_id, ekip_id, ucret: "ucretsiz" | "ucretli" | "erken_erisim_ucretli",
                fiyat_notu: Option, yontem: "makine" | "elle" | "karisik" | "bilinmiyor",
                oyun_surumu: Option, steam_build_id: Option<u64>, yama_surumu: Option,
-               link, guncelleme_tarihi: Option<String> (sitede yazmıyorsa yok), son_kontrol_tarihi, uyarilar: Option<Vec<String>> }
+               link, guncelleme_tarihi: Option<String> (sitede yazmıyorsa yok), son_kontrol_tarihi, uyarilar: Option<Vec<String>>,
+               kurulum: Option<Kurulum> }                       // şema 2
+Kurulum      { tur: "zip" | "exe" | "mod_yukleyici", izin_tarihi: String,
+               dosya: Option<KurulumDosyasi>, hedef: Option<KurulumHedefi>,
+               izinli_uzantilar: Option<Vec<String>>, notlar: Option<Vec<String>> }
+KurulumDosyasi { url: String, sha256: String, boyut: u64 }
+KurulumHedefi  { kok: "oyun_klasoru", alt_klasor: Option<String>, kontrol_dosyasi: String,
+                 zip_ic_kok: Option<String> }
 ```
+Kurulabilirlik: `kurulum.tur == "zip"` **ve** `Ekip.izin_durumu == "izin_verdi"`; değilse kart yalnızca link gösterir.
 `izin_durumu = "istemiyor"` olan ekibin yamaları eşleştirmede **atlanır**.
 
 **Uygulama tipleri:**
@@ -211,6 +221,7 @@ Günlük: `tauri-plugin-log`, uygulama günlük klasörüne; yalnızca yerel, d�
 6. **Ağ:** Yalnızca katalog adresine (ve adım 14'te sürüm kontrolüne) HTTPS ile gidilir. Kişisel bilgi, oyun listesi veya kullanım verisi gönderilmez.
 7. **Katalog verisi güvenilmez sayılır:** Metinler arayüzde düz metin gösterilir (HTML olarak yorumlanmaz); linkler 4. maddedeki denetimden geçer.
 8. **Sıkı CSP:** Pencere yalnızca programın kendi dosyalarını yükler; uzak betik/sayfa yok.
+9. **Şema 2 kurulum istisnası (K3–K7):** Madde 1'in "oyun klasörüne yazılmaz" kuralı yalnızca kullanıcının "Kur" / "Kaldır" düğmesiyle başlattığı, `KURMA_PLANI.md` bölüm 3–4'e uyan işlemler için gevşer: yalnızca izinli alan adından indirme, SHA-256 doğrulaması, zip içi yol denetimi, önce yedek, yönetici izni yok, hiçbir dosya çalıştırılmaz. Arayüz yalnızca `yama_id` + `oyun_kimlik` gönderir; yol/adres/özet Rust'ta katalogdan okunur.
 
 ---
 

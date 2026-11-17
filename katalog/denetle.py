@@ -13,6 +13,27 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 KLASOR = Path(__file__).resolve().parent
+# Windows'a ayrılmış dosya adları (uzantılı hâlleri de: "nul.txt")
+AYRILMIS = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
+
+
+def kurulum_denetle(y, ekip, sema_surumu, bugun, hatalar):
+    """Şema 2 'kurulum' alanının kayıtlar arası kuralları."""
+    k, yid = y["kurulum"], y["id"]
+    if sema_surumu < 2:
+        hatalar.append(f"KURULUM yama '{yid}': kurulum alanı için sema_surumu 2 olmalı")
+    if ekip and ekip["izin_durumu"] != "izin_verdi":
+        hatalar.append(f"KURULUM yama '{yid}': ekip '{ekip['id']}' izin vermemiş (izin_durumu={ekip['izin_durumu']})")
+    if date.fromisoformat(k["izin_tarihi"]) > bugun:
+        hatalar.append(f"TARİH yama '{yid}': izin_tarihi gelecekte")
+    for alan, yol in (k.get("hedef") or {}).items():
+        if alan == "kok":
+            continue
+        for parca in yol.split("/"):
+            if parca.split(".")[0].lower() in AYRILMIS:
+                hatalar.append(f"KURULUM yama '{yid}': hedef.{alan} Windows'a ayrılmış ad içeriyor ('{parca}')")
+    if "dosya" in k and not k["dosya"]["url"].lower().endswith(".zip"):
+        hatalar.append(f"KURULUM yama '{yid}': zip kurulumunun adresi .zip ile bitmeli")
 
 
 def denetle(veri, sema, ornek_izin=False, bugun=None):
@@ -58,7 +79,7 @@ def denetle(veri, sema, ornek_izin=False, bugun=None):
     if veri.get("ornek") and not ornek_izin:
         hatalar.append('ÖRNEK: gerçek katalogda "ornek": true olmamalı')
 
-    ciftler = {}
+    ciftler, adresler = {}, {}
     for y in yamalar:
         yid = y["id"]
         oyun, ekip = oyun_by.get(y["oyun_id"]), ekip_by.get(y["ekip_id"])
@@ -79,6 +100,13 @@ def denetle(veri, sema, ornek_izin=False, bugun=None):
         for ad, t in (("guncelleme_tarihi", g), ("son_kontrol_tarihi", s)):
             if t is not None and t > bugun:
                 hatalar.append(f"TARİH yama '{yid}': {ad} ({t}) gelecekte")
+        if "kurulum" in y:
+            kurulum_denetle(y, ekip, veri["sema_surumu"], bugun, hatalar)
+            if "dosya" in y["kurulum"]:
+                u = y["kurulum"]["dosya"]["url"]
+                if u in adresler:
+                    hatalar.append(f"TEKRAR dosya adresi hem '{adresler[u]}' hem '{yid}' yamasında")
+                adresler[u] = yid
         if "steam_build_id" in y and oyun is not None and "steam_appid" not in oyun:
             hatalar.append(f"STEAM yama '{yid}': steam_build_id var ama oyunun steam_appid'si yok")
     for (o, e), idler in ciftler.items():

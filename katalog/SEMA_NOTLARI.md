@@ -1,7 +1,21 @@
 # Katalog şeması — notlar
 
 Dosyalar: `katalog.schema.json` (kurallar), `katalog.ornek.json` (3 oyunluk uydurma deneme verisi, `"ornek": true`).
-Şema standardı: JSON Schema 2020-12. Şema sürümü: **1**.
+Şema standardı: JSON Schema 2020-12. Şema sürümü: **1 ve 2** (`sema_surumu`: 1 | 2).
+
+## Şema 2: `kurulum` alanı (2026-11-17)
+
+Yamaya isteğe bağlı `kurulum` nesnesi eklendi (tek tıkla kur; ayrıntı `KURMA_PLANI.md`). **Yalnızca ekleme:** her v1 dosyası aynen geçerli; `katalog.json` hâlâ 1 (henüz kurulumlu yama yok).
+- `tur`: `zip` (program kurar) | `exe` | `mod_yukleyici` (yalnızca bilgi, link verilir). `izin_tarihi` zorunlu (ekibin izin kanıtı).
+- `zip` ise `dosya` + `hedef` zorunlu; diğer türlerde `dosya`, `hedef`, `izinli_uzantilar` yazılamaz.
+- `dosya.url`: yalnızca `https`, **izinli alan adı** (şemada `izinli_dosya_adresi`; şu an yer tutucu `dosya.turkceyama.invalid`). Port, kullanıcı adı, `?`, `#`, `..` yok. Bu liste programdaki sabit listeyle aynı tutulur; katalog listeyi genişletemez.
+- `dosya.sha256`: 64 küçük onaltılık karakter. `dosya.boyut`: 1 bayt – 2 GB.
+- `hedef`: `kok` = `oyun_klasoru`; `kontrol_dosyasi` zorunlu; `alt_klasor`, `zip_ic_kok` isteğe bağlı. Hepsi `goreli_yol`: `/` ile ayrılır; mutlak yol, `C:`, `\`, `.`/`..` parçası, sonu nokta/boşluk yasak.
+- `izinli_uzantilar`: normalde reddedilen `.exe .dll .bat .cmd .ps1 .vbs .scr`'den bilinçli izin verilenler.
+
+`denetle.py` ek kuralları: `kurulum` varsa `sema_surumu` 2 olmalı · ekip `izin_verdi` olmalı · `izin_tarihi` gelecekte olamaz · hedef yollarda Windows'a ayrılmış ad (`CON`, `NUL`, `COM1`…) olamaz · zip adresi `.zip` ile bitmeli · aynı dosya adresi iki yamada olamaz.
+
+Neden `sema_surumu` 2 (ekleme olduğu hâlde): eski program (v0.2) v2 dosyayı okuyabiliyor (serde bilinmeyen alanı yok sayar), yalnızca "programı güncelleyin" uyarısı gösterip linklerle devam eder. Kurulumlu yama yayımlanınca dosya 2 yapılır; böylece eski sürüm kullanıcıları güncellemeye yönlendirilir. Not: bu, aşağıdaki "eklemede 1 kalır" kuralına bilinçli bir istisnadır; uygulamadaki `dogrulama.rs` `TANINAN_SEMA` K2 adımında 2 yapılacak.
 
 ## Neden bu yapı
 

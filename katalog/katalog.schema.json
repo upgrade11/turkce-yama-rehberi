@@ -1,18 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Türkçe Yama Rehberi kataloğu",
-  "description": "katalog.json dosyasının yapısı. Şema sürümü 1. Kayıtlar üç düz listede durur (oyunlar, ekipler, yamalar); yamalar oyun ve ekibe id ile bağlanır.",
+  "description": "katalog.json dosyasının yapısı. Şema sürümü 1 ve 2 (2 = yamada isteğe bağlı 'kurulum' alanı; 1 dosyaları aynen geçerli). Kayıtlar üç düz listede durur (oyunlar, ekipler, yamalar); yamalar oyun ve ekibe id ile bağlanır.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sema_surumu", "katalog_tarihi", "oyunlar", "ekipler", "yamalar"],
+  "required": [
+    "sema_surumu",
+    "katalog_tarihi",
+    "oyunlar",
+    "ekipler",
+    "yamalar"
+  ],
   "properties": {
     "$schema": {
       "description": "Düzenleyicilerin otomatik tamamlama yapabilmesi için şema yolu. Program bunu okumaz.",
       "type": "string"
     },
     "sema_surumu": {
-      "description": "Bu dosyanın uyduğu şema sürümü. Yapı geriye uyumsuz değişirse artırılır (SEMA_NOTLARI.md).",
-      "const": 1
+      "description": "Bu dosyanın uyduğu şema sürümü. 1: yalnızca link. 2: yamalarda 'kurulum' alanı olabilir. 'kurulum' kullanan dosya 2 olmalı (denetle.py). Bkz. SEMA_NOTLARI.md.",
+      "enum": [
+        1,
+        2
+      ]
     },
     "katalog_tarihi": {
       "description": "Dosyanın son düzenlendiği gün.",
@@ -24,18 +33,23 @@
     },
     "oyunlar": {
       "type": "array",
-      "items": { "$ref": "#/$defs/oyun" }
+      "items": {
+        "$ref": "#/$defs/oyun"
+      }
     },
     "ekipler": {
       "type": "array",
-      "items": { "$ref": "#/$defs/ekip" }
+      "items": {
+        "$ref": "#/$defs/ekip"
+      }
     },
     "yamalar": {
       "type": "array",
-      "items": { "$ref": "#/$defs/yama" }
+      "items": {
+        "$ref": "#/$defs/yama"
+      }
     }
   },
-
   "$defs": {
     "kimlik": {
       "description": "Küçük harf, rakam ve tire. Örn. 'baldurs-gate-3'. Bir kez verildikten sonra değiştirilmez.",
@@ -62,20 +76,44 @@
       "minLength": 1,
       "pattern": "\\S"
     },
-
     "oyun": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "ad", "resmi_turkce"],
+      "required": [
+        "id",
+        "ad",
+        "resmi_turkce"
+      ],
       "anyOf": [
-        { "required": ["steam_appid"] },
-        { "required": ["epic_id"] },
-        { "required": ["gog_id"] },
-        { "required": ["exe_adlari"] }
+        {
+          "required": [
+            "steam_appid"
+          ]
+        },
+        {
+          "required": [
+            "epic_id"
+          ]
+        },
+        {
+          "required": [
+            "gog_id"
+          ]
+        },
+        {
+          "required": [
+            "exe_adlari"
+          ]
+        }
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/kimlik" },
-        "ad": { "$ref": "#/$defs/dolu_yazi", "maxLength": 150 },
+        "id": {
+          "$ref": "#/$defs/kimlik"
+        },
+        "ad": {
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 150
+        },
         "steam_appid": {
           "description": "Steam oyun numarası (appmanifest_<appid>.acf).",
           "type": "integer",
@@ -110,24 +148,46 @@
         }
       }
     },
-
     "ekip": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "ad", "izin_durumu"],
+      "required": [
+        "id",
+        "ad",
+        "izin_durumu"
+      ],
       "anyOf": [
-        { "required": ["site"] },
-        { "required": ["discord"] }
+        {
+          "required": [
+            "site"
+          ]
+        },
+        {
+          "required": [
+            "discord"
+          ]
+        }
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/kimlik" },
-        "ad": { "$ref": "#/$defs/dolu_yazi", "maxLength": 100 },
-        "site": { "$ref": "#/$defs/link" },
+        "id": {
+          "$ref": "#/$defs/kimlik"
+        },
+        "ad": {
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 100
+        },
+        "site": {
+          "$ref": "#/$defs/link"
+        },
         "discord": {
           "description": "Discord davet linki.",
           "allOf": [
-            { "$ref": "#/$defs/link" },
-            { "pattern": "^https://(discord\\.gg|discord\\.com/invite)/[A-Za-z0-9-]+/?$" }
+            {
+              "$ref": "#/$defs/link"
+            },
+            {
+              "pattern": "^https://(discord\\.gg|discord\\.com/invite)/[A-Za-z0-9-]+/?$"
+            }
           ]
         },
         "iletisim": {
@@ -137,7 +197,12 @@
         },
         "izin_durumu": {
           "description": "bilgilendirilmedi: henüz mesaj atılmadı. bilgilendirildi: mesaj atıldı, cevap yok. izin_verdi: açıkça onayladı. istemiyor: gösterilmek istemiyor (yamaları katalogdan çıkarılmalı).",
-          "enum": ["bilgilendirilmedi", "bilgilendirildi", "izin_verdi", "istemiyor"]
+          "enum": [
+            "bilgilendirilmedi",
+            "bilgilendirildi",
+            "izin_verdi",
+            "istemiyor"
+          ]
         },
         "not": {
           "description": "İç not, programda gösterilmez.",
@@ -146,13 +211,17 @@
         }
       }
     },
-
     "yama": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "oyun_id", "ekip_id", "ucret", "yontem",
-        "link", "son_kontrol_tarihi"
+        "id",
+        "oyun_id",
+        "ekip_id",
+        "ucret",
+        "yontem",
+        "link",
+        "son_kontrol_tarihi"
       ],
       "properties": {
         "id": {
@@ -161,10 +230,18 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$",
           "maxLength": 162
         },
-        "oyun_id": { "$ref": "#/$defs/kimlik" },
-        "ekip_id": { "$ref": "#/$defs/kimlik" },
+        "oyun_id": {
+          "$ref": "#/$defs/kimlik"
+        },
+        "ekip_id": {
+          "$ref": "#/$defs/kimlik"
+        },
         "ucret": {
-          "enum": ["ucretsiz", "ucretli", "erken_erisim_ucretli"]
+          "enum": [
+            "ucretsiz",
+            "ucretli",
+            "erken_erisim_ucretli"
+          ]
         },
         "fiyat_notu": {
           "description": "Örn. '249,9 TL' ya da 'Patreon, aylık 50 TL'. Ücretli yamalarda zorunlu.",
@@ -173,7 +250,12 @@
         },
         "yontem": {
           "description": "Çeviri yöntemi. 'bilinmiyor': ekip sitesinde yazmıyor (uydurulmaz).",
-          "enum": ["makine", "elle", "karisik", "bilinmiyor"]
+          "enum": [
+            "makine",
+            "elle",
+            "karisik",
+            "bilinmiyor"
+          ]
         },
         "oyun_surumu": {
           "description": "Yamanın uyumlu olduğu oyun sürümü, ekibin yazdığı gibi (örn. '1.16', 'v4.1.1.4767').",
@@ -205,14 +287,175 @@
           "description": "Kullanıcıya gösterilecek kısa uyarılar, örn. 'Çevrimiçi mod kapanır'.",
           "type": "array",
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/dolu_yazi", "maxLength": 200 }
+          "items": {
+            "$ref": "#/$defs/dolu_yazi",
+            "maxLength": 200
+          }
+        },
+        "kurulum": {
+          "$ref": "#/$defs/kurulum"
         }
       },
       "if": {
-        "properties": { "ucret": { "enum": ["ucretli", "erken_erisim_ucretli"] } }
+        "properties": {
+          "ucret": {
+            "enum": [
+              "ucretli",
+              "erken_erisim_ucretli"
+            ]
+          }
+        }
       },
       "then": {
-        "required": ["fiyat_notu"]
+        "required": [
+          "fiyat_notu"
+        ]
+      }
+    },
+    "goreli_yol": {
+      "description": "Oyun klasörüne göre göreli yol, '/' ile ayrılır. Mutlak yol, sürücü harfi, '', '.' ve '..' parçası, sonu nokta/boşlukla biten parça yasak. Windows'a ayrılmış adlar (CON, NUL…) denetle.py'de.",
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?!.*(^|/)\\.{1,2}(/|$))(?!.*[. ](/|$))[^/\\\\:*?\"<>|\\x00-\\x1f]+(/[^/\\\\:*?\"<>|\\x00-\\x1f]+)*$"
+    },
+    "izinli_dosya_adresi": {
+      "description": "Yama dosyasının adresi. Yalnızca https ve izinli alan adları (programdaki sabit listeyle AYNI tutulmalı; liste değişirse program da güncellenir). Port, kullanıcı adı, sorgu (?) ve '#' yok. 'dosya.turkceyama.invalid' yer tutucudur: gerçek alan adı belli olunca değiştirilecek.",
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^https://(dosya\\.turkceyama\\.invalid)/(?!.*(^|/)\\.{1,2}(/|$))[A-Za-z0-9._~-]+(/[A-Za-z0-9._~-]+)*$"
+    },
+    "kurulum": {
+      "description": "Programın içinden kurulum (şema 2). Yalnızca ekip barındırma/kurma izni verdiyse yazılır; izin geri çekilirse alan silinir. Bkz. KURMA_PLANI.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tur",
+        "izin_tarihi"
+      ],
+      "properties": {
+        "tur": {
+          "description": "zip: program kurar. exe / mod_yukleyici: yalnızca bilgi, program link verir.",
+          "enum": [
+            "zip",
+            "exe",
+            "mod_yukleyici"
+          ]
+        },
+        "izin_tarihi": {
+          "description": "Ekibin izin verdiği gün (kanıt).",
+          "$ref": "#/$defs/tarih"
+        },
+        "dosya": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "sha256",
+            "boyut"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/$defs/izinli_dosya_adresi"
+            },
+            "sha256": {
+              "description": "Dosyanın SHA-256 özeti, 64 küçük onaltılık karakter.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "boyut": {
+              "description": "Bayt. İndirmede üst sınır olarak da kullanılır. En fazla 2 GB.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483648
+            }
+          }
+        },
+        "hedef": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kok",
+            "kontrol_dosyasi"
+          ],
+          "properties": {
+            "kok": {
+              "description": "v1'de tek değer: oyunun kurulu olduğu klasör.",
+              "const": "oyun_klasoru"
+            },
+            "alt_klasor": {
+              "description": "Dosyaların kopyalanacağı alt klasör.",
+              "$ref": "#/$defs/goreli_yol"
+            },
+            "kontrol_dosyasi": {
+              "description": "Oyun klasöründe bulunması gereken dosya (yanlış klasöre kurmayı önler).",
+              "$ref": "#/$defs/goreli_yol"
+            },
+            "zip_ic_kok": {
+              "description": "Zip içinde yalnızca bu klasörün içeriği kopyalanır.",
+              "$ref": "#/$defs/goreli_yol"
+            }
+          }
+        },
+        "izinli_uzantilar": {
+          "description": "Normalde reddedilen uzantılara bilinçli izin.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              ".exe",
+              ".dll",
+              ".bat",
+              ".cmd",
+              ".ps1",
+              ".vbs",
+              ".scr"
+            ]
+          }
+        },
+        "notlar": {
+          "description": "Kurulum onayında gösterilecek kısa notlar.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/dolu_yazi",
+            "maxLength": 200
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "tur": {
+            "const": "zip"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "dosya",
+          "hedef"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "dosya"
+              ]
+            },
+            {
+              "required": [
+                "hedef"
+              ]
+            },
+            {
+              "required": [
+                "izinli_uzantilar"
+              ]
+            }
+          ]
+        }
       }
     }
   }
