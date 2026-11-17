@@ -115,7 +115,11 @@ def main(argv):
     for h in hatalar:
         print(f"HATA   {h}")
     print(f"{yol.name}: {len(hatalar)} hata, {len(uyarilar)} uyarı")
-    return 1 if hatalar else 0
+    kod = 1 if hatalar else 0
+    if "--steam-dil" in argv:  # isteğe bağlı, internet ister
+        import steam_dil
+        kod = max(kod, steam_dil.main([str(yol)]))
+    return kod
 
 
 if __name__ == "__main__":

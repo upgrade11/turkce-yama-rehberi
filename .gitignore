@@ -4,3 +4,4 @@ uygulama/dist/
 __pycache__/
 .pytest_cache/
 *.log
+katalog/.steam_dil_onbellek.json

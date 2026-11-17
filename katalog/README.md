@@ -15,3 +15,6 @@ Programın her açılışta indirdiği tek dosya: `katalog.json` (oyunlar, ekipl
 - Depo kökü bu klasörün içeriği olmalı; `.github/` klasörü de kökte durur.
 
 Yayında `.github/workflows/` klasörüne geri taşınacak (taslaklar: `ci-taslak/`).
+
+- `steam_dil.py` — Steam'de resmî Türkçe var mı bakar: `python steam_dil.py katalog.json` (varsa çıkış kodu 1), tek oyun: `--appid ID`. Önbellek: `.steam_dil_onbellek.json`.
+- `python denetle.py katalog.json --steam-dil` — normal denetime Steam kontrolünü de ekler (internet ister; varsayılan denetim internetsizdir).
