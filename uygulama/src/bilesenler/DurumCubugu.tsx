@@ -1,6 +1,6 @@
 import type { MagazaDurumu, OyunlarimSonucu } from "../api/tipler";
 import { uyariYazisi } from "../mantik/durum";
-import { tarihYaz } from "./YamaKarti";
+import { tarihYaz } from "../mantik/metin";
 
 const MAGAZA = { steam: "Steam", epic: "Epic", gog: "GOG", elle: "Elle eklenen" } as const;
 
@@ -19,26 +19,23 @@ interface Props {
 export default function DurumCubugu({ sonuc, yukleniyor, yenile }: Props) {
   const kaynak = !sonuc
     ? ""
-    : sonuc.katalog_kaynagi === "internet"
-      ? "internetten"
-      : sonuc.katalog_kaynagi === "saklanan"
-        ? "kayıtlı kopya"
-        : "programla gelen";
+    : sonuc.katalog_kaynagi === "internet" ? "internetten"
+    : sonuc.katalog_kaynagi === "saklanan" ? "kayıtlı kopya" : "programla gelen";
   return (
     <footer className="durum">
       {sonuc && (
         <>
           <span>Katalog: {tarihYaz(sonuc.katalog_tarihi)}, {kaynak}</span>
           {sonuc.uyarilar.map((u) => (
-            <span key={u} className="durum-uyari">{uyariYazisi(u, sonuc.katalog_kaynagi)}</span>
+            <span key={u} className="badge b-paid">{uyariYazisi(u, sonuc.katalog_kaynagi)}</span>
           ))}
           {sonuc.magazalar.map((m) => {
             const y = magazaYazisi(m);
-            return y ? <span key={m.magaza} className={m.durum === "okunamadi" ? "durum-uyari" : "soluk"}>{y}</span> : null;
+            return y ? <span key={m.magaza} className={m.durum === "okunamadi" ? "badge b-paid" : undefined}>{y}</span> : null;
           })}
         </>
       )}
-      <button className="dugme kucuk" onClick={yenile} disabled={yukleniyor}>
+      <button className="btn btn-ghost btn-sm" onClick={yenile} disabled={yukleniyor}>
         {yukleniyor ? "Yenileniyor…" : "Yenile"}
       </button>
     </footer>

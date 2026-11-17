@@ -38,3 +38,13 @@ export async function yeni_surum_var(): Promise<YeniSurum | null> {
     return null;
   }
 }
+
+/** Steam oyununun yerel son güncelleme zamanı (Unix saniyesi); bilinmiyorsa/hata olursa null. */
+export async function steam_son_guncelleme(klasor: string, steam_appid: number): Promise<number | null> {
+  if (SAHTE_VERI) return null;
+  try {
+    return await invoke<number | null>("steam_son_guncelleme", { klasor, steamAppid: steam_appid });
+  } catch {
+    return null;
+  }
+}

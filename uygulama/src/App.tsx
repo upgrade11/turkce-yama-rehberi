@@ -1,70 +1,43 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { elle_oyun_ekle, elle_oyun_sil, link_ac, oyunlarim, katalogu_yenile, yeni_surum_var, type YeniSurum } from "./api/komutlar";
-import { surumBildirimi } from "./mantik/surum";
+import {
+  elle_oyun_ekle, elle_oyun_sil, katalogu_yenile, link_ac, oyunlarim, steam_son_guncelleme, yeni_surum_var, type YeniSurum,
+} from "./api/komutlar";
 import type { OyunEslesmesi, OyunlarimSonucu, UygulamaHatasi } from "./api/tipler";
+import AnaSayfa from "./bilesenler/AnaSayfa";
+import Detay from "./bilesenler/Detay";
 import DurumCubugu from "./bilesenler/DurumCubugu";
 import ElleEkle from "./bilesenler/ElleEkle";
 import Filtreler from "./bilesenler/Filtreler";
-import OyunListesi from "./bilesenler/OyunListesi";
-import YamaKarti from "./bilesenler/YamaKarti";
+import KomutPaleti, { type Komut } from "./bilesenler/KomutPaleti";
+import { Ikon } from "./bilesenler/ortak";
+import { HareketSaglayici, useHareket } from "./hooklar/hareket";
 import { FILTRESIZ, filtreAcik, filtrele, sirala, type FiltreAyari } from "./mantik/filtre";
+import { unixTarih } from "./mantik/metin";
+import { surumBildirimi } from "./mantik/surum";
+import { VARSAYILAN_TEMA, oyunTemasi, temaUygula } from "./mantik/tema";
 import "./stil.css";
 
 function hataYazisi(h: unknown): string {
   const e = h as Partial<UygulamaHatasi> | null;
   return e && typeof e.mesaj === "string" ? e.mesaj : "Beklenmeyen bir sorun oluştu.";
 }
-
-function Detay({ e, linkAc, cikar }: { e: OyunEslesmesi; linkAc: (u: string) => void; cikar: () => void }) {
-  const [bildirim, setBildirim] = useState(false);
-  return (
-    <section className="detay">
-      <header>
-        <h2>{e.oyun.ad}</h2>
-        <p className="soluk">
-          {e.kartlar.length > 0
-            ? `${e.kartlar.length} ekibin Türkçe yaması var. Program yama kurmaz; ekibin sayfasına yönlendirir.`
-            : e.durum === "resmi_turkce"
-              ? "Bu oyunun kendi Türkçesi var, yamaya gerek yok."
-              : e.durum === "katalogda_yok"
-                ? "Bu oyun henüz listemizde yok."
-                : "Bu oyun için bilinen bir yama yok."}
-        </p>
-      </header>
-
-      {e.kartlar.length > 0 && (
-        <div className="kartlar">
-          {e.kartlar.map((k) => (
-            <YamaKarti key={k.yama.id} kart={k} linkAc={linkAc} />
-          ))}
-        </div>
-      )}
-
-      <footer className="detay-alt">
-        <button className="baglanti" onClick={() => setBildirim(true)}>
-          Yama eksik/yanlış mı? Bildirin
-        </button>
-        {bildirim && <span className="soluk">Bildirim formu yakında eklenecek.</span>}
-        {e.oyun.magaza === "elle" && (
-          <button className="baglanti" onClick={cikar}>
-            Listeden çıkar
-          </button>
-        )}
-      </footer>
-    </section>
-  );
+function ilkSov(): number {
+  try { return sessionStorage.getItem("tarandi") ? 0 : 1; } catch { return 1; }
 }
 
-export default function App() {
+function Uygulama() {
+  const { azalt, degistir: hareketDegistir } = useHareket();
   const [sonuc, setSonuc] = useState<OyunlarimSonucu | null>(null);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState<string | null>(null);
   const [filtre, setFiltre] = useState<FiltreAyari>(FILTRESIZ);
-  const [secili, setSecili] = useState<string | null>(null);
+  const [secili, setSecili] = useState<string | null>(null); // null = ana sayfa
   const [yeniSurum, setYeniSurum] = useState<YeniSurum | null>(null);
-  useEffect(() => {
-    void yeni_surum_var().then(setYeniSurum);
-  }, []);
+  const [palet, setPalet] = useState(false);
+  const [sov, setSov] = useState(ilkSov);
+  const [oyunTarihi, setOyunTarihi] = useState<{ kimlik: string; tarih: string | null } | null>(null);
+
+  useEffect(() => { void yeni_surum_var().then(setYeniSurum); }, []);
 
   const yukle = useCallback(async (guncelle: boolean, yenileKomutu = false) => {
     setYukleniyor(true);
@@ -78,89 +51,137 @@ export default function App() {
       setYukleniyor(false);
     }
   }, []);
+  useEffect(() => { void yukle(true); }, [yukle]);
 
+  const eslesmeler = sonuc?.eslesmeler ?? [];
+  const liste = useMemo(() => sirala(filtrele(eslesmeler, filtre)), [sonuc, filtre]); // eslint-disable-line react-hooks/exhaustive-deps
+  const aktif = secili ? eslesmeler.find((e) => e.oyun.kimlik === secili) ?? null : null;
+
+  // Dinamik tema: detayda oyunun renkleri, başka yerde lale kırmızısı
+  const temaAyarla = useCallback(async (e: OyunEslesmesi | null) => {
+    if (!e || e.kartlar.length === 0) return temaUygula(VARSAYILAN_TEMA);
+    temaUygula(await oyunTemasi(e.oyun.kimlik, e.oyun.steam_appid));
+  }, []);
   useEffect(() => {
-    void yukle(true);
-  }, [yukle]);
+    void temaAyarla(aktif);
+  }, [aktif, temaAyarla]);
 
-  const liste = useMemo(() => sirala(filtrele(sonuc?.eslesmeler ?? [], filtre)), [sonuc, filtre]);
-  const aktif = liste.find((e) => e.oyun.kimlik === secili) ?? liste[0] ?? null;
+  // Zaman çizgisi için oyunun son güncellemesi (yalnızca Steam, yerel okuma); yoksa null
+  useEffect(() => {
+    if (!aktif || aktif.oyun.magaza !== "steam" || aktif.oyun.steam_appid == null) return;
+    const { kimlik, klasor, steam_appid } = aktif.oyun;
+    let iptal = false;
+    void steam_son_guncelleme(klasor, steam_appid).then((sn) => {
+      if (!iptal) setOyunTarihi({ kimlik, tarih: sn ? unixTarih(sn) : null });
+    });
+    return () => { iptal = true; };
+  }, [aktif]);
 
   async function linkAc(url: string) {
-    try {
-      await link_ac(url);
-    } catch (h) {
-      setHata(hataYazisi(h));
-    }
+    try { await link_ac(url); } catch (h) { setHata(hataYazisi(h)); }
   }
   async function ekle(klasor: string) {
     try {
       const yeni = await elle_oyun_ekle(klasor);
       await yukle(false);
       setSecili(yeni.kimlik);
-    } catch (h) {
-      setHata(hataYazisi(h));
-    }
+    } catch (h) { setHata(hataYazisi(h)); }
   }
   async function cikar(kimlik: string) {
     try {
       await elle_oyun_sil(kimlik);
+      setSecili(null);
       await yukle(false);
-    } catch (h) {
-      setHata(hataYazisi(h));
-    }
+    } catch (h) { setHata(hataYazisi(h)); }
   }
+  const tara = useCallback(async () => {
+    setSecili(null);
+    await yukle(true);
+    setSov((s) => s + 1);
+  }, [yukle]);
 
-  const yamali = liste.filter((e) => e.kartlar.length > 0).length;
+  // Ctrl+K paleti açar, Esc kapatır
+  useEffect(() => {
+    const f = (ev: KeyboardEvent) => {
+      if (ev.ctrlKey && ev.key.toLowerCase() === "k") { ev.preventDefault(); setPalet((p) => !p); }
+      else if (ev.key === "Escape") setPalet(false);
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, []);
+
+  const komutlar: Komut[] = [
+    { t: "Oyunlarım", s: "Ana sayfa", ikon: "home", calis: () => setSecili(null) },
+    { t: "Yeniden tara", s: "Bilgisayardaki oyunları bul", ikon: "scan", calis: () => void tara() },
+    { t: "Hareketi azalt", s: azalt ? "Şu an açık — kapatmak için çalıştır" : "Animasyonları kapat", ikon: "calm", calis: hareketDegistir },
+  ];
+
+  const oyunTarih = aktif && oyunTarihi?.kimlik === aktif.oyun.kimlik ? oyunTarihi.tarih : null;
 
   return (
-    <div className="uygulama">
-      <header className="ust">
-        <h1>Türkçe Yama Rehberi</h1>
-        <Filtreler ayar={filtre} degistir={setFiltre} />
+    <>
+      <div className="aurora" aria-hidden="true"><i /><i /></div>
+      <header className="top">
+        <button className="logo" onClick={() => setSecili(null)} aria-label="Türkçe Yama Rehberi, ana sayfa">
+          <span className="logo-mark"><Ikon ad="logo" stil={{ strokeWidth: 2.6 }} /></span>Türkçe Yama Rehberi
+        </button>
+        <nav className="seg" aria-label="Ana menü">
+          <button aria-current={secili === null ? "page" : undefined} onClick={() => setSecili(null)}>Oyunlarım</button>
+        </nav>
+        <div className="spacer" />
+        <button className="cmdk" onClick={() => setPalet(true)} aria-label="Komut paleti">
+          <Ikon ad="search" /><span>Oyun ara ya da komut yaz…</span><span className="kbd">Ctrl K</span>
+        </button>
         <ElleEkle ekle={ekle} />
+        <button className="btn btn-ghost calm-btn" aria-pressed={azalt} onClick={hareketDegistir} title="Hareketi azalt">
+          <Ikon ad="calm" /><span className="sr">Hareketi azalt</span>
+        </button>
+        <button className="btn btn-ghost" onClick={() => void tara()} disabled={yukleniyor}>
+          <Ikon ad="scan" />Tara
+        </button>
       </header>
 
       {yeniSurum && (
-        <div className="hata" role="status">
-          {surumBildirimi(yeniSurum)}{" "}
-          <button className="baglanti" onClick={() => void linkAc(yeniSurum.indirme_sayfasi)}>İndirme sayfasını aç</button>{" "}
-          <button className="baglanti" onClick={() => setYeniSurum(null)}>Kapat</button>
+        <div className="banner" role="status">
+          <span>{surumBildirimi(yeniSurum)}</span>
+          <button className="link" onClick={() => void linkAc(yeniSurum.indirme_sayfasi)}>İndirme sayfasını aç</button>
+          <button className="link" onClick={() => setYeniSurum(null)}>Kapat</button>
         </div>
       )}
-
       {hata && (
-        <div className="hata" role="alert">
-          {hata} <button className="baglanti" onClick={() => setHata(null)}>Kapat</button>
+        <div className="banner" role="alert">
+          <span className="warn"><Ikon ad="warn" stil={{ width: 16, height: 16 }} />{hata}</span>
+          <button className="link" onClick={() => setHata(null)}>Kapat</button>
         </div>
       )}
 
-      <main className="ana">
-        <nav className="sol" aria-label="Oyunlarım">
-          <h2 className="baslik">
-            Oyunlarım <span className="soluk">({liste.length}, {yamali} tanesinde yama var)</span>
-          </h2>
-          {yukleniyor && !sonuc ? (
-            <p className="bos">Oyunlar aranıyor…</p>
-          ) : (
-            <OyunListesi
-              eslesmeler={liste}
-              seciliKimlik={aktif?.oyun.kimlik ?? null}
-              sec={setSecili}
-              filtreAcik={filtreAcik(filtre)}
-            />
-          )}
-        </nav>
-        <div className="sag">
-          {aktif ? (
-            <Detay e={aktif} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} />
-          ) : (
-            <p className="bos">Soldan bir oyun seçin.</p>
-          )}
-        </div>
+      <main>
+        {aktif ? (
+          <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)} />
+        ) : (
+          <AnaSayfa
+            eslesmeler={eslesmeler}
+            liste={liste}
+            filtreAcik={filtreAcik(filtre)}
+            filtre={<Filtreler ayar={filtre} degistir={setFiltre} />}
+            sov={sov}
+            hazir={!!sonuc && !yukleniyor}
+            ac={setSecili}
+            tema={temaAyarla}
+          />
+        )}
+        <DurumCubugu sonuc={sonuc} yukleniyor={yukleniyor} yenile={() => yukle(true, true)} />
       </main>
 
-      <DurumCubugu sonuc={sonuc} yukleniyor={yukleniyor} yenile={() => yukle(true, true)} />
-    </div>
+      {palet && <KomutPaleti kapat={() => setPalet(false)} eslesmeler={eslesmeler} komutlar={komutlar} ac={setSecili} />}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <HareketSaglayici>
+      <Uygulama />
+    </HareketSaglayici>
   );
 }

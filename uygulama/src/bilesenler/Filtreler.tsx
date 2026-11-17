@@ -1,4 +1,5 @@
 import type { FiltreAyari } from "../mantik/filtre";
+import { Ikon } from "./ortak";
 
 interface Props {
   ayar: FiltreAyari;
@@ -6,24 +7,15 @@ interface Props {
 }
 
 export default function Filtreler({ ayar, degistir }: Props) {
+  const cip = (acik: boolean, yaz: string, tikla: () => void) => (
+    <button className="chip" aria-pressed={acik} onClick={tikla}>
+      <span className="ck"><Ikon ad="check" /></span>{yaz}
+    </button>
+  );
   return (
-    <div className="filtreler">
-      <label>
-        <input
-          type="checkbox"
-          checked={ayar.sadeceUcretsiz}
-          onChange={(e) => degistir({ ...ayar, sadeceUcretsiz: e.target.checked })}
-        />
-        Sadece ücretsiz
-      </label>
-      <label>
-        <input
-          type="checkbox"
-          checked={ayar.sadeceElle}
-          onChange={(e) => degistir({ ...ayar, sadeceElle: e.target.checked })}
-        />
-        Sadece elle çeviri
-      </label>
+    <div className="kolon" role="group" aria-label="Filtreler">
+      {cip(ayar.sadeceUcretsiz, "Sadece ücretsiz", () => degistir({ ...ayar, sadeceUcretsiz: !ayar.sadeceUcretsiz }))}
+      {cip(ayar.sadeceElle, "Sadece elle çeviri", () => degistir({ ...ayar, sadeceElle: !ayar.sadeceElle }))}
     </div>
   );
 }

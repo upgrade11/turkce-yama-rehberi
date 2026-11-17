@@ -1,4 +1,5 @@
 import { open } from "@tauri-apps/plugin-dialog";
+import { Ikon } from "./ortak";
 
 interface Props {
   ekle: (klasor: string) => Promise<void>;
@@ -10,8 +11,8 @@ export default function ElleEkle({ ekle }: Props) {
     if (typeof secim === "string") await ekle(secim);
   }
   return (
-    <button className="dugme" onClick={tikla}>
-      Klasörden elle ekle
+    <button className="btn btn-ghost" onClick={tikla}>
+      <Ikon ad="folder" />Klasörden elle ekle
     </button>
   );
 }
