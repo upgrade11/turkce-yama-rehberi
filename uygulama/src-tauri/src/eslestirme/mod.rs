@@ -64,6 +64,8 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
                         return None;
                     }
                     Some(YamaKarti {
+                        kurulum_durumu: baslangic_durumu(ekip, y),
+                        kurulu_surum: None,
                         yama: y.clone(),
                         ekip: ekip.clone(),
                         surum_uyarisi: surum::uyari(oyun, y),
@@ -81,6 +83,15 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
             OyunEslesmesi { oyun: oyun.clone(), katalog_oyun_id: Some(k.id.clone()), durum, kartlar }
         })
         .collect()
+}
+
+/// Kurulabilirlik: ekip izin vermiş + zip türü + dosya ve hedef bilgisi tam. Kurulu olup olmadığını `kurulum::kontrol` ekler.
+pub fn baslangic_durumu(ekip: &Ekip, y: &Yama) -> KurulumDurumu {
+    let ok = matches!(ekip.izin_durumu, IzinDurumu::IzinVerdi)
+        && y.kurulum.as_ref().is_some_and(|k| {
+            k.tur == KurulumTuru::Zip && k.dosya.is_some() && k.hedef.is_some()
+        });
+    if ok { KurulumDurumu::Kurulabilir } else { KurulumDurumu::Kurulamaz }
 }
 
 #[cfg(test)]
@@ -107,7 +118,7 @@ mod testler {
             id: id.into(), oyun_id: oyun.into(), ekip_id: ekip.into(), ucret: Ucret::Ucretsiz, fiyat_notu: None,
             yontem: Yontem::Elle, oyun_surumu: None, steam_build_id: build, yama_surumu: None,
             link: "https://example.com".into(), guncelleme_tarihi: Some("2026-11-01".into()),
-            son_kontrol_tarihi: "2026-11-01".into(), uyarilar: None,
+            son_kontrol_tarihi: "2026-11-01".into(), uyarilar: None, kurulum: None,
         }
     }
     fn katalog(oyunlar: Vec<Oyun>, ekipler: Vec<Ekip>, yamalar: Vec<Yama>) -> Katalog {

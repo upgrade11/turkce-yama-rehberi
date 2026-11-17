@@ -1,6 +1,6 @@
 {
   "$schema": "./katalog.schema.json",
-  "sema_surumu": 1,
+  "sema_surumu": 2,
   "katalog_tarihi": "2026-11-16",
   "ornek": true,
   "oyunlar": [
@@ -61,7 +61,23 @@
       "yama_surumu": "2.3",
       "link": "https://ornek-ekip-a.example.com/yamalar/gece-kalesi",
       "guncelleme_tarihi": "2026-10-02",
-      "son_kontrol_tarihi": "2026-11-15"
+      "son_kontrol_tarihi": "2026-11-15",
+      "kurulum": {
+        "tur": "zip",
+        "izin_tarihi": "2026-11-16",
+        "dosya": {
+          "url": "https://dosya.turkceyama.invalid/ornek-ekip-a/gece-kalesi-tr-2.3.zip",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "boyut": 1048576
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "alt_klasor": "Data/Localization",
+          "kontrol_dosyasi": "GeceKalesi.exe",
+          "zip_ic_kok": "TR_Yama"
+        },
+        "notlar": ["Kurduktan sonra oyunda dili İngilizce seçin."]
+      }
     },
     {
       "id": "ornek-gece-kalesi--ornek-ekip-b",

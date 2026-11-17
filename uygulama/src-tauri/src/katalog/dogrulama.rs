@@ -3,7 +3,7 @@ use crate::tipler::Katalog;
 use std::collections::HashSet;
 
 /// Programın tanıdığı şema sürümü.
-pub const TANINAN_SEMA: u32 = 1;
+pub const TANINAN_SEMA: u32 = 2;
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DogrulamaHatasi {
@@ -95,9 +95,47 @@ mod testler {
 
     #[test]
     fn yeni_surum() {
-        let m = GECERLI.replace(r#""sema_surumu": 1"#, r#""sema_surumu": 2"#);
+        let m = GECERLI.replace(r#""sema_surumu": 1"#, r#""sema_surumu": 3"#);
         assert!(dogrula(&m).unwrap().surum_yeni);
         // okunamayan yeni sürüm
-        assert_eq!(dogrula(r#"{"sema_surumu":2,"baska":1}"#).err(), Some(DogrulamaHatasi::SurumYeni));
+        assert_eq!(dogrula(r#"{"sema_surumu":3,"baska":1}"#).err(), Some(DogrulamaHatasi::SurumYeni));
+    }
+
+    const KURULUM: &str = r#","kurulum":{"tur":"zip","izin_tarihi":"2026-11-16",
+      "dosya":{"url":"https://dosya.turkceyama.invalid/a/y-1.zip","sha256":"0000000000000000000000000000000000000000000000000000000000000000","boyut":10},
+      "hedef":{"kok":"oyun_klasoru","kontrol_dosyasi":"a.exe"},"bilinmeyen_yeni_alan":1}"#;
+
+    #[test]
+    fn sema2_kurulum_taninir() {
+        let m = GECERLI.replace(r#""sema_surumu": 1"#, r#""sema_surumu": 2"#)
+            .replace(r#""son_kontrol_tarihi":"2026-11-16""#, &format!(r#""son_kontrol_tarihi":"2026-11-16"{}"#, KURULUM));
+        let d = dogrula(&m).unwrap();
+        assert!(!d.surum_yeni);
+        let k = d.katalog.yamalar[0].kurulum.as_ref().unwrap();
+        assert_eq!(k.tur, crate::tipler::KurulumTuru::Zip);
+        assert_eq!(k.dosya.as_ref().unwrap().boyut, 10);
+    }
+
+    /// Eski program (şema 1 tanıyan) v2 dosyayı okuyabilmeli: kurulum alanını yok sayan eski yapı.
+    #[test]
+    fn eski_program_v2_okur() {
+        #[derive(serde::Deserialize)]
+        #[allow(dead_code)]
+        struct EskiYama { id: String, link: String }
+        #[derive(serde::Deserialize)]
+        #[allow(dead_code)]
+        struct EskiKatalog { sema_surumu: u32, yamalar: Vec<EskiYama> }
+        let m = GECERLI.replace(r#""sema_surumu": 1"#, r#""sema_surumu": 2"#)
+            .replace(r#""son_kontrol_tarihi":"2026-11-16""#, &format!(r#""son_kontrol_tarihi":"2026-11-16"{}"#, KURULUM));
+        let k: EskiKatalog = serde_json::from_str(&m).unwrap();
+        assert_eq!(k.sema_surumu, 2);
+        assert_eq!(k.yamalar.len(), 1);
+    }
+
+    #[test]
+    fn ornek_katalog_v2_okunur() {
+        let m = include_str!("../../../../katalog/katalog.ornek.json");
+        let d = dogrula(m).unwrap();
+        assert!(d.katalog.yamalar.iter().any(|y| y.kurulum.is_some()));
     }
 }

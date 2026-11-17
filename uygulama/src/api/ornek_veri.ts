@@ -17,8 +17,10 @@ export function ornekEkip(id: string, ad: string): Ekip {
 
 export function ornekKart(
   ekip: Ekip, p: Partial<Yama> = {}, uyari: YamaKarti["surum_uyarisi"] = "uyumlu",
+  durum: YamaKarti["kurulum_durumu"] = "kurulamaz", kuruluSurum: string | null = null,
 ): YamaKarti {
   return {
+    kurulum_durumu: durum, kurulu_surum: kuruluSurum,
     yama: {
       id: "y-" + ekip.id, oyun_id: "o", ekip_id: ekip.id, ucret: "ucretsiz", fiyat_notu: null,
       yontem: "elle", oyun_surumu: "1.0", steam_build_id: 100, yama_surumu: null,

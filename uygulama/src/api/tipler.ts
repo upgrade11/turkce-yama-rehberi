@@ -46,6 +46,23 @@ export interface Yama {
   guncelleme_tarihi: string | null; // sitede yazmıyorsa yok
   son_kontrol_tarihi: string;
   uyarilar: string[] | null;
+  kurulum?: Kurulum | null; // şema 2; yoksa yalnızca link
+}
+export type KurulumTuru = "zip" | "exe" | "mod_yukleyici";
+export interface KurulumDosyasi { url: string; sha256: string; boyut: number }
+export interface KurulumHedefi {
+  kok: string;
+  alt_klasor: string | null;
+  kontrol_dosyasi: string;
+  zip_ic_kok: string | null;
+}
+export interface Kurulum {
+  tur: KurulumTuru;
+  izin_tarihi: string;
+  dosya: KurulumDosyasi | null;
+  hedef: KurulumHedefi | null;
+  izinli_uzantilar: string[] | null;
+  notlar: string[] | null;
 }
 
 // ---- Uygulama tipleri ----
@@ -88,7 +105,12 @@ export interface KatalogDurumu {
 }
 
 export type SurumUyarisi = "uyumlu" | "farkli" | "bilinmiyor" | "desteklenmiyor";
+export type KurulumDurumu = "kurulamaz" | "kurulabilir" | "kurulu" | "kurulu_eski" | "kurulu_bozulmus" | "yarim";
+export type KurulumAsamasi = "indiriliyor" | "dogrulaniyor" | "yedekleniyor" | "kopyalaniyor" | "bitti";
+export interface KurulumIlerleme { yama_id: string; asama: KurulumAsamasi; yuzde: number }
 export interface YamaKarti {
+  kurulum_durumu: KurulumDurumu;
+  kurulu_surum: string | null;
   yama: Yama;
   ekip: Ekip;
   surum_uyarisi: SurumUyarisi;

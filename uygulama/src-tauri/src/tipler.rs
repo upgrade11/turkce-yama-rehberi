@@ -62,6 +62,38 @@ pub struct Yama {
     pub guncelleme_tarihi: Option<String>,
     pub son_kontrol_tarihi: String,
     pub uyarilar: Option<Vec<String>>,
+    /// Şema 2: programın içinden kurulum bilgisi (yalnızca ekip izin verdiyse).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kurulum: Option<Kurulum>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum KurulumTuru { Zip, Exe, ModYukleyici }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KurulumDosyasi {
+    pub url: String,
+    pub sha256: String,
+    pub boyut: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KurulumHedefi {
+    pub kok: String,
+    pub alt_klasor: Option<String>,
+    pub kontrol_dosyasi: String,
+    pub zip_ic_kok: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Kurulum {
+    pub tur: KurulumTuru,
+    pub izin_tarihi: String,
+    pub dosya: Option<KurulumDosyasi>,
+    pub hedef: Option<KurulumHedefi>,
+    pub izinli_uzantilar: Option<Vec<String>>,
+    pub notlar: Option<Vec<String>>,
 }
 
 // ---- Uygulama tipleri ----
@@ -129,6 +161,8 @@ pub enum SurumUyarisi { Uyumlu, Farkli, Bilinmiyor, Desteklenmiyor }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct YamaKarti {
+    pub kurulum_durumu: KurulumDurumu,
+    pub kurulu_surum: Option<String>,
     pub yama: Yama,
     pub ekip: Ekip,
     pub surum_uyarisi: SurumUyarisi,
@@ -161,4 +195,20 @@ pub struct OyunlarimSonucu {
 pub struct ProgramSurumu {
     pub mevcut: String,
     pub en_yeni: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum KurulumDurumu { Kurulamaz, Kurulabilir, Kurulu, KuruluEski, KuruluBozulmus, Yarim }
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum KurulumAsamasi { Indiriliyor, Dogrulaniyor, Yedekleniyor, Kopyalaniyor, Bitti }
+
+/// Tauri olayı `kurulum_ilerleme` yükü.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KurulumIlerleme {
+    pub yama_id: String,
+    pub asama: KurulumAsamasi,
+    pub yuzde: u8,
 }
