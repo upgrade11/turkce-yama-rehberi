@@ -83,6 +83,12 @@ pub fn link_ac(app: tauri::AppHandle, url: String) -> Result<(), UygulamaHatasi>
     app.opener().open_url(url, None::<&str>).map_err(|_| hata())
 }
 
+/// Steam oyununun yerel son güncelleme zamanı (Unix saniyesi); bilinmiyorsa null.
+#[tauri::command]
+pub fn steam_son_guncelleme(klasor: String, steam_appid: u32) -> Option<u64> {
+    crate::tarayici::steam_tarih::son_guncelleme_klasorden(std::path::Path::new(&klasor), steam_appid)
+}
+
 #[tauri::command]
 pub fn program_surumu() -> Result<ProgramSurumu, UygulamaHatasi> {
     Ok(ProgramSurumu { mevcut: env!("CARGO_PKG_VERSION").into(), en_yeni: None })

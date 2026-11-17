@@ -220,3 +220,10 @@ Günlük: `tauri-plugin-log`, uygulama günlük klasörüne; yalnızca yerel, d�
 - Ardından **9 (tarayici)**, **10 (katalog)**, **11 (eslestirme)**, **12 (arayuz)** aynı anda yürüyebilir: her biri yalnızca kendi klasörüne ve bölüm 3'teki tiplere bağlı. 11 sahte `YukluOyun` + örnek katalogla, 12 `ornek_veri.ts` ile çalışır.
 - `komutlar.rs` içindeki gerçek bağlantıyı (sahte veri yerine modülleri çağırmak) 11. adım yapar.
 - Tip değişikliği gerekirse: önce bu belge, sonra `tipler.rs` + `tipler.ts` birlikte.
+
+---
+
+## 9) Steam son güncelleme tarihi (uyumluluk zaman çizgisi)
+
+Komut: `steam_son_guncelleme(klasor: string, steam_appid: number) -> number | null`
+(`invoke("steam_son_guncelleme", { klasor, steamAppid })`). `klasor` = `YukluOyun.klasor`. Dönen değer: `appmanifest_<appid>.acf` içindeki `LastUpdated` (Unix saniyesi, oyunun bu bilgisayarda en son güncellenmesi); alan yok/bozuksa `null`. Yalnızca yerel okuma, ağ yok. Kod: `tarayici/steam_tarih.rs`.

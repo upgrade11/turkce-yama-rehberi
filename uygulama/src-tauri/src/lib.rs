@@ -18,6 +18,7 @@ pub fn run() {
             komutlar::elle_oyun_sil,
             komutlar::link_ac,
             komutlar::program_surumu,
+            komutlar::steam_son_guncelleme,
             surum::yeni_surum_var,
         ])
         .run(tauri::generate_context!())

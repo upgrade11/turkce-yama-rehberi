@@ -5,6 +5,7 @@ pub mod epic;
 pub mod gog;
 pub mod kayit_defteri;
 pub mod steam;
+pub mod steam_tarih;
 pub mod vdf;
 
 use crate::tipler::*;
