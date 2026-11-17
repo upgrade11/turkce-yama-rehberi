@@ -1,0 +1,3 @@
+//! Tek tıkla yama kurma/kaldırma. Sözleşme: KURMA_PLANI.md. Hiçbir dosya çalıştırılmaz.
+#![allow(dead_code)]
+pub mod indir;

@@ -2,6 +2,7 @@ mod eslestirme;
 mod hata;
 mod katalog;
 mod komutlar;
+mod kurulum;
 mod tarayici;
 mod surum;
 mod tipler;
