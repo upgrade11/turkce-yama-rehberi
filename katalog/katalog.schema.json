@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Türkçe Yama Rehberi kataloğu",
+  "description": "katalog.json dosyasının yapısı. Şema sürümü 1. Kayıtlar üç düz listede durur (oyunlar, ekipler, yamalar); yamalar oyun ve ekibe id ile bağlanır.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sema_surumu", "katalog_tarihi", "oyunlar", "ekipler", "yamalar"],
+  "properties": {
+    "$schema": {
+      "description": "Düzenleyicilerin otomatik tamamlama yapabilmesi için şema yolu. Program bunu okumaz.",
+      "type": "string"
+    },
+    "sema_surumu": {
+      "description": "Bu dosyanın uyduğu şema sürümü. Yapı geriye uyumsuz değişirse artırılır (SEMA_NOTLARI.md).",
+      "const": 1
+    },
+    "katalog_tarihi": {
+      "description": "Dosyanın son düzenlendiği gün.",
+      "$ref": "#/$defs/tarih"
+    },
+    "ornek": {
+      "description": "true ise dosya deneme verisidir, gerçek katalog olarak yayımlanmamalı.",
+      "type": "boolean"
+    },
+    "oyunlar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/oyun" }
+    },
+    "ekipler": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ekip" }
+    },
+    "yamalar": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/yama" }
+    }
+  },
+
+  "$defs": {
+    "kimlik": {
+      "description": "Küçük harf, rakam ve tire. Örn. 'baldurs-gate-3'. Bir kez verildikten sonra değiştirilmez.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "tarih": {
+      "description": "YYYY-AA-GG biçiminde gün, örn. 2026-11-16.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "link": {
+      "description": "Yalnızca https ile başlayan tam adres.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s/$.?#][^\\s]*$",
+      "maxLength": 500
+    },
+    "dolu_yazi": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+
+    "oyun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ad", "resmi_turkce"],
+      "anyOf": [
+        { "required": ["steam_appid"] },
+        { "required": ["epic_id"] },
+        { "required": ["gog_id"] },
+        { "required": ["exe_adlari"] }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "ad": { "$ref": "#/$defs/dolu_yazi", "maxLength": 150 },
+        "steam_appid": {
+          "description": "Steam oyun numarası (appmanifest_<appid>.acf).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "epic_id": {
+          "description": "Epic manifestindeki AppName değeri.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "maxLength": 100
+        },
+        "gog_id": {
+          "description": "GOG oyun numarası (kayıt defterindeki gameID). Sayı ama yazı olarak saklanır, çünkü GOG da öyle tutuyor.",
+          "type": "string",
+          "pattern": "^[0-9]+$",
+          "maxLength": 20
+        },
+        "exe_adlari": {
+          "description": "Elle eklenen oyunu tanımak için çalıştırılabilir dosya adları (yol değil, yalnızca ad).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\\\/:*?\"<>|]+\\.[eE][xX][eE]$",
+            "maxLength": 100
+          }
+        },
+        "resmi_turkce": {
+          "description": "Oyunun kendi resmî Türkçe dil seçeneği var mı.",
+          "type": "boolean"
+        }
+      }
+    },
+
+    "ekip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ad", "izin_durumu"],
+      "anyOf": [
+        { "required": ["site"] },
+        { "required": ["discord"] }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/kimlik" },
+        "ad": { "$ref": "#/$defs/dolu_yazi", "maxLength": 100 },
+        "site": { "$ref": "#/$defs/link" },
+        "discord": {
+          "description": "Discord davet linki.",
+          "allOf": [
+            { "$ref": "#/$defs/link" },
+            { "pattern": "^https://(discord\\.gg|discord\\.com/invite)/[A-Za-z0-9-]+/?$" }
+          ]
+        },
+        "iletisim": {
+          "description": "E-posta, sosyal medya hesabı vb. serbest yazı.",
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 200
+        },
+        "izin_durumu": {
+          "description": "bilgilendirilmedi: henüz mesaj atılmadı. bilgilendirildi: mesaj atıldı, cevap yok. izin_verdi: açıkça onayladı. istemiyor: gösterilmek istemiyor (yamaları katalogdan çıkarılmalı).",
+          "enum": ["bilgilendirilmedi", "bilgilendirildi", "izin_verdi", "istemiyor"]
+        },
+        "not": {
+          "description": "İç not, programda gösterilmez.",
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+
+    "yama": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "oyun_id", "ekip_id", "ucret", "yontem",
+        "link", "son_kontrol_tarihi"
+      ],
+      "properties": {
+        "id": {
+          "description": "<oyun_id>--<ekip_id> biçiminde, iki tireyle ayrılmış. Örn. 'baldurs-gate-3--ekip-a'.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 162
+        },
+        "oyun_id": { "$ref": "#/$defs/kimlik" },
+        "ekip_id": { "$ref": "#/$defs/kimlik" },
+        "ucret": {
+          "enum": ["ucretsiz", "ucretli", "erken_erisim_ucretli"]
+        },
+        "fiyat_notu": {
+          "description": "Örn. '249,9 TL' ya da 'Patreon, aylık 50 TL'. Ücretli yamalarda zorunlu.",
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 100
+        },
+        "yontem": {
+          "description": "Çeviri yöntemi. 'bilinmiyor': ekip sitesinde yazmıyor (uydurulmaz).",
+          "enum": ["makine", "elle", "karisik", "bilinmiyor"]
+        },
+        "oyun_surumu": {
+          "description": "Yamanın uyumlu olduğu oyun sürümü, ekibin yazdığı gibi (örn. '1.16', 'v4.1.1.4767').",
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 50
+        },
+        "steam_build_id": {
+          "description": "Yamanın test edildiği Steam build numarası. Sürüm uyarısı için kullanılır.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "yama_surumu": {
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 50
+        },
+        "link": {
+          "description": "Ekibin yama sayfası.",
+          "$ref": "#/$defs/link"
+        },
+        "guncelleme_tarihi": {
+          "description": "Yamanın ekip tarafından son güncellendiği gün. Sitede yazmıyorsa alan hiç yazılmaz (bilinmiyor).",
+          "$ref": "#/$defs/tarih"
+        },
+        "son_kontrol_tarihi": {
+          "description": "Bilgilerin (fiyat, sürüm, link) bizim tarafımızdan son kontrol edildiği gün.",
+          "$ref": "#/$defs/tarih"
+        },
+        "uyarilar": {
+          "description": "Kullanıcıya gösterilecek kısa uyarılar, örn. 'Çevrimiçi mod kapanır'.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/dolu_yazi", "maxLength": 200 }
+        }
+      },
+      "if": {
+        "properties": { "ucret": { "enum": ["ucretli", "erken_erisim_ucretli"] } }
+      },
+      "then": {
+        "required": ["fiyat_notu"]
+      }
+    }
+  }
+}

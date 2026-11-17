@@ -1,0 +1,119 @@
+// Rust tiplerinin (src-tauri/src/tipler.rs) birebir karşılığı. Kaynak: MIMARI.md bölüm 3.
+// Önce MIMARI.md, sonra tipler.rs + tipler.ts birlikte değişir.
+
+// ---- Katalog (katalog/katalog.schema.json'a göre) ----
+export type IzinDurumu = "bilgilendirilmedi" | "bilgilendirildi" | "izin_verdi" | "istemiyor";
+export type Ucret = "ucretsiz" | "ucretli" | "erken_erisim_ucretli";
+export type Yontem = "makine" | "elle" | "karisik" | "bilinmiyor";
+
+export interface Katalog {
+  sema_surumu: number;
+  katalog_tarihi: string; // YYYY-AA-GG
+  ornek: boolean | null;
+  oyunlar: Oyun[];
+  ekipler: Ekip[];
+  yamalar: Yama[];
+}
+export interface Oyun {
+  id: string;
+  ad: string;
+  steam_appid: number | null;
+  epic_id: string | null; // Epic manifestindeki AppName
+  gog_id: string | null;
+  exe_adlari: string[] | null;
+  resmi_turkce: boolean;
+}
+export interface Ekip {
+  id: string;
+  ad: string;
+  site: string | null;
+  discord: string | null;
+  iletisim: string | null;
+  izin_durumu: IzinDurumu;
+  not: string | null; // iç not, gösterilmez
+}
+export interface Yama {
+  id: string;
+  oyun_id: string;
+  ekip_id: string;
+  ucret: Ucret;
+  fiyat_notu: string | null;
+  yontem: Yontem;
+  oyun_surumu: string | null;
+  steam_build_id: number | null;
+  yama_surumu: string | null;
+  link: string;
+  guncelleme_tarihi: string | null; // sitede yazmıyorsa yok
+  son_kontrol_tarihi: string;
+  uyarilar: string[] | null;
+}
+
+// ---- Uygulama tipleri ----
+export type Magaza = "steam" | "epic" | "gog" | "elle";
+export interface YukluOyun {
+  kimlik: string; // "steam:570", "epic:<AppName>", "gog:<id>", "elle:<sıra no>"
+  magaza: Magaza;
+  ad: string;
+  klasor: string;
+  steam_appid: number | null;
+  build_id: number | null;
+  epic_id: string | null;
+  gog_id: string | null;
+  exe_adlari: string[];
+}
+export type MagazaDurumuKodu = "bulundu" | "yuklu_degil" | "okunamadi";
+export interface MagazaDurumu {
+  magaza: Magaza;
+  durum: MagazaDurumuKodu;
+  oyun_sayisi: number;
+  atlanan_dosya: number;
+}
+export interface TaramaSonucu {
+  oyunlar: YukluOyun[];
+  magazalar: MagazaDurumu[];
+}
+
+export type KatalogKaynagi = "internet" | "saklanan" | "gomulu";
+export type UyariKodu =
+  | "internet_yok"
+  | "indirilen_katalog_bozuk"
+  | "saklanan_katalog_bozuk"
+  | "katalog_surumu_yeni"
+  | "katalog_adresi_yok";
+export interface KatalogDurumu {
+  katalog: Katalog;
+  kaynak: KatalogKaynagi;
+  indirme_tarihi: string | null;
+  uyari: UyariKodu | null;
+}
+
+export type SurumUyarisi = "uyumlu" | "farkli" | "bilinmiyor" | "desteklenmiyor";
+export interface YamaKarti {
+  yama: Yama;
+  ekip: Ekip;
+  surum_uyarisi: SurumUyarisi;
+  beklenen_build: number | null;
+  mevcut_build: number | null;
+}
+export type EslesmeDurumu = "yama_var" | "yama_yok" | "resmi_turkce" | "katalogda_yok";
+export interface OyunEslesmesi {
+  oyun: YukluOyun;
+  katalog_oyun_id: string | null;
+  durum: EslesmeDurumu;
+  kartlar: YamaKarti[];
+}
+export interface OyunlarimSonucu {
+  eslesmeler: OyunEslesmesi[];
+  magazalar: MagazaDurumu[];
+  katalog_kaynagi: KatalogKaynagi;
+  katalog_tarihi: string;
+  uyarilar: UyariKodu[];
+}
+export interface ProgramSurumu {
+  mevcut: string;
+  en_yeni: string | null;
+}
+export interface UygulamaHatasi {
+  kod: string;
+  mesaj: string; // Türkçe, kullanıcıya gösterilebilir
+}

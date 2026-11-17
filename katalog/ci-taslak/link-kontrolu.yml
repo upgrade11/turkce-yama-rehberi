@@ -1,0 +1,28 @@
+name: Aylık link kontrolü
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # her ayın 1'i, 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  linkler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: kontrol
+        run: python linkkontrol.py katalog.json --rapor rapor.md
+        continue-on-error: true
+      - name: Kırık link varsa Issue aç
+        if: steps.kontrol.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Kırık linkler $(date +%Y-%m)" --body-file rapor.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-raporu
+          path: rapor.md

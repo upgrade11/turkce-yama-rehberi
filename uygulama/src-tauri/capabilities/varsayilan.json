@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "varsayilan",
+  "description": "En az izin: çekirdek + yalnızca klasör seçme. fs/shell/http/opener arayüze açılmaz.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}

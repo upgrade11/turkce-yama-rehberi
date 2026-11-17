@@ -1,0 +1,118 @@
+{
+  "$schema": "./katalog.schema.json",
+  "sema_surumu": 1,
+  "katalog_tarihi": "2026-11-16",
+  "ornek": true,
+  "oyunlar": [
+    {
+      "id": "ornek-gece-kalesi",
+      "ad": "ÖRNEK — Gece Kalesi",
+      "steam_appid": 9900001,
+      "gog_id": "1990000001",
+      "exe_adlari": ["GeceKalesi.exe", "GeceKalesi_DX12.exe"],
+      "resmi_turkce": false
+    },
+    {
+      "id": "ornek-uzay-kargo",
+      "ad": "ÖRNEK — Uzay Kargo",
+      "steam_appid": 9900002,
+      "epic_id": "OrnekUzayKargo",
+      "resmi_turkce": false
+    },
+    {
+      "id": "ornek-sessiz-orman",
+      "ad": "ÖRNEK — Sessiz Orman",
+      "exe_adlari": ["SessizOrman.exe"],
+      "resmi_turkce": false
+    }
+  ],
+  "ekipler": [
+    {
+      "id": "ornek-ekip-a",
+      "ad": "ÖRNEK Ekip A",
+      "site": "https://ornek-ekip-a.example.com",
+      "discord": "https://discord.gg/ornekA",
+      "izin_durumu": "izin_verdi",
+      "not": "Uydurma ekip, yalnızca deneme için."
+    },
+    {
+      "id": "ornek-ekip-b",
+      "ad": "ÖRNEK Ekip B",
+      "site": "https://ornek-ekip-b.example.com",
+      "iletisim": "iletisim@ornek-ekip-b.example.com",
+      "izin_durumu": "bilgilendirildi"
+    },
+    {
+      "id": "ornek-ekip-c",
+      "ad": "ÖRNEK Ekip C",
+      "discord": "https://discord.com/invite/ornekC",
+      "izin_durumu": "bilgilendirilmedi"
+    }
+  ],
+  "yamalar": [
+    {
+      "id": "ornek-gece-kalesi--ornek-ekip-a",
+      "oyun_id": "ornek-gece-kalesi",
+      "ekip_id": "ornek-ekip-a",
+      "ucret": "ucretsiz",
+      "yontem": "elle",
+      "oyun_surumu": "1.16",
+      "steam_build_id": 15500001,
+      "yama_surumu": "2.3",
+      "link": "https://ornek-ekip-a.example.com/yamalar/gece-kalesi",
+      "guncelleme_tarihi": "2026-10-02",
+      "son_kontrol_tarihi": "2026-11-15"
+    },
+    {
+      "id": "ornek-gece-kalesi--ornek-ekip-b",
+      "oyun_id": "ornek-gece-kalesi",
+      "ekip_id": "ornek-ekip-b",
+      "ucret": "erken_erisim_ucretli",
+      "fiyat_notu": "Erken erişim 149,9 TL; 2027'de ücretsiz olacak",
+      "yontem": "karisik",
+      "oyun_surumu": "1.17",
+      "steam_build_id": 15600002,
+      "yama_surumu": "0.9-beta",
+      "link": "https://ornek-ekip-b.example.com/gece-kalesi",
+      "guncelleme_tarihi": "2026-11-10",
+      "son_kontrol_tarihi": "2026-11-15",
+      "uyarilar": ["Çevrimiçi mod kapanır", "Altyazılar henüz %80 çevrildi"]
+    },
+    {
+      "id": "ornek-gece-kalesi--ornek-ekip-c",
+      "oyun_id": "ornek-gece-kalesi",
+      "ekip_id": "ornek-ekip-c",
+      "ucret": "ucretsiz",
+      "yontem": "makine",
+      "oyun_surumu": "1.15",
+      "link": "https://discord.com/invite/ornekC",
+      "guncelleme_tarihi": "2026-06-20",
+      "son_kontrol_tarihi": "2026-11-14"
+    },
+    {
+      "id": "ornek-uzay-kargo--ornek-ekip-b",
+      "oyun_id": "ornek-uzay-kargo",
+      "ekip_id": "ornek-ekip-b",
+      "ucret": "ucretli",
+      "fiyat_notu": "249,9 TL",
+      "yontem": "elle",
+      "oyun_surumu": "v4.1.1",
+      "yama_surumu": "1.0",
+      "link": "https://ornek-ekip-b.example.com/uzay-kargo",
+      "guncelleme_tarihi": "2026-09-01",
+      "son_kontrol_tarihi": "2026-11-15"
+    },
+    {
+      "id": "ornek-sessiz-orman--ornek-ekip-a",
+      "oyun_id": "ornek-sessiz-orman",
+      "ekip_id": "ornek-ekip-a",
+      "ucret": "ucretsiz",
+      "yontem": "elle",
+      "yama_surumu": "1.1",
+      "link": "https://ornek-ekip-a.example.com/yamalar/sessiz-orman",
+      "guncelleme_tarihi": "2025-12-24",
+      "son_kontrol_tarihi": "2026-11-15",
+      "uyarilar": ["Yama dosyaları oyun klasörüne elle kopyalanır"]
+    }
+  ]
+}

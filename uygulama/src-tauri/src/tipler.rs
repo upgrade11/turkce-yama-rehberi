@@ -1,0 +1,164 @@
+//! Ortak veri tipleri. TS karşılığı: src/api/tipler.ts. Kaynak: MIMARI.md bölüm 3.
+#![allow(dead_code)]
+use serde::{Deserialize, Serialize};
+
+// ---- Katalog (katalog/katalog.schema.json'a göre) ----
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum IzinDurumu { Bilgilendirilmedi, Bilgilendirildi, IzinVerdi, Istemiyor }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Ucret { Ucretsiz, Ucretli, ErkenErisimUcretli }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Yontem { Makine, Elle, Karisik, Bilinmiyor }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Katalog {
+    pub sema_surumu: u32,
+    pub katalog_tarihi: String,
+    pub ornek: Option<bool>,
+    pub oyunlar: Vec<Oyun>,
+    pub ekipler: Vec<Ekip>,
+    pub yamalar: Vec<Yama>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Oyun {
+    pub id: String,
+    pub ad: String,
+    pub steam_appid: Option<u32>,
+    pub epic_id: Option<String>,
+    pub gog_id: Option<String>,
+    pub exe_adlari: Option<Vec<String>>,
+    pub resmi_turkce: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Ekip {
+    pub id: String,
+    pub ad: String,
+    pub site: Option<String>,
+    pub discord: Option<String>,
+    pub iletisim: Option<String>,
+    pub izin_durumu: IzinDurumu,
+    pub not: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Yama {
+    pub id: String,
+    pub oyun_id: String,
+    pub ekip_id: String,
+    pub ucret: Ucret,
+    pub fiyat_notu: Option<String>,
+    pub yontem: Yontem,
+    pub oyun_surumu: Option<String>,
+    pub steam_build_id: Option<u64>,
+    pub yama_surumu: Option<String>,
+    pub link: String,
+    pub guncelleme_tarihi: Option<String>,
+    pub son_kontrol_tarihi: String,
+    pub uyarilar: Option<Vec<String>>,
+}
+
+// ---- Uygulama tipleri ----
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Magaza { Steam, Epic, Gog, Elle }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct YukluOyun {
+    pub kimlik: String,
+    pub magaza: Magaza,
+    pub ad: String,
+    pub klasor: String,
+    pub steam_appid: Option<u32>,
+    pub build_id: Option<u64>,
+    pub epic_id: Option<String>,
+    pub gog_id: Option<String>,
+    pub exe_adlari: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MagazaDurumuKodu { Bulundu, YukluDegil, Okunamadi }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MagazaDurumu {
+    pub magaza: Magaza,
+    pub durum: MagazaDurumuKodu,
+    pub oyun_sayisi: u32,
+    pub atlanan_dosya: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaramaSonucu {
+    pub oyunlar: Vec<YukluOyun>,
+    pub magazalar: Vec<MagazaDurumu>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum KatalogKaynagi { Internet, Saklanan, Gomulu }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UyariKodu {
+    InternetYok,
+    IndirilenKatalogBozuk,
+    SaklananKatalogBozuk,
+    KatalogSurumuYeni,
+    /// Çevrimiçi katalog adresi henüz ayarlanmadı (depo açılmadı); internete gidilmez.
+    KatalogAdresiYok,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KatalogDurumu {
+    pub katalog: Katalog,
+    pub kaynak: KatalogKaynagi,
+    pub indirme_tarihi: Option<String>,
+    pub uyari: Option<UyariKodu>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SurumUyarisi { Uyumlu, Farkli, Bilinmiyor, Desteklenmiyor }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct YamaKarti {
+    pub yama: Yama,
+    pub ekip: Ekip,
+    pub surum_uyarisi: SurumUyarisi,
+    pub beklenen_build: Option<u64>,
+    pub mevcut_build: Option<u64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EslesmeDurumu { YamaVar, YamaYok, ResmiTurkce, KatalogdaYok }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OyunEslesmesi {
+    pub oyun: YukluOyun,
+    pub katalog_oyun_id: Option<String>,
+    pub durum: EslesmeDurumu,
+    pub kartlar: Vec<YamaKarti>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OyunlarimSonucu {
+    pub eslesmeler: Vec<OyunEslesmesi>,
+    pub magazalar: Vec<MagazaDurumu>,
+    pub katalog_kaynagi: KatalogKaynagi,
+    pub katalog_tarihi: String,
+    pub uyarilar: Vec<UyariKodu>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProgramSurumu {
+    pub mevcut: String,
+    pub en_yeni: Option<String>,
+}

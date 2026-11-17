@@ -1,0 +1,6 @@
+﻿uygulama/node_modules/
+uygulama/src-tauri/target/
+uygulama/dist/
+__pycache__/
+.pytest_cache/
+*.log
