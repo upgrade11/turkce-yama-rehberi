@@ -1,154 +1,3292 @@
 {
-  "$schema": "./katalog.schema.json",
-  "sema_surumu": 1,
-  "katalog_tarihi": "2026-11-17",
-  "oyunlar": [
-    {"id": "call-of-duty-modern-warfare-4", "ad": "Call of Duty: Modern Warfare 4", "steam_appid": 4435490, "resmi_turkce": false},
-    {"id": "phantom-blade-zero", "ad": "Phantom Blade Zero", "steam_appid": 4115450, "resmi_turkce": false},
-    {"id": "assassins-creed-black-flag-resynced", "ad": "Assassin's Creed Black Flag Resynced", "steam_appid": 3751950, "resmi_turkce": false},
-    {"id": "call-of-duty-black-ops-ii", "ad": "Call of Duty: Black Ops II", "steam_appid": 202970, "resmi_turkce": false},
-    {"id": "hogwarts-legacy", "ad": "Hogwarts Legacy", "steam_appid": 990080, "resmi_turkce": false},
-    {"id": "it-takes-two", "ad": "It Takes Two", "steam_appid": 1426210, "resmi_turkce": false},
-    {"id": "marvels-spider-man-2", "ad": "Marvel's Spider-Man 2", "steam_appid": 2651280, "resmi_turkce": false},
-    {"id": "mortal-kombat-1", "ad": "Mortal Kombat 1", "steam_appid": 1971870, "resmi_turkce": false},
-    {"id": "onimusha-way-of-the-sword", "ad": "Onimusha: Way of the Sword", "steam_appid": 2638890, "resmi_turkce": false},
-    {"id": "reanimal", "ad": "REANIMAL", "steam_appid": 2129530, "resmi_turkce": false},
-    {"id": "resident-evil-7-biohazard", "ad": "Resident Evil 7 Biohazard", "steam_appid": 418370, "resmi_turkce": false},
-    {"id": "resident-evil-4-remake", "ad": "Resident Evil 4 (Remake)", "steam_appid": 2050650, "resmi_turkce": false},
-    {"id": "resident-evil-village", "ad": "Resident Evil Village", "steam_appid": 1196590, "resmi_turkce": false},
-    {"id": "silent-hill-f", "ad": "Silent Hill f", "steam_appid": 2947440, "resmi_turkce": false},
-    {"id": "silent-hill-2-remake", "ad": "Silent Hill 2 (Remake)", "steam_appid": 2124490, "resmi_turkce": false},
-    {"id": "silent-hill-townfall", "ad": "Silent Hill: Townfall", "steam_appid": 1636440, "resmi_turkce": false},
-    {"id": "resident-evil-requiem", "ad": "Resident Evil Requiem", "steam_appid": 3764200, "resmi_turkce": false},
-    {"id": "a-way-out", "ad": "A Way Out", "steam_appid": 1222700, "resmi_turkce": false},
-    {"id": "alone-in-the-dark-2024", "ad": "Alone in the Dark (2024)", "steam_appid": 1310410, "resmi_turkce": false},
-    {"id": "assassins-creed-mirage", "ad": "Assassin's Creed Mirage", "steam_appid": 3035570, "resmi_turkce": false},
-    {"id": "assassins-creed-shadows", "ad": "Assassin's Creed Shadows", "steam_appid": 3159330, "resmi_turkce": false},
-    {"id": "control-ultimate-edition", "ad": "CONTROL Ultimate Edition", "steam_appid": 870780, "resmi_turkce": false},
-    {"id": "cuphead", "ad": "Cuphead", "steam_appid": 268910, "resmi_turkce": false},
-    {"id": "devil-may-cry-5", "ad": "Devil May Cry 5", "steam_appid": 601150, "resmi_turkce": false},
-    {"id": "elden-ring", "ad": "ELDEN RING", "steam_appid": 1245620, "resmi_turkce": false},
-    {"id": "heavy-rain", "ad": "Heavy Rain", "steam_appid": 960910, "resmi_turkce": false},
-    {"id": "hollow-knight", "ad": "Hollow Knight", "steam_appid": 367520, "resmi_turkce": false},
-    {"id": "hollow-knight-silksong", "ad": "Hollow Knight: Silksong", "steam_appid": 1030300, "resmi_turkce": false},
-    {"id": "sekiro-shadows-die-twice", "ad": "Sekiro: Shadows Die Twice", "steam_appid": 814380, "resmi_turkce": false},
-    {"id": "split-fiction", "ad": "Split Fiction", "steam_appid": 2001120, "resmi_turkce": false}
-  ],
-  "ekipler": [
-    {"id": "anonymous-ceviri", "ad": "Anonymous Çeviri", "site": "https://anonymousceviri.com", "discord": "https://discord.gg/anonymous-ceviri", "izin_durumu": "bilgilendirilmedi"},
-    {"id": "apex-turkce-yama", "ad": "Apex Türkçe Yama", "site": "https://apexyama.com/", "izin_durumu": "bilgilendirilmedi", "not": "Discord adresi (https://discord.apexyama.com) şemanın kalıbına uymadığı için yazılmadı."},
-    {"id": "makine-ceviri", "ad": "Makine Çeviri", "site": "https://makineceviri.org/", "discord": "https://discord.com/invite/makine-ceviri-885595211806441482", "izin_durumu": "bilgilendirilmedi"},
-    {"id": "calypso-ceviri", "ad": "Calypso Çeviri", "site": "https://www.calypsoceviri.com", "discord": "https://discord.com/invite/9zJe7ttAjS", "izin_durumu": "bilgilendirilmedi"},
-    {"id": "hangar-ceviri", "ad": "Hangar Çeviri", "site": "https://hangarceviri.com", "discord": "https://discord.com/invite/aRk893bFkN", "izin_durumu": "bilgilendirilmedi"},
-    {"id": "patriots-ceviri", "ad": "PATRIOTS Çeviri", "site": "https://www.patriotsceviri.com.tr/", "discord": "https://discord.gg/5ZyFCvBzKy", "izin_durumu": "bilgilendirilmedi"},
-    {"id": "tg-yama", "ad": "TG Yama", "site": "https://tgyama.com/", "discord": "https://discord.gg/hM2MtQR", "izin_durumu": "bilgilendirilmedi"}
-  ],
-  "yamalar": [
-    {"id": "call-of-duty-modern-warfare-4--apex-turkce-yama", "oyun_id": "call-of-duty-modern-warfare-4", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.0", "link": "https://apexyama.com/turkce-yamalar/call-of-duty-modern-warfare-4", "guncelleme_tarihi": "2026-10-25", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "phantom-blade-zero--apex-turkce-yama", "oyun_id": "phantom-blade-zero", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.1", "link": "https://apexyama.com/turkce-yamalar/phantom-blade-zero", "guncelleme_tarihi": "2026-11-05", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-black-flag-resynced--apex-turkce-yama", "oyun_id": "assassins-creed-black-flag-resynced", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok", "yontem": "karisik", "oyun_surumu": "1.0.8", "yama_surumu": "1.8", "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-black-flag-resynced", "guncelleme_tarihi": "2026-10-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "call-of-duty-black-ops-ii--apex-turkce-yama", "oyun_id": "call-of-duty-black-ops-ii", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.2", "link": "https://apexyama.com/turkce-yamalar/call-of-duty-black-ops-ii", "guncelleme_tarihi": "2026-10-14", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hogwarts-legacy--apex-turkce-yama", "oyun_id": "hogwarts-legacy", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Herald ücretsiz (giriş gerekir); Oracle: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok", "yontem": "makine", "yama_surumu": "1.1", "link": "https://apexyama.com/turkce-yamalar/hogwarts-legacy", "guncelleme_tarihi": "2026-03-19", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "marvels-spider-man-2--apex-turkce-yama", "oyun_id": "marvels-spider-man-2", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.2", "link": "https://apexyama.com/turkce-yamalar/marvel-s-spider-man-2", "guncelleme_tarihi": "2026-01-31", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "mortal-kombat-1--apex-turkce-yama", "oyun_id": "mortal-kombat-1", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.3", "link": "https://apexyama.com/turkce-yamalar/mortal-kombat-1", "guncelleme_tarihi": "2025-12-01", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "onimusha-way-of-the-sword--apex-turkce-yama", "oyun_id": "onimusha-way-of-the-sword", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "makine", "yama_surumu": "1.0", "link": "https://apexyama.com/turkce-yamalar/onimusha-way-of-the-sword", "guncelleme_tarihi": "2026-09-05", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "reanimal--apex-turkce-yama", "oyun_id": "reanimal", "ekip_id": "apex-turkce-yama", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "1.0", "link": "https://apexyama.com/turkce-yamalar/reanimal", "guncelleme_tarihi": "2026-02-13", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Apex sitesinde giriş gerekir"]},
-    {"id": "resident-evil-7-biohazard--apex-turkce-yama", "oyun_id": "resident-evil-7-biohazard", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.2", "link": "https://apexyama.com/turkce-yamalar/resident-evil-7-biohazard", "guncelleme_tarihi": "2026-11-17", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-4-remake--apex-turkce-yama", "oyun_id": "resident-evil-4-remake", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "2.1.1", "link": "https://apexyama.com/turkce-yamalar/resident-evil-4-remake", "guncelleme_tarihi": "2026-02-12", "son_kontrol_tarihi": "2026-11-16"},
-    {"id": "resident-evil-village--apex-turkce-yama", "oyun_id": "resident-evil-village", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.2", "link": "https://apexyama.com/turkce-yamalar/resident-evil-village", "guncelleme_tarihi": "2026-11-17", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-f--apex-turkce-yama", "oyun_id": "silent-hill-f", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok", "yontem": "karisik", "yama_surumu": "2", "link": "https://apexyama.com/turkce-yamalar/silent-hill-f", "guncelleme_tarihi": "2026-03-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-2-remake--apex-turkce-yama", "oyun_id": "silent-hill-2-remake", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.0", "link": "https://apexyama.com/turkce-yamalar/silent-hill-2-remake", "guncelleme_tarihi": "2025-10-06", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-townfall--apex-turkce-yama", "oyun_id": "silent-hill-townfall", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "makine", "yama_surumu": "1.0", "link": "https://apexyama.com/turkce-yamalar/silent-hill-townfall", "guncelleme_tarihi": "2026-09-22", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-requiem--anonymous-ceviri", "oyun_id": "resident-evil-requiem", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/resident-evil-requiem-turkce-yama", "guncelleme_tarihi": "2026-02-28", "son_kontrol_tarihi": "2026-11-16"},
-    {"id": "resident-evil-requiem--apex-turkce-yama", "oyun_id": "resident-evil-requiem", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok", "yontem": "karisik", "yama_surumu": "1.4", "link": "https://apexyama.com/turkce-yamalar/resident-evil-requiem", "guncelleme_tarihi": "2026-05-15", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-mirage--apex-turkce-yama", "oyun_id": "assassins-creed-mirage", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor", "yontem": "elle", "yama_surumu": "1.1", "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-mirage", "guncelleme_tarihi": "2025-12-18", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-shadows--apex-turkce-yama", "oyun_id": "assassins-creed-shadows", "ekip_id": "apex-turkce-yama", "ucret": "ucretli", "fiyat_notu": "Oracle ve Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok", "yontem": "karisik", "yama_surumu": "1.1.11.1", "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-shadows", "guncelleme_tarihi": "2026-10-02", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "heavy-rain--anonymous-ceviri", "oyun_id": "heavy-rain", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/heavy-rain-turkce-yama", "guncelleme_tarihi": "2019-08-01", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "control-ultimate-edition--anonymous-ceviri", "oyun_id": "control-ultimate-edition", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/control-ultimate-edition-turkce-yama", "guncelleme_tarihi": "2020-09-20", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "call-of-duty-black-ops-ii--anonymous-ceviri", "oyun_id": "call-of-duty-black-ops-ii", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/call-of-duty-black-ops-ii-turkce-yama", "guncelleme_tarihi": "2020-12-29", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "it-takes-two--anonymous-ceviri", "oyun_id": "it-takes-two", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/it-takes-two-turkce-yama", "guncelleme_tarihi": "2021-04-05", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "a-way-out--anonymous-ceviri", "oyun_id": "a-way-out", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/a-way-out-turkce-yama", "guncelleme_tarihi": "2022-12-30", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hogwarts-legacy--anonymous-ceviri", "oyun_id": "hogwarts-legacy", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/hogwarts-legacy-turkce-yama", "guncelleme_tarihi": "2023-04-20", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "sekiro-shadows-die-twice--anonymous-ceviri", "oyun_id": "sekiro-shadows-die-twice", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/sekiro-shadows-die-twice-turkce-yama", "guncelleme_tarihi": "2023-06-02", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-7-biohazard--anonymous-ceviri", "oyun_id": "resident-evil-7-biohazard", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/resident-evil-7-biohazard-turkce-yama", "guncelleme_tarihi": "2023-06-26", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-village--anonymous-ceviri", "oyun_id": "resident-evil-village", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/resident-evil-village-turkce-yama", "guncelleme_tarihi": "2023-08-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-mirage--anonymous-ceviri", "oyun_id": "assassins-creed-mirage", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-mirage-turkce-yama", "guncelleme_tarihi": "2025-12-16", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "devil-may-cry-5--anonymous-ceviri", "oyun_id": "devil-may-cry-5", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/devil-may-cry-5-turkce-yama", "guncelleme_tarihi": "2024-03-12", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "alone-in-the-dark-2024--anonymous-ceviri", "oyun_id": "alone-in-the-dark-2024", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/alone-in-the-dark-turkce-yama", "guncelleme_tarihi": "2024-04-17", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "mortal-kombat-1--anonymous-ceviri", "oyun_id": "mortal-kombat-1", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/mortal-kombat-1-turkce-yama", "guncelleme_tarihi": "2025-02-23", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "elden-ring--anonymous-ceviri", "oyun_id": "elden-ring", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/elden-ring-turkce-yama", "guncelleme_tarihi": "2024-06-30", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-2-remake--anonymous-ceviri", "oyun_id": "silent-hill-2-remake", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/silent-hill-2-turkce-yama", "guncelleme_tarihi": "2024-10-06", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "marvels-spider-man-2--anonymous-ceviri", "oyun_id": "marvels-spider-man-2", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/marvel-s-spider-man-2-turkce-yama", "guncelleme_tarihi": "2025-01-31", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight--anonymous-ceviri", "oyun_id": "hollow-knight", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/hollow-knight-turkce-yama", "guncelleme_tarihi": "2025-04-16", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "split-fiction--anonymous-ceviri", "oyun_id": "split-fiction", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/split-fiction-turkce-yama", "guncelleme_tarihi": "2025-03-08", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-shadows--anonymous-ceviri", "oyun_id": "assassins-creed-shadows", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-shadows-turkce-yama", "guncelleme_tarihi": "2025-12-16", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight-silksong--anonymous-ceviri", "oyun_id": "hollow-knight-silksong", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/hollow-knight-silksong-turkce-yama", "guncelleme_tarihi": "2025-09-08", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-f--anonymous-ceviri", "oyun_id": "silent-hill-f", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/silent-hill-f-turkce-yama", "guncelleme_tarihi": "2025-09-23", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "cuphead--anonymous-ceviri", "oyun_id": "cuphead", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/cuphead-turkce-yama", "guncelleme_tarihi": "2025-10-18", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "reanimal--anonymous-ceviri", "oyun_id": "reanimal", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/reanimal-turkce-yama", "guncelleme_tarihi": "2026-02-18", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-black-flag-resynced--anonymous-ceviri", "oyun_id": "assassins-creed-black-flag-resynced", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-black-flag-resynced-turkce-yama", "guncelleme_tarihi": "2026-07-12", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "onimusha-way-of-the-sword--anonymous-ceviri", "oyun_id": "onimusha-way-of-the-sword", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/onimusha-way-of-the-sword-turkce-yama", "guncelleme_tarihi": "2026-09-18", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-townfall--anonymous-ceviri", "oyun_id": "silent-hill-townfall", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/silent-hill-townfall-turkce-yama", "guncelleme_tarihi": "2026-09-24", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "call-of-duty-modern-warfare-4--anonymous-ceviri", "oyun_id": "call-of-duty-modern-warfare-4", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/call-of-duty-modern-warfare-4-turkce-yama", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "phantom-blade-zero--anonymous-ceviri", "oyun_id": "phantom-blade-zero", "ekip_id": "anonymous-ceviri", "ucret": "ucretli", "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok", "yontem": "elle", "link": "https://anonymousceviri.com/ceviriler/phantom-blade-zero-turkce-yama", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "phantom-blade-zero--hangar-ceviri", "oyun_id": "phantom-blade-zero", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/phantom-blade-zero-turkce-yama/149", "guncelleme_tarihi": "2026-10-31", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "call-of-duty-modern-warfare-4--hangar-ceviri", "oyun_id": "call-of-duty-modern-warfare-4", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "yama_surumu": "v2.5", "link": "https://hangarceviri.com/turkce-yama/call-of-duty-modern-warfare-4-turkce-yama/145", "guncelleme_tarihi": "2026-10-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-7-biohazard--hangar-ceviri", "oyun_id": "resident-evil-7-biohazard", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/resident-evil-7-biohazard-turkce-yama/56", "guncelleme_tarihi": "2025-01-13", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-village--hangar-ceviri", "oyun_id": "resident-evil-village", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/resident-evil-8-village-turkce-yama/81", "guncelleme_tarihi": "2025-08-07", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-requiem--hangar-ceviri", "oyun_id": "resident-evil-requiem", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/resident-evil-requiem-re9-turkce-yama/99", "guncelleme_tarihi": "2026-05-24", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-2-remake--hangar-ceviri", "oyun_id": "silent-hill-2-remake", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/silent-hill-2-turkce-yama/48", "guncelleme_tarihi": "2024-12-15", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "mortal-kombat-1--hangar-ceviri", "oyun_id": "mortal-kombat-1", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/mortal-kombat-1-turkce-yama/85", "guncelleme_tarihi": "2026-02-13", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "a-way-out--hangar-ceviri", "oyun_id": "a-way-out", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/a-way-out-turkce-yama/47", "guncelleme_tarihi": "2024-12-15", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "alone-in-the-dark-2024--hangar-ceviri", "oyun_id": "alone-in-the-dark-2024", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/alone-in-the-dark-turkce-yama/41", "guncelleme_tarihi": "2024-11-25", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "cuphead--hangar-ceviri", "oyun_id": "cuphead", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/cuphead-turkce-yama/114", "guncelleme_tarihi": "2026-09-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight--hangar-ceviri", "oyun_id": "hollow-knight", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/hollow-knight-turkce-yama/142", "guncelleme_tarihi": "2026-10-12", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight-silksong--hangar-ceviri", "oyun_id": "hollow-knight-silksong", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/hollow-knight-silksong-turkce-yama/90", "guncelleme_tarihi": "2026-02-14", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "it-takes-two--hangar-ceviri", "oyun_id": "it-takes-two", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/it-takes-two-turkce-yama/60", "guncelleme_tarihi": "2025-02-06", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "onimusha-way-of-the-sword--hangar-ceviri", "oyun_id": "onimusha-way-of-the-sword", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/onimusha-way-of-the-sword-turkce-yama/118", "guncelleme_tarihi": "2026-09-26", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "reanimal--hangar-ceviri", "oyun_id": "reanimal", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/reanimal-turkce-yama/89", "guncelleme_tarihi": "2026-02-13", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "split-fiction--hangar-ceviri", "oyun_id": "split-fiction", "ekip_id": "hangar-ceviri", "ucret": "ucretsiz", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/split-fiction-turkce-yama/65", "guncelleme_tarihi": "2025-04-09", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hogwarts-legacy--hangar-ceviri", "oyun_id": "hogwarts-legacy", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.3", "link": "https://hangarceviri.com/turkce-yama/hogwarts-legacy-turkce-yama/190", "guncelleme_tarihi": "2026-11-03", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "elden-ring--hangar-ceviri", "oyun_id": "elden-ring", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/elden-ring-turkce-yama/179", "guncelleme_tarihi": "2026-10-07", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-f--hangar-ceviri", "oyun_id": "silent-hill-f", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/silent-hill-f-turkce-yama/138", "guncelleme_tarihi": "2026-10-17", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-townfall--hangar-ceviri", "oyun_id": "silent-hill-townfall", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "link": "https://hangarceviri.com/turkce-yama/silent-hill-townfall-turkce-yama/116", "guncelleme_tarihi": "2026-09-24", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "marvels-spider-man-2--hangar-ceviri", "oyun_id": "marvels-spider-man-2", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.5", "link": "https://hangarceviri.com/turkce-yama/marvel-s-spider-man-2-turkce-yama/238", "guncelleme_tarihi": "2026-11-11", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "sekiro-shadows-die-twice--hangar-ceviri", "oyun_id": "sekiro-shadows-die-twice", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/sekiro-shadows-die-twice-turkce-yama/208", "guncelleme_tarihi": "2026-10-26", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "devil-may-cry-5--hangar-ceviri", "oyun_id": "devil-may-cry-5", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/devil-may-cry-5-turkce-yama/177", "guncelleme_tarihi": "2026-10-17", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "control-ultimate-edition--hangar-ceviri", "oyun_id": "control-ultimate-edition", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/control-ultimate-edition-turkce-yama/170", "guncelleme_tarihi": "2026-10-14", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "heavy-rain--hangar-ceviri", "oyun_id": "heavy-rain", "ekip_id": "hangar-ceviri", "ucret": "ucretli", "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL", "yontem": "bilinmiyor", "yama_surumu": "v1.0", "link": "https://hangarceviri.com/turkce-yama/heavy-rain-turkce-yama/186", "guncelleme_tarihi": "2026-10-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "a-way-out--makine-ceviri", "oyun_id": "a-way-out", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/a-way-out", "guncelleme_tarihi": "2026-03-01", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "alone-in-the-dark-2024--makine-ceviri", "oyun_id": "alone-in-the-dark-2024", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/alone-in-the-dark", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-black-flag-resynced--makine-ceviri", "oyun_id": "assassins-creed-black-flag-resynced", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/assassin-s-creed-black-flag-resynced", "guncelleme_tarihi": "2026-11-02", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-mirage--makine-ceviri", "oyun_id": "assassins-creed-mirage", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/assassin-s-creed-mirage", "guncelleme_tarihi": "2026-01-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "assassins-creed-shadows--makine-ceviri", "oyun_id": "assassins-creed-shadows", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/assassin-s-creed-shadows", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "call-of-duty-modern-warfare-4--makine-ceviri", "oyun_id": "call-of-duty-modern-warfare-4", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/call-of-duty-modern-warfare-4", "guncelleme_tarihi": "2026-11-02", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "control-ultimate-edition--makine-ceviri", "oyun_id": "control-ultimate-edition", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/control-ultimate-edition", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "cuphead--makine-ceviri", "oyun_id": "cuphead", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/cuphead", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "devil-may-cry-5--makine-ceviri", "oyun_id": "devil-may-cry-5", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/devil-may-cry-5", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "elden-ring--makine-ceviri", "oyun_id": "elden-ring", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/elden-ring", "guncelleme_tarihi": "2026-10-30", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "heavy-rain--makine-ceviri", "oyun_id": "heavy-rain", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/heavy-rain", "guncelleme_tarihi": "2026-11-02", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hogwarts-legacy--makine-ceviri", "oyun_id": "hogwarts-legacy", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/hogwarts-legacy", "guncelleme_tarihi": "2026-02-01", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight--makine-ceviri", "oyun_id": "hollow-knight", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/hollow-knight", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "hollow-knight-silksong--makine-ceviri", "oyun_id": "hollow-knight-silksong", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/hollow-knight-silksong", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "it-takes-two--makine-ceviri", "oyun_id": "it-takes-two", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/it-takes-two", "guncelleme_tarihi": "2026-02-21", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "marvels-spider-man-2--makine-ceviri", "oyun_id": "marvels-spider-man-2", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/marvel-s-spider-man-2", "guncelleme_tarihi": "2026-01-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "mortal-kombat-1--makine-ceviri", "oyun_id": "mortal-kombat-1", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/mortal-kombat-1", "guncelleme_tarihi": "2026-03-15", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "phantom-blade-zero--makine-ceviri", "oyun_id": "phantom-blade-zero", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/phantom-blade-zero", "guncelleme_tarihi": "2026-11-06", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "reanimal--makine-ceviri", "oyun_id": "reanimal", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/reanimal", "guncelleme_tarihi": "2026-02-13", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-7-biohazard--makine-ceviri", "oyun_id": "resident-evil-7-biohazard", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/resident-evil-7-biohazard", "guncelleme_tarihi": "2026-01-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-4-remake--makine-ceviri", "oyun_id": "resident-evil-4-remake", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/resident-evil-4", "guncelleme_tarihi": "2026-02-03", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "resident-evil-village--makine-ceviri", "oyun_id": "resident-evil-village", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/resident-evil-village", "guncelleme_tarihi": "2026-02-12", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "sekiro-shadows-die-twice--makine-ceviri", "oyun_id": "sekiro-shadows-die-twice", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/sekiro-shadows-die-twice", "guncelleme_tarihi": "2026-10-08", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-2-remake--makine-ceviri", "oyun_id": "silent-hill-2-remake", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/silent-hill-2", "guncelleme_tarihi": "2026-05-18", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "silent-hill-f--makine-ceviri", "oyun_id": "silent-hill-f", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/silent-hill-f", "guncelleme_tarihi": "2026-01-28", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "split-fiction--makine-ceviri", "oyun_id": "split-fiction", "ekip_id": "makine-ceviri", "ucret": "ucretsiz", "yontem": "karisik", "link": "https://makineceviri.org/oyunlar/split-fiction", "guncelleme_tarihi": "2026-03-01", "son_kontrol_tarihi": "2026-11-17"},
-    {"id": "phantom-blade-zero--calypso-ceviri", "oyun_id": "phantom-blade-zero", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V3", "link": "https://www.calypsoceviri.com/turkce-yamalar/phantom-blade-zero-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "call-of-duty-modern-warfare-4--calypso-ceviri", "oyun_id": "call-of-duty-modern-warfare-4", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V3", "link": "https://www.calypsoceviri.com/turkce-yamalar/call-of-duty-modern-warfare-4-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "silent-hill-townfall--calypso-ceviri", "oyun_id": "silent-hill-townfall", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V3", "link": "https://www.calypsoceviri.com/turkce-yamalar/silent-hill-townfall-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "onimusha-way-of-the-sword--calypso-ceviri", "oyun_id": "onimusha-way-of-the-sword", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V2", "link": "https://www.calypsoceviri.com/turkce-yamalar/onimusha-way-of-the-sword-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "it-takes-two--calypso-ceviri", "oyun_id": "it-takes-two", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "elle", "yama_surumu": "V1", "link": "https://www.calypsoceviri.com/turkce-yamalar/it-takes-two-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "assassins-creed-black-flag-resynced--calypso-ceviri", "oyun_id": "assassins-creed-black-flag-resynced", "ekip_id": "calypso-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V3", "link": "https://www.calypsoceviri.com/turkce-yamalar/assassins-creed-black-flag-resynced-turkce-yama-indir", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},
-    {"id": "call-of-duty-black-ops-ii--patriots-ceviri", "oyun_id": "call-of-duty-black-ops-ii", "ekip_id": "patriots-ceviri", "ucret": "ucretsiz", "yontem": "makine", "yama_surumu": "V2.0", "link": "https://www.patriotsceviri.com.tr/ceviriler/call-of-duty-black-ops-2", "son_kontrol_tarihi": "2026-11-17", "uyarilar": ["Sayfada Shopier ödeme seçeneği de görünüyor; ücret doğrulanmalı"]},
-    {"id": "call-of-duty-black-ops-ii--tg-yama", "oyun_id": "call-of-duty-black-ops-ii", "ekip_id": "tg-yama", "ucret": "ucretli", "fiyat_notu": "129,99 TL (mağaza paketi)", "yontem": "bilinmiyor", "link": "https://tgyama.com/call-of-duty-black-ops-ii-turkce-yama/", "son_kontrol_tarihi": "2026-11-17"}
-  ]
+ "$schema": "./katalog.schema.json",
+ "sema_surumu": 1,
+ "katalog_tarihi": "2026-11-17",
+ "oyunlar": [
+  {
+   "id": "call-of-duty-modern-warfare-4",
+   "ad": "Call of Duty: Modern Warfare 4",
+   "steam_appid": 4435490,
+   "resmi_turkce": false
+  },
+  {
+   "id": "phantom-blade-zero",
+   "ad": "Phantom Blade Zero",
+   "steam_appid": 4115450,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-black-flag-resynced",
+   "ad": "Assassin's Creed Black Flag Resynced",
+   "steam_appid": 3751950,
+   "resmi_turkce": false
+  },
+  {
+   "id": "call-of-duty-black-ops-ii",
+   "ad": "Call of Duty: Black Ops II",
+   "steam_appid": 202970,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hogwarts-legacy",
+   "ad": "Hogwarts Legacy",
+   "steam_appid": 990080,
+   "resmi_turkce": false
+  },
+  {
+   "id": "it-takes-two",
+   "ad": "It Takes Two",
+   "steam_appid": 1426210,
+   "resmi_turkce": false
+  },
+  {
+   "id": "marvels-spider-man-2",
+   "ad": "Marvel's Spider-Man 2",
+   "steam_appid": 2651280,
+   "resmi_turkce": false
+  },
+  {
+   "id": "mortal-kombat-1",
+   "ad": "Mortal Kombat 1",
+   "steam_appid": 1971870,
+   "resmi_turkce": false
+  },
+  {
+   "id": "onimusha-way-of-the-sword",
+   "ad": "Onimusha: Way of the Sword",
+   "steam_appid": 2638890,
+   "resmi_turkce": false
+  },
+  {
+   "id": "reanimal",
+   "ad": "REANIMAL",
+   "steam_appid": 2129530,
+   "resmi_turkce": false
+  },
+  {
+   "id": "resident-evil-7-biohazard",
+   "ad": "Resident Evil 7 Biohazard",
+   "steam_appid": 418370,
+   "resmi_turkce": false
+  },
+  {
+   "id": "resident-evil-4-remake",
+   "ad": "Resident Evil 4 (Remake)",
+   "steam_appid": 2050650,
+   "resmi_turkce": false
+  },
+  {
+   "id": "resident-evil-village",
+   "ad": "Resident Evil Village",
+   "steam_appid": 1196590,
+   "resmi_turkce": false
+  },
+  {
+   "id": "silent-hill-f",
+   "ad": "Silent Hill f",
+   "steam_appid": 2947440,
+   "resmi_turkce": false
+  },
+  {
+   "id": "silent-hill-2-remake",
+   "ad": "Silent Hill 2 (Remake)",
+   "steam_appid": 2124490,
+   "resmi_turkce": false
+  },
+  {
+   "id": "silent-hill-townfall",
+   "ad": "Silent Hill: Townfall",
+   "steam_appid": 1636440,
+   "resmi_turkce": false
+  },
+  {
+   "id": "resident-evil-requiem",
+   "ad": "Resident Evil Requiem",
+   "steam_appid": 3764200,
+   "resmi_turkce": false
+  },
+  {
+   "id": "a-way-out",
+   "ad": "A Way Out",
+   "steam_appid": 1222700,
+   "resmi_turkce": false
+  },
+  {
+   "id": "alone-in-the-dark-2024",
+   "ad": "Alone in the Dark (2024)",
+   "steam_appid": 1310410,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-mirage",
+   "ad": "Assassin's Creed Mirage",
+   "steam_appid": 3035570,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-shadows",
+   "ad": "Assassin's Creed Shadows",
+   "steam_appid": 3159330,
+   "resmi_turkce": false
+  },
+  {
+   "id": "control-ultimate-edition",
+   "ad": "CONTROL Ultimate Edition",
+   "steam_appid": 870780,
+   "resmi_turkce": false
+  },
+  {
+   "id": "cuphead",
+   "ad": "Cuphead",
+   "steam_appid": 268910,
+   "resmi_turkce": false
+  },
+  {
+   "id": "devil-may-cry-5",
+   "ad": "Devil May Cry 5",
+   "steam_appid": 601150,
+   "resmi_turkce": false
+  },
+  {
+   "id": "elden-ring",
+   "ad": "ELDEN RING",
+   "steam_appid": 1245620,
+   "resmi_turkce": false
+  },
+  {
+   "id": "heavy-rain",
+   "ad": "Heavy Rain",
+   "steam_appid": 960910,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hollow-knight",
+   "ad": "Hollow Knight",
+   "steam_appid": 367520,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hollow-knight-silksong",
+   "ad": "Hollow Knight: Silksong",
+   "steam_appid": 1030300,
+   "resmi_turkce": false
+  },
+  {
+   "id": "sekiro-shadows-die-twice",
+   "ad": "Sekiro: Shadows Die Twice",
+   "steam_appid": 814380,
+   "resmi_turkce": false
+  },
+  {
+   "id": "split-fiction",
+   "ad": "Split Fiction",
+   "steam_appid": 2001120,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hades",
+   "ad": "Hades",
+   "steam_appid": 1145360,
+   "resmi_turkce": false
+  },
+  {
+   "id": "dark-souls-iii",
+   "ad": "DARK SOULS III",
+   "steam_appid": 374320,
+   "resmi_turkce": false
+  },
+  {
+   "id": "halo-the-master-chief-collection",
+   "ad": "Halo: The Master Chief Collection",
+   "steam_appid": 976730,
+   "resmi_turkce": false
+  },
+  {
+   "id": "life-is-strange-true-colors",
+   "ad": "Life is Strange: True Colors",
+   "steam_appid": 936790,
+   "resmi_turkce": false
+  },
+  {
+   "id": "deathloop",
+   "ad": "DEATHLOOP",
+   "steam_appid": 1252330,
+   "resmi_turkce": false
+  },
+  {
+   "id": "kena-bridge-of-spirits",
+   "ad": "Kena: Bridge of Spirits",
+   "steam_appid": 1954200,
+   "resmi_turkce": false
+  },
+  {
+   "id": "marvels-spider-man-remastered",
+   "ad": "Marvel's Spider-Man Remastered",
+   "steam_appid": 1817070,
+   "resmi_turkce": false
+  },
+  {
+   "id": "diablo-ii-resurrected",
+   "ad": "Diablo II: Resurrected",
+   "steam_appid": 2536520,
+   "resmi_turkce": false
+  },
+  {
+   "id": "marvels-spider-man-miles-morales",
+   "ad": "Marvel's Spider-Man: Miles Morales",
+   "steam_appid": 1817190,
+   "resmi_turkce": false
+  },
+  {
+   "id": "a-plague-tale-requiem",
+   "ad": "A Plague Tale: Requiem",
+   "steam_appid": 1182900,
+   "resmi_turkce": false
+  },
+  {
+   "id": "halo-infinite",
+   "ad": "Halo Infinite",
+   "steam_appid": 1240440,
+   "resmi_turkce": false
+  },
+  {
+   "id": "the-wolf-among-us",
+   "ad": "The Wolf Among Us",
+   "steam_appid": 250320,
+   "resmi_turkce": false
+  },
+  {
+   "id": "high-on-life",
+   "ad": "High On Life",
+   "steam_appid": 1583230,
+   "resmi_turkce": false
+  },
+  {
+   "id": "the-dark-pictures-anthology-the-devil-in-me",
+   "ad": "The Dark Pictures Anthology: The Devil in Me",
+   "steam_appid": 1567020,
+   "resmi_turkce": false
+  },
+  {
+   "id": "watch-dogs",
+   "ad": "Watch_Dogs",
+   "steam_appid": 243470,
+   "resmi_turkce": false
+  },
+  {
+   "id": "atomic-heart",
+   "ad": "Atomic Heart",
+   "steam_appid": 668580,
+   "resmi_turkce": false
+  },
+  {
+   "id": "batman-arkham-knight",
+   "ad": "Batman: Arkham Knight",
+   "steam_appid": 208650,
+   "resmi_turkce": false
+  },
+  {
+   "id": "brothers-a-tale-of-two-sons-remake",
+   "ad": "Brothers: A Tale of Two Sons Remake",
+   "steam_appid": 2153350,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-valhalla",
+   "ad": "Assassin's Creed Valhalla",
+   "steam_appid": 2208920,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-odyssey",
+   "ad": "Assassin's Creed Odyssey",
+   "steam_appid": 812140,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hi-fi-rush",
+   "ad": "Hi-Fi RUSH",
+   "steam_appid": 1817230,
+   "resmi_turkce": false
+  },
+  {
+   "id": "still-wakes-the-deep",
+   "ad": "Still Wakes the Deep",
+   "steam_appid": 1622910,
+   "resmi_turkce": false
+  },
+  {
+   "id": "ghostwire-tokyo",
+   "ad": "Ghostwire: Tokyo",
+   "steam_appid": 1475810,
+   "resmi_turkce": false
+  },
+  {
+   "id": "indiana-jones-and-the-great-circle",
+   "ad": "Indiana Jones and the Great Circle",
+   "steam_appid": 2677660,
+   "resmi_turkce": false
+  },
+  {
+   "id": "final-fantasy-vii-rebirth",
+   "ad": "FINAL FANTASY VII REBIRTH",
+   "steam_appid": 2909400,
+   "resmi_turkce": false
+  },
+  {
+   "id": "the-elder-scrolls-iv-oblivion-remastered",
+   "ad": "The Elder Scrolls IV: Oblivion Remastered",
+   "steam_appid": 2623190,
+   "resmi_turkce": false
+  },
+  {
+   "id": "road-96",
+   "ad": "Road 96",
+   "steam_appid": 1466640,
+   "resmi_turkce": false
+  },
+  {
+   "id": "raft",
+   "ad": "Raft",
+   "steam_appid": 648800,
+   "resmi_turkce": false
+  },
+  {
+   "id": "call-of-duty-black-ops-cold-war",
+   "ad": "Call of Duty: Black Ops Cold War",
+   "steam_appid": 1985810,
+   "resmi_turkce": false
+  },
+  {
+   "id": "high-on-life-2",
+   "ad": "High On Life 2",
+   "steam_appid": 2069250,
+   "resmi_turkce": false
+  },
+  {
+   "id": "starfield",
+   "ad": "Starfield",
+   "steam_appid": 1716740,
+   "resmi_turkce": false
+  },
+  {
+   "id": "pragmata",
+   "ad": "PRAGMATA",
+   "steam_appid": 3357650,
+   "resmi_turkce": false
+  },
+  {
+   "id": "rise-of-the-tomb-raider",
+   "ad": "Rise of the Tomb Raider",
+   "steam_appid": 391220,
+   "resmi_turkce": false
+  },
+  {
+   "id": "lego-batman-legacy-of-the-dark-knight",
+   "ad": "LEGO Batman: Legacy of the Dark Knight",
+   "steam_appid": 2215200,
+   "resmi_turkce": false
+  },
+  {
+   "id": "halo-campaign-evolved",
+   "ad": "Halo: Campaign Evolved",
+   "steam_appid": 2806050,
+   "resmi_turkce": false
+  },
+  {
+   "id": "clive-barkers-hellraiser-revival",
+   "ad": "Clive Barker's Hellraiser: Revival",
+   "steam_appid": 1551980,
+   "resmi_turkce": false
+  },
+  {
+   "id": "dressmaker",
+   "ad": "Dressmaker",
+   "steam_appid": 4019220,
+   "resmi_turkce": false
+  },
+  {
+   "id": "hitman-world-of-assassination",
+   "ad": "HITMAN World of Assassination",
+   "steam_appid": 1659040,
+   "resmi_turkce": false
+  },
+  {
+   "id": "battlefield-6",
+   "ad": "Battlefield 6",
+   "steam_appid": 2807960,
+   "resmi_turkce": false
+  },
+  {
+   "id": "mafia-definitive-edition",
+   "ad": "Mafia: Definitive Edition",
+   "steam_appid": 1030840,
+   "resmi_turkce": false
+  },
+  {
+   "id": "dead-space",
+   "ad": "Dead Space",
+   "steam_appid": 1693980,
+   "resmi_turkce": false
+  },
+  {
+   "id": "cities-skylines-ii",
+   "ad": "Cities: Skylines II",
+   "steam_appid": 949230,
+   "resmi_turkce": false
+  },
+  {
+   "id": "lies-of-p",
+   "ad": "Lies of P",
+   "steam_appid": 1627720,
+   "resmi_turkce": false
+  },
+  {
+   "id": "little-nightmares-ii",
+   "ad": "Little Nightmares II",
+   "steam_appid": 860510,
+   "resmi_turkce": false
+  },
+  {
+   "id": "alan-wake",
+   "ad": "Alan Wake",
+   "steam_appid": 108710,
+   "resmi_turkce": false
+  },
+  {
+   "id": "red-dead-redemption-2",
+   "ad": "Red Dead Redemption 2",
+   "steam_appid": 1174180,
+   "resmi_turkce": false
+  }
+ ],
+ "ekipler": [
+  {
+   "id": "anonymous-ceviri",
+   "ad": "Anonymous Çeviri",
+   "site": "https://anonymousceviri.com",
+   "discord": "https://discord.gg/anonymous-ceviri",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "apex-turkce-yama",
+   "ad": "Apex Türkçe Yama",
+   "site": "https://apexyama.com/",
+   "izin_durumu": "bilgilendirilmedi",
+   "not": "Discord adresi (https://discord.apexyama.com) şemanın kalıbına uymadığı için yazılmadı."
+  },
+  {
+   "id": "makine-ceviri",
+   "ad": "Makine Çeviri",
+   "site": "https://makineceviri.org/",
+   "discord": "https://discord.com/invite/makine-ceviri-885595211806441482",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "calypso-ceviri",
+   "ad": "Calypso Çeviri",
+   "site": "https://www.calypsoceviri.com",
+   "discord": "https://discord.com/invite/9zJe7ttAjS",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "hangar-ceviri",
+   "ad": "Hangar Çeviri",
+   "site": "https://hangarceviri.com",
+   "discord": "https://discord.com/invite/aRk893bFkN",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "patriots-ceviri",
+   "ad": "PATRIOTS Çeviri",
+   "site": "https://www.patriotsceviri.com.tr/",
+   "discord": "https://discord.gg/5ZyFCvBzKy",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "tg-yama",
+   "ad": "TG Yama",
+   "site": "https://tgyama.com/",
+   "discord": "https://discord.gg/hM2MtQR",
+   "izin_durumu": "bilgilendirilmedi"
+  },
+  {
+   "id": "sinnerclown-ceviri",
+   "ad": "Sinnerclown Çeviri Ekibi",
+   "site": "https://sinnerclownceviri.net",
+   "discord": "https://discord.gg/nApvcT6Tt6",
+   "izin_durumu": "bilgilendirilmedi"
+  }
+ ],
+ "yamalar": [
+  {
+   "id": "call-of-duty-modern-warfare-4--apex-turkce-yama",
+   "oyun_id": "call-of-duty-modern-warfare-4",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.0",
+   "link": "https://apexyama.com/turkce-yamalar/call-of-duty-modern-warfare-4",
+   "guncelleme_tarihi": "2026-10-25",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "phantom-blade-zero--apex-turkce-yama",
+   "oyun_id": "phantom-blade-zero",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.1",
+   "link": "https://apexyama.com/turkce-yamalar/phantom-blade-zero",
+   "guncelleme_tarihi": "2026-11-05",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-black-flag-resynced--apex-turkce-yama",
+   "oyun_id": "assassins-creed-black-flag-resynced",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok",
+   "yontem": "karisik",
+   "oyun_surumu": "1.0.8",
+   "yama_surumu": "1.8",
+   "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-black-flag-resynced",
+   "guncelleme_tarihi": "2026-10-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "call-of-duty-black-ops-ii--apex-turkce-yama",
+   "oyun_id": "call-of-duty-black-ops-ii",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.2",
+   "link": "https://apexyama.com/turkce-yamalar/call-of-duty-black-ops-ii",
+   "guncelleme_tarihi": "2026-10-14",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hogwarts-legacy--apex-turkce-yama",
+   "oyun_id": "hogwarts-legacy",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Herald ücretsiz (giriş gerekir); Oracle: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok",
+   "yontem": "makine",
+   "yama_surumu": "1.1",
+   "link": "https://apexyama.com/turkce-yamalar/hogwarts-legacy",
+   "guncelleme_tarihi": "2026-03-19",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "marvels-spider-man-2--apex-turkce-yama",
+   "oyun_id": "marvels-spider-man-2",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.2",
+   "link": "https://apexyama.com/turkce-yamalar/marvel-s-spider-man-2",
+   "guncelleme_tarihi": "2026-01-31",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "mortal-kombat-1--apex-turkce-yama",
+   "oyun_id": "mortal-kombat-1",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.3",
+   "link": "https://apexyama.com/turkce-yamalar/mortal-kombat-1",
+   "guncelleme_tarihi": "2025-12-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "onimusha-way-of-the-sword--apex-turkce-yama",
+   "oyun_id": "onimusha-way-of-the-sword",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "1.0",
+   "link": "https://apexyama.com/turkce-yamalar/onimusha-way-of-the-sword",
+   "guncelleme_tarihi": "2026-09-05",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "reanimal--apex-turkce-yama",
+   "oyun_id": "reanimal",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "1.0",
+   "link": "https://apexyama.com/turkce-yamalar/reanimal",
+   "guncelleme_tarihi": "2026-02-13",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Apex sitesinde giriş gerekir"
+   ]
+  },
+  {
+   "id": "resident-evil-7-biohazard--apex-turkce-yama",
+   "oyun_id": "resident-evil-7-biohazard",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.2",
+   "link": "https://apexyama.com/turkce-yamalar/resident-evil-7-biohazard",
+   "guncelleme_tarihi": "2026-11-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-4-remake--apex-turkce-yama",
+   "oyun_id": "resident-evil-4-remake",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "2.1.1",
+   "link": "https://apexyama.com/turkce-yamalar/resident-evil-4-remake",
+   "guncelleme_tarihi": "2026-02-12",
+   "son_kontrol_tarihi": "2026-11-16"
+  },
+  {
+   "id": "resident-evil-village--apex-turkce-yama",
+   "oyun_id": "resident-evil-village",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.2",
+   "link": "https://apexyama.com/turkce-yamalar/resident-evil-village",
+   "guncelleme_tarihi": "2026-11-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-f--apex-turkce-yama",
+   "oyun_id": "silent-hill-f",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok",
+   "yontem": "karisik",
+   "yama_surumu": "2",
+   "link": "https://apexyama.com/turkce-yamalar/silent-hill-f",
+   "guncelleme_tarihi": "2026-03-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-2-remake--apex-turkce-yama",
+   "oyun_id": "silent-hill-2-remake",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.0",
+   "link": "https://apexyama.com/turkce-yamalar/silent-hill-2-remake",
+   "guncelleme_tarihi": "2025-10-06",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-townfall--apex-turkce-yama",
+   "oyun_id": "silent-hill-townfall",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "1.0",
+   "link": "https://apexyama.com/turkce-yamalar/silent-hill-townfall",
+   "guncelleme_tarihi": "2026-09-22",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-requiem--anonymous-ceviri",
+   "oyun_id": "resident-evil-requiem",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/resident-evil-requiem-turkce-yama",
+   "guncelleme_tarihi": "2026-02-28",
+   "son_kontrol_tarihi": "2026-11-16"
+  },
+  {
+   "id": "resident-evil-requiem--apex-turkce-yama",
+   "oyun_id": "resident-evil-requiem",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok",
+   "yontem": "karisik",
+   "yama_surumu": "1.4",
+   "link": "https://apexyama.com/turkce-yamalar/resident-evil-requiem",
+   "guncelleme_tarihi": "2026-05-15",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-mirage--apex-turkce-yama",
+   "oyun_id": "assassins-creed-mirage",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor",
+   "yontem": "elle",
+   "yama_surumu": "1.1",
+   "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-mirage",
+   "guncelleme_tarihi": "2025-12-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-shadows--apex-turkce-yama",
+   "oyun_id": "assassins-creed-shadows",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Oracle ve Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok",
+   "yontem": "karisik",
+   "yama_surumu": "1.1.11.1",
+   "link": "https://apexyama.com/turkce-yamalar/assassin-s-creed-shadows",
+   "guncelleme_tarihi": "2026-10-02",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "heavy-rain--anonymous-ceviri",
+   "oyun_id": "heavy-rain",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/heavy-rain-turkce-yama",
+   "guncelleme_tarihi": "2019-08-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "control-ultimate-edition--anonymous-ceviri",
+   "oyun_id": "control-ultimate-edition",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/control-ultimate-edition-turkce-yama",
+   "guncelleme_tarihi": "2020-09-20",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "call-of-duty-black-ops-ii--anonymous-ceviri",
+   "oyun_id": "call-of-duty-black-ops-ii",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/call-of-duty-black-ops-ii-turkce-yama",
+   "guncelleme_tarihi": "2020-12-29",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "it-takes-two--anonymous-ceviri",
+   "oyun_id": "it-takes-two",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/it-takes-two-turkce-yama",
+   "guncelleme_tarihi": "2021-04-05",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "a-way-out--anonymous-ceviri",
+   "oyun_id": "a-way-out",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/a-way-out-turkce-yama",
+   "guncelleme_tarihi": "2022-12-30",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hogwarts-legacy--anonymous-ceviri",
+   "oyun_id": "hogwarts-legacy",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/hogwarts-legacy-turkce-yama",
+   "guncelleme_tarihi": "2023-04-20",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "sekiro-shadows-die-twice--anonymous-ceviri",
+   "oyun_id": "sekiro-shadows-die-twice",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/sekiro-shadows-die-twice-turkce-yama",
+   "guncelleme_tarihi": "2023-06-02",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-7-biohazard--anonymous-ceviri",
+   "oyun_id": "resident-evil-7-biohazard",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/resident-evil-7-biohazard-turkce-yama",
+   "guncelleme_tarihi": "2023-06-26",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-village--anonymous-ceviri",
+   "oyun_id": "resident-evil-village",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/resident-evil-village-turkce-yama",
+   "guncelleme_tarihi": "2023-08-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-mirage--anonymous-ceviri",
+   "oyun_id": "assassins-creed-mirage",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-mirage-turkce-yama",
+   "guncelleme_tarihi": "2025-12-16",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "devil-may-cry-5--anonymous-ceviri",
+   "oyun_id": "devil-may-cry-5",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/devil-may-cry-5-turkce-yama",
+   "guncelleme_tarihi": "2024-03-12",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "alone-in-the-dark-2024--anonymous-ceviri",
+   "oyun_id": "alone-in-the-dark-2024",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/alone-in-the-dark-turkce-yama",
+   "guncelleme_tarihi": "2024-04-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "mortal-kombat-1--anonymous-ceviri",
+   "oyun_id": "mortal-kombat-1",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/mortal-kombat-1-turkce-yama",
+   "guncelleme_tarihi": "2025-02-23",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "elden-ring--anonymous-ceviri",
+   "oyun_id": "elden-ring",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/elden-ring-turkce-yama",
+   "guncelleme_tarihi": "2024-06-30",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-2-remake--anonymous-ceviri",
+   "oyun_id": "silent-hill-2-remake",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/silent-hill-2-turkce-yama",
+   "guncelleme_tarihi": "2024-10-06",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "marvels-spider-man-2--anonymous-ceviri",
+   "oyun_id": "marvels-spider-man-2",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/marvel-s-spider-man-2-turkce-yama",
+   "guncelleme_tarihi": "2025-01-31",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight--anonymous-ceviri",
+   "oyun_id": "hollow-knight",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/hollow-knight-turkce-yama",
+   "guncelleme_tarihi": "2025-04-16",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "split-fiction--anonymous-ceviri",
+   "oyun_id": "split-fiction",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/split-fiction-turkce-yama",
+   "guncelleme_tarihi": "2025-03-08",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-shadows--anonymous-ceviri",
+   "oyun_id": "assassins-creed-shadows",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-shadows-turkce-yama",
+   "guncelleme_tarihi": "2025-12-16",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight-silksong--anonymous-ceviri",
+   "oyun_id": "hollow-knight-silksong",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/hollow-knight-silksong-turkce-yama",
+   "guncelleme_tarihi": "2025-09-08",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-f--anonymous-ceviri",
+   "oyun_id": "silent-hill-f",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/silent-hill-f-turkce-yama",
+   "guncelleme_tarihi": "2025-09-23",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "cuphead--anonymous-ceviri",
+   "oyun_id": "cuphead",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/cuphead-turkce-yama",
+   "guncelleme_tarihi": "2025-10-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "reanimal--anonymous-ceviri",
+   "oyun_id": "reanimal",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/reanimal-turkce-yama",
+   "guncelleme_tarihi": "2026-02-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-black-flag-resynced--anonymous-ceviri",
+   "oyun_id": "assassins-creed-black-flag-resynced",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-black-flag-resynced-turkce-yama",
+   "guncelleme_tarihi": "2026-07-12",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "onimusha-way-of-the-sword--anonymous-ceviri",
+   "oyun_id": "onimusha-way-of-the-sword",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/onimusha-way-of-the-sword-turkce-yama",
+   "guncelleme_tarihi": "2026-09-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-townfall--anonymous-ceviri",
+   "oyun_id": "silent-hill-townfall",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/silent-hill-townfall-turkce-yama",
+   "guncelleme_tarihi": "2026-09-24",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "call-of-duty-modern-warfare-4--anonymous-ceviri",
+   "oyun_id": "call-of-duty-modern-warfare-4",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/call-of-duty-modern-warfare-4-turkce-yama",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "phantom-blade-zero--anonymous-ceviri",
+   "oyun_id": "phantom-blade-zero",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/phantom-blade-zero-turkce-yama",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "phantom-blade-zero--hangar-ceviri",
+   "oyun_id": "phantom-blade-zero",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/phantom-blade-zero-turkce-yama/149",
+   "guncelleme_tarihi": "2026-10-31",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "call-of-duty-modern-warfare-4--hangar-ceviri",
+   "oyun_id": "call-of-duty-modern-warfare-4",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v2.5",
+   "link": "https://hangarceviri.com/turkce-yama/call-of-duty-modern-warfare-4-turkce-yama/145",
+   "guncelleme_tarihi": "2026-10-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-7-biohazard--hangar-ceviri",
+   "oyun_id": "resident-evil-7-biohazard",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/resident-evil-7-biohazard-turkce-yama/56",
+   "guncelleme_tarihi": "2025-01-13",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-village--hangar-ceviri",
+   "oyun_id": "resident-evil-village",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/resident-evil-8-village-turkce-yama/81",
+   "guncelleme_tarihi": "2025-08-07",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-requiem--hangar-ceviri",
+   "oyun_id": "resident-evil-requiem",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/resident-evil-requiem-re9-turkce-yama/99",
+   "guncelleme_tarihi": "2026-05-24",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-2-remake--hangar-ceviri",
+   "oyun_id": "silent-hill-2-remake",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/silent-hill-2-turkce-yama/48",
+   "guncelleme_tarihi": "2024-12-15",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "mortal-kombat-1--hangar-ceviri",
+   "oyun_id": "mortal-kombat-1",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/mortal-kombat-1-turkce-yama/85",
+   "guncelleme_tarihi": "2026-02-13",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "a-way-out--hangar-ceviri",
+   "oyun_id": "a-way-out",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/a-way-out-turkce-yama/47",
+   "guncelleme_tarihi": "2024-12-15",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "alone-in-the-dark-2024--hangar-ceviri",
+   "oyun_id": "alone-in-the-dark-2024",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/alone-in-the-dark-turkce-yama/41",
+   "guncelleme_tarihi": "2024-11-25",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "cuphead--hangar-ceviri",
+   "oyun_id": "cuphead",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/cuphead-turkce-yama/114",
+   "guncelleme_tarihi": "2026-09-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight--hangar-ceviri",
+   "oyun_id": "hollow-knight",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/hollow-knight-turkce-yama/142",
+   "guncelleme_tarihi": "2026-10-12",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight-silksong--hangar-ceviri",
+   "oyun_id": "hollow-knight-silksong",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/hollow-knight-silksong-turkce-yama/90",
+   "guncelleme_tarihi": "2026-02-14",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "it-takes-two--hangar-ceviri",
+   "oyun_id": "it-takes-two",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/it-takes-two-turkce-yama/60",
+   "guncelleme_tarihi": "2025-02-06",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "onimusha-way-of-the-sword--hangar-ceviri",
+   "oyun_id": "onimusha-way-of-the-sword",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/onimusha-way-of-the-sword-turkce-yama/118",
+   "guncelleme_tarihi": "2026-09-26",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "reanimal--hangar-ceviri",
+   "oyun_id": "reanimal",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/reanimal-turkce-yama/89",
+   "guncelleme_tarihi": "2026-02-13",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "split-fiction--hangar-ceviri",
+   "oyun_id": "split-fiction",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/split-fiction-turkce-yama/65",
+   "guncelleme_tarihi": "2025-04-09",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hogwarts-legacy--hangar-ceviri",
+   "oyun_id": "hogwarts-legacy",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.3",
+   "link": "https://hangarceviri.com/turkce-yama/hogwarts-legacy-turkce-yama/190",
+   "guncelleme_tarihi": "2026-11-03",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "elden-ring--hangar-ceviri",
+   "oyun_id": "elden-ring",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/elden-ring-turkce-yama/179",
+   "guncelleme_tarihi": "2026-10-07",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-f--hangar-ceviri",
+   "oyun_id": "silent-hill-f",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/silent-hill-f-turkce-yama/138",
+   "guncelleme_tarihi": "2026-10-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-townfall--hangar-ceviri",
+   "oyun_id": "silent-hill-townfall",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/silent-hill-townfall-turkce-yama/116",
+   "guncelleme_tarihi": "2026-09-24",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "marvels-spider-man-2--hangar-ceviri",
+   "oyun_id": "marvels-spider-man-2",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.5",
+   "link": "https://hangarceviri.com/turkce-yama/marvel-s-spider-man-2-turkce-yama/238",
+   "guncelleme_tarihi": "2026-11-11",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "sekiro-shadows-die-twice--hangar-ceviri",
+   "oyun_id": "sekiro-shadows-die-twice",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/sekiro-shadows-die-twice-turkce-yama/208",
+   "guncelleme_tarihi": "2026-10-26",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "devil-may-cry-5--hangar-ceviri",
+   "oyun_id": "devil-may-cry-5",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/devil-may-cry-5-turkce-yama/177",
+   "guncelleme_tarihi": "2026-10-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "control-ultimate-edition--hangar-ceviri",
+   "oyun_id": "control-ultimate-edition",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/control-ultimate-edition-turkce-yama/170",
+   "guncelleme_tarihi": "2026-10-14",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "heavy-rain--hangar-ceviri",
+   "oyun_id": "heavy-rain",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/heavy-rain-turkce-yama/186",
+   "guncelleme_tarihi": "2026-10-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "a-way-out--makine-ceviri",
+   "oyun_id": "a-way-out",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/a-way-out",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "alone-in-the-dark-2024--makine-ceviri",
+   "oyun_id": "alone-in-the-dark-2024",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/alone-in-the-dark",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-black-flag-resynced--makine-ceviri",
+   "oyun_id": "assassins-creed-black-flag-resynced",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/assassin-s-creed-black-flag-resynced",
+   "guncelleme_tarihi": "2026-11-02",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-mirage--makine-ceviri",
+   "oyun_id": "assassins-creed-mirage",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/assassin-s-creed-mirage",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-shadows--makine-ceviri",
+   "oyun_id": "assassins-creed-shadows",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/assassin-s-creed-shadows",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "call-of-duty-modern-warfare-4--makine-ceviri",
+   "oyun_id": "call-of-duty-modern-warfare-4",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/call-of-duty-modern-warfare-4",
+   "guncelleme_tarihi": "2026-11-02",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "control-ultimate-edition--makine-ceviri",
+   "oyun_id": "control-ultimate-edition",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/control-ultimate-edition",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "cuphead--makine-ceviri",
+   "oyun_id": "cuphead",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/cuphead",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "devil-may-cry-5--makine-ceviri",
+   "oyun_id": "devil-may-cry-5",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/devil-may-cry-5",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "elden-ring--makine-ceviri",
+   "oyun_id": "elden-ring",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/elden-ring",
+   "guncelleme_tarihi": "2026-10-30",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "heavy-rain--makine-ceviri",
+   "oyun_id": "heavy-rain",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/heavy-rain",
+   "guncelleme_tarihi": "2026-11-02",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hogwarts-legacy--makine-ceviri",
+   "oyun_id": "hogwarts-legacy",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/hogwarts-legacy",
+   "guncelleme_tarihi": "2026-02-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight--makine-ceviri",
+   "oyun_id": "hollow-knight",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/hollow-knight",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hollow-knight-silksong--makine-ceviri",
+   "oyun_id": "hollow-knight-silksong",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/hollow-knight-silksong",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "it-takes-two--makine-ceviri",
+   "oyun_id": "it-takes-two",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/it-takes-two",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "marvels-spider-man-2--makine-ceviri",
+   "oyun_id": "marvels-spider-man-2",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/marvel-s-spider-man-2",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "mortal-kombat-1--makine-ceviri",
+   "oyun_id": "mortal-kombat-1",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/mortal-kombat-1",
+   "guncelleme_tarihi": "2026-03-15",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "phantom-blade-zero--makine-ceviri",
+   "oyun_id": "phantom-blade-zero",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/phantom-blade-zero",
+   "guncelleme_tarihi": "2026-11-06",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "reanimal--makine-ceviri",
+   "oyun_id": "reanimal",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/reanimal",
+   "guncelleme_tarihi": "2026-02-13",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-7-biohazard--makine-ceviri",
+   "oyun_id": "resident-evil-7-biohazard",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/resident-evil-7-biohazard",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-4-remake--makine-ceviri",
+   "oyun_id": "resident-evil-4-remake",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/resident-evil-4",
+   "guncelleme_tarihi": "2026-02-03",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "resident-evil-village--makine-ceviri",
+   "oyun_id": "resident-evil-village",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/resident-evil-village",
+   "guncelleme_tarihi": "2026-02-12",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "sekiro-shadows-die-twice--makine-ceviri",
+   "oyun_id": "sekiro-shadows-die-twice",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/sekiro-shadows-die-twice",
+   "guncelleme_tarihi": "2026-10-08",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-2-remake--makine-ceviri",
+   "oyun_id": "silent-hill-2-remake",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/silent-hill-2",
+   "guncelleme_tarihi": "2026-05-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "silent-hill-f--makine-ceviri",
+   "oyun_id": "silent-hill-f",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/silent-hill-f",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "split-fiction--makine-ceviri",
+   "oyun_id": "split-fiction",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/split-fiction",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "phantom-blade-zero--calypso-ceviri",
+   "oyun_id": "phantom-blade-zero",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V3",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/phantom-blade-zero-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "call-of-duty-modern-warfare-4--calypso-ceviri",
+   "oyun_id": "call-of-duty-modern-warfare-4",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V3",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/call-of-duty-modern-warfare-4-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "silent-hill-townfall--calypso-ceviri",
+   "oyun_id": "silent-hill-townfall",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V3",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/silent-hill-townfall-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "onimusha-way-of-the-sword--calypso-ceviri",
+   "oyun_id": "onimusha-way-of-the-sword",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V2",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/onimusha-way-of-the-sword-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "it-takes-two--calypso-ceviri",
+   "oyun_id": "it-takes-two",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "yama_surumu": "V1",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/it-takes-two-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "assassins-creed-black-flag-resynced--calypso-ceviri",
+   "oyun_id": "assassins-creed-black-flag-resynced",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V3",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/assassins-creed-black-flag-resynced-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"
+   ]
+  },
+  {
+   "id": "call-of-duty-black-ops-ii--patriots-ceviri",
+   "oyun_id": "call-of-duty-black-ops-ii",
+   "ekip_id": "patriots-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V2.0",
+   "link": "https://www.patriotsceviri.com.tr/ceviriler/call-of-duty-black-ops-2",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Sayfada Shopier ödeme seçeneği de görünüyor; ücret doğrulanmalı"
+   ]
+  },
+  {
+   "id": "call-of-duty-black-ops-ii--tg-yama",
+   "oyun_id": "call-of-duty-black-ops-ii",
+   "ekip_id": "tg-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "129,99 TL (mağaza paketi)",
+   "yontem": "bilinmiyor",
+   "link": "https://tgyama.com/call-of-duty-black-ops-ii-turkce-yama/",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hades--anonymous-ceviri",
+   "oyun_id": "hades",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "1.35 ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/hades-turkce-yama",
+   "guncelleme_tarihi": "2021-08-20",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Yama beta olarak belirtilmiş",
+    "64-bit gerekli; oyun dilini elle Türkçe seç"
+   ]
+  },
+  {
+   "id": "hades--hangar-ceviri",
+   "oyun_id": "hades",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/hades-turkce-yama/185",
+   "guncelleme_tarihi": "2026-10-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "dark-souls-iii--anonymous-ceviri",
+   "oyun_id": "dark-souls-iii",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "oyun_surumu": "1.15",
+   "link": "https://anonymousceviri.com/ceviriler/dark-souls-iii-turkce-yama",
+   "guncelleme_tarihi": "2021-07-20",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Çevrimiçi hesap yaptırımı riski"
+   ]
+  },
+  {
+   "id": "dark-souls-iii--hangar-ceviri",
+   "oyun_id": "dark-souls-iii",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "4.2",
+   "link": "https://hangarceviri.com/turkce-yama/dark-souls-iii-turkce-yama/228",
+   "guncelleme_tarihi": "2026-11-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "halo-the-master-chief-collection--anonymous-ceviri",
+   "oyun_id": "halo-the-master-chief-collection",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "1.2845.0.0 ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/halo-the-master-chief-collection-turkce-yama",
+   "guncelleme_tarihi": "2023-04-18",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Çok oyunculu kısım çevrilmemiş",
+    "Anti-cheat kapalı sürümle başlatılmalı"
+   ]
+  },
+  {
+   "id": "halo-the-master-chief-collection--patriots-ceviri",
+   "oyun_id": "halo-the-master-chief-collection",
+   "ekip_id": "patriots-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Shopier üzerinden ödeme; tutar sayfada görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "PCV1.0",
+   "link": "https://www.patriotsceviri.com.tr/ceviriler/hmcc",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Online oynamadan önce Yama Kontrol.bat ile yamayı devre dışı bırak",
+    "Sepete birden fazla yama ekleme"
+   ]
+  },
+  {
+   "id": "life-is-strange-true-colors--anonymous-ceviri",
+   "oyun_id": "life-is-strange-true-colors",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/life-is-strange-true-colors-turkce-yama",
+   "guncelleme_tarihi": "2022-06-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "life-is-strange-true-colors--makine-ceviri",
+   "oyun_id": "life-is-strange-true-colors",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/life-is-strange-true-colors",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "deathloop--anonymous-ceviri",
+   "oyun_id": "deathloop",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/deathloop-turkce-yama",
+   "guncelleme_tarihi": "2022-12-05",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Döngüyü Koru çevrimiçi modunda yama kapatılmalı (hesap yaptırımı riski)"
+   ]
+  },
+  {
+   "id": "deathloop--makine-ceviri",
+   "oyun_id": "deathloop",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/deathloop",
+   "guncelleme_tarihi": "2026-10-08",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "kena-bridge-of-spirits--anonymous-ceviri",
+   "oyun_id": "kena-bridge-of-spirits",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/kena-bridge-of-spirits-turkce-yama",
+   "guncelleme_tarihi": "2022-12-05",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Epic/Anniversary sorusu sayfada yanıtsız"
+   ]
+  },
+  {
+   "id": "kena-bridge-of-spirits--makine-ceviri",
+   "oyun_id": "kena-bridge-of-spirits",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/kena-bridge-of-spirits",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "marvels-spider-man-remastered--anonymous-ceviri",
+   "oyun_id": "marvels-spider-man-remastered",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/marvel-s-spider-man-remastered-turkce-yama",
+   "guncelleme_tarihi": "2022-10-18",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "marvels-spider-man-remastered--apex-turkce-yama",
+   "oyun_id": "marvels-spider-man-remastered",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.1",
+   "link": "https://apexyama.com/turkce-yamalar/marvel-s-spider-man-remastered",
+   "guncelleme_tarihi": "2026-04-02",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "marvels-spider-man-remastered--hangar-ceviri",
+   "oyun_id": "marvels-spider-man-remastered",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/marvel-s-spider-man-remastered-turkce-yama/195",
+   "guncelleme_tarihi": "2026-10-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "diablo-ii-resurrected--anonymous-ceviri",
+   "oyun_id": "diablo-ii-resurrected",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/diablo-ii-resurrected-turkce-yama",
+   "guncelleme_tarihi": "2023-01-01",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Başlatma parametresi -mod anony gerekli",
+    "Çevrimiçi oynanamaz",
+    "Steam kaydı Infernal Edition adıyla"
+   ]
+  },
+  {
+   "id": "diablo-ii-resurrected--makine-ceviri",
+   "oyun_id": "diablo-ii-resurrected",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/diablo-ii-resurrected",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "marvels-spider-man-miles-morales--anonymous-ceviri",
+   "oyun_id": "marvels-spider-man-miles-morales",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/marvel-s-spider-man-miles-morales-turkce-yama",
+   "guncelleme_tarihi": "2022-11-18",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Sayfa tarihleri ile yorumlardaki güncelleme bilgisi tutarsız"
+   ]
+  },
+  {
+   "id": "marvels-spider-man-miles-morales--apex-turkce-yama",
+   "oyun_id": "marvels-spider-man-miles-morales",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Ücretsiz yama yok; Apex Pro'ya dahil veya ayrı satın alınır, tutar yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://apexyama.com/turkce-yamalar/marvel-s-spider-man-miles-morales",
+   "guncelleme_tarihi": "2026-06-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "marvels-spider-man-miles-morales--hangar-ceviri",
+   "oyun_id": "marvels-spider-man-miles-morales",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.1",
+   "link": "https://hangarceviri.com/turkce-yama/marvel-s-spider-man-miles-morales-turkce-yama/196",
+   "guncelleme_tarihi": "2026-11-06",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "a-plague-tale-requiem--anonymous-ceviri",
+   "oyun_id": "a-plague-tale-requiem",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/a-plague-tale-requiem-turkce-yama",
+   "guncelleme_tarihi": "2023-05-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "a-plague-tale-requiem--makine-ceviri",
+   "oyun_id": "a-plague-tale-requiem",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/a-plague-tale-requiem",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "halo-infinite--anonymous-ceviri",
+   "oyun_id": "halo-infinite",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/halo-infinite-turkce-yama",
+   "guncelleme_tarihi": "2023-06-18",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Yalnızca Kampanya modunda çalışır"
+   ]
+  },
+  {
+   "id": "halo-infinite--patriots-ceviri",
+   "oyun_id": "halo-infinite",
+   "ekip_id": "patriots-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Shopier üzerinden ödeme; tutar sayfada görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "V1.0",
+   "link": "https://www.patriotsceviri.com.tr/ceviriler/haloinfinite",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Yalnız Campaign çevrili, Multiplayer İngilizce",
+    "Yamayla online oynama önerilmez",
+    "Sepete birden fazla yama ekleme"
+   ]
+  },
+  {
+   "id": "the-wolf-among-us--anonymous-ceviri",
+   "oyun_id": "the-wolf-among-us",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/the-wolf-among-us-turkce-yama",
+   "guncelleme_tarihi": "2026-01-27",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "the-wolf-among-us--hangar-ceviri",
+   "oyun_id": "the-wolf-among-us",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/the-wolf-among-us-turkce-yama/216",
+   "guncelleme_tarihi": "2026-10-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "the-wolf-among-us--makine-ceviri",
+   "oyun_id": "the-wolf-among-us",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/the-wolf-among-us",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "high-on-life--anonymous-ceviri",
+   "oyun_id": "high-on-life",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/high-on-life-turkce-yama",
+   "guncelleme_tarihi": "2023-06-15",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "High on Knife DLC çevrilmemiş"
+   ]
+  },
+  {
+   "id": "high-on-life--apex-turkce-yama",
+   "oyun_id": "high-on-life",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.1",
+   "link": "https://apexyama.com/turkce-yamalar/high-on-life",
+   "guncelleme_tarihi": "2026-02-15",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "high-on-life--hangar-ceviri",
+   "oyun_id": "high-on-life",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/high-on-life-turkce-yama/188",
+   "guncelleme_tarihi": "2026-10-20",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "the-dark-pictures-anthology-the-devil-in-me--anonymous-ceviri",
+   "oyun_id": "the-dark-pictures-anthology-the-devil-in-me",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/the-dark-pictures-anthology-the-devil-in-me-turkce-yama",
+   "guncelleme_tarihi": "2023-02-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "the-dark-pictures-anthology-the-devil-in-me--hangar-ceviri",
+   "oyun_id": "the-dark-pictures-anthology-the-devil-in-me",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/the-dark-pictures-anthology-the-devil-in-me-turkce-yama/214",
+   "guncelleme_tarihi": "2026-10-12",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "the-dark-pictures-anthology-the-devil-in-me--makine-ceviri",
+   "oyun_id": "the-dark-pictures-anthology-the-devil-in-me",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/the-dark-pictures-anthology-the-devil-in-me",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "watch-dogs--anonymous-ceviri",
+   "oyun_id": "watch-dogs",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/watch-dogs-turkce-yama",
+   "guncelleme_tarihi": "2023-01-02",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Bad Blood DLC çevirisi doğrulanmamış"
+   ]
+  },
+  {
+   "id": "watch-dogs--hangar-ceviri",
+   "oyun_id": "watch-dogs",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/watch-dogs-turkce-yama/252",
+   "guncelleme_tarihi": "2026-11-13",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "watch-dogs--makine-ceviri",
+   "oyun_id": "watch-dogs",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/watch-dogs",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "atomic-heart--anonymous-ceviri",
+   "oyun_id": "atomic-heart",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "DEV Build hariç sürümler",
+   "link": "https://anonymousceviri.com/ceviriler/atomic-heart-turkce-yama",
+   "guncelleme_tarihi": "2023-09-11",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Yalnızca Annihilation Instinct DLC dahil"
+   ]
+  },
+  {
+   "id": "atomic-heart--makine-ceviri",
+   "oyun_id": "atomic-heart",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/atomic-heart",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "batman-arkham-knight--anonymous-ceviri",
+   "oyun_id": "batman-arkham-knight",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "1.999 (23.01.2024) ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/batman-arkham-knight-turkce-yama",
+   "guncelleme_tarihi": "2023-11-04",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "batman-arkham-knight--hangar-ceviri",
+   "oyun_id": "batman-arkham-knight",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/batman-arkham-knight-turkce-yama/161",
+   "guncelleme_tarihi": "2026-10-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "brothers-a-tale-of-two-sons-remake--anonymous-ceviri",
+   "oyun_id": "brothers-a-tale-of-two-sons-remake",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/brothers-a-tale-of-two-sons-remake-turkce-yama",
+   "guncelleme_tarihi": "2024-03-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "brothers-a-tale-of-two-sons-remake--hangar-ceviri",
+   "oyun_id": "brothers-a-tale-of-two-sons-remake",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/brothers-a-tale-of-two-sons-remake-turkce-yama/168",
+   "guncelleme_tarihi": "2026-11-04",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "brothers-a-tale-of-two-sons-remake--makine-ceviri",
+   "oyun_id": "brothers-a-tale-of-two-sons-remake",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/brothers-a-tale-of-two-sons-remake",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "assassins-creed-valhalla--anonymous-ceviri",
+   "oyun_id": "assassins-creed-valhalla",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekir",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-valhalla-turkce-yama",
+   "guncelleme_tarihi": "2024-03-23",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "assassins-creed-valhalla--makine-ceviri",
+   "oyun_id": "assassins-creed-valhalla",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/assassin-s-creed-valhalla",
+   "guncelleme_tarihi": "2026-11-06",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "assassins-creed-odyssey--anonymous-ceviri",
+   "oyun_id": "assassins-creed-odyssey",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "1.6 ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/assassin-s-creed-odyssey-turkce-yama",
+   "guncelleme_tarihi": "2024-04-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Sayfadaki 2024 tarihi, 2026 yorumlarıyla çelişiyor"
+   ]
+  },
+  {
+   "id": "assassins-creed-odyssey--makine-ceviri",
+   "oyun_id": "assassins-creed-odyssey",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/assassin-s-creed-odyssey",
+   "guncelleme_tarihi": "2026-10-08",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "hi-fi-rush--anonymous-ceviri",
+   "oyun_id": "hi-fi-rush",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/hi-fi-rush-turkce-yama",
+   "guncelleme_tarihi": "2024-06-07",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "hi-fi-rush--hangar-ceviri",
+   "oyun_id": "hi-fi-rush",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/hi-fi-rush-turkce-yama/187",
+   "guncelleme_tarihi": "2026-11-03",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "still-wakes-the-deep--anonymous-ceviri",
+   "oyun_id": "still-wakes-the-deep",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "1.3 (31748) ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/still-wakes-the-deep-turkce-yama",
+   "guncelleme_tarihi": "2024-08-09",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Dil 'English (UK)' değil 'English' olmalı"
+   ]
+  },
+  {
+   "id": "still-wakes-the-deep--hangar-ceviri",
+   "oyun_id": "still-wakes-the-deep",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/still-wakes-the-deep-turkce-yama/79",
+   "guncelleme_tarihi": "2025-07-26",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "still-wakes-the-deep--makine-ceviri",
+   "oyun_id": "still-wakes-the-deep",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/still-wakes-the-deep",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "ghostwire-tokyo--anonymous-ceviri",
+   "oyun_id": "ghostwire-tokyo",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/ghostwire-tokyo-turkce-yama",
+   "guncelleme_tarihi": "2025-02-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Microsoft sürümü yorumu"
+   ]
+  },
+  {
+   "id": "ghostwire-tokyo--makine-ceviri",
+   "oyun_id": "ghostwire-tokyo",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/ghostwire-tokyo",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "indiana-jones-and-the-great-circle--anonymous-ceviri",
+   "oyun_id": "indiana-jones-and-the-great-circle",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/indiana-jones-and-the-great-circle-turkce-yama",
+   "guncelleme_tarihi": "2024-12-29",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Eylül 2025 güncellemesiyle uyum sayfada yanıtsız"
+   ]
+  },
+  {
+   "id": "indiana-jones-and-the-great-circle--makine-ceviri",
+   "oyun_id": "indiana-jones-and-the-great-circle",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/indiana-jones-and-the-great-circle",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "final-fantasy-vii-rebirth--anonymous-ceviri",
+   "oyun_id": "final-fantasy-vii-rebirth",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/final-fantasy-vii-rebirth-turkce-yama",
+   "guncelleme_tarihi": "2025-03-03",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Sayfa çelişkili: başlıkta güncel sürümlerle uyumlu değil, SSS'de her sürümle uyumlu"
+   ]
+  },
+  {
+   "id": "final-fantasy-vii-rebirth--sinnerclown-ceviri",
+   "oyun_id": "final-fantasy-vii-rebirth",
+   "ekip_id": "sinnerclown-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "V2",
+   "link": "https://sinnerclownceviri.net/konu/final-fantasy-vii-rebirth-tuerkce-yama-emre.10942/",
+   "guncelleme_tarihi": "2025-02-26",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "DeepL çevirisi; çeviri sürüyor, eksik olabilir",
+    "İndirme linki beğeni arkasında gizli",
+    "Ş harfi hatası var",
+    "Ücret sayfada belirtilmiyor"
+   ]
+  },
+  {
+   "id": "the-elder-scrolls-iv-oblivion-remastered--anonymous-ceviri",
+   "oyun_id": "the-elder-scrolls-iv-oblivion-remastered",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Tüm sürümlerle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/the-elder-scrolls-iv-oblivion-remastered-turkce-yama",
+   "guncelleme_tarihi": "2025-05-15",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "the-elder-scrolls-iv-oblivion-remastered--apex-turkce-yama",
+   "oyun_id": "the-elder-scrolls-iv-oblivion-remastered",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Ücretsiz yama yok; Oracle Apex Pro'ya dahil veya ayrı alınır, tutar yok",
+   "yontem": "makine",
+   "yama_surumu": "v1.1",
+   "link": "https://apexyama.com/turkce-yamalar/the-elder-scrolls-iv-oblivion-remastered",
+   "guncelleme_tarihi": "2025-10-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "the-elder-scrolls-iv-oblivion-remastered--makine-ceviri",
+   "oyun_id": "the-elder-scrolls-iv-oblivion-remastered",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/the-elder-scrolls-iv-oblivion-remastered",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "road-96--anonymous-ceviri",
+   "oyun_id": "road-96",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/road-96-turkce-yama",
+   "guncelleme_tarihi": "2025-07-19",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "İlk açılış uzun sürebilir"
+   ]
+  },
+  {
+   "id": "road-96--hangar-ceviri",
+   "oyun_id": "road-96",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/road-96-turkce-yama/119",
+   "guncelleme_tarihi": "2026-09-26",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "road-96--makine-ceviri",
+   "oyun_id": "road-96",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/road-96",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "raft--anonymous-ceviri",
+   "oyun_id": "raft",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/raft-turkce-yama",
+   "guncelleme_tarihi": "2025-07-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "raft--hangar-ceviri",
+   "oyun_id": "raft",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/raft-turkce-yama/112",
+   "guncelleme_tarihi": "2026-09-20",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "raft--makine-ceviri",
+   "oyun_id": "raft",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/raft",
+   "guncelleme_tarihi": "2026-03-01",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "call-of-duty-black-ops-cold-war--anonymous-ceviri",
+   "oyun_id": "call-of-duty-black-ops-cold-war",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "v1.34.1.15931218 ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/call-of-duty-black-ops-cold-war-turkce-yama",
+   "guncelleme_tarihi": "2026-07-30",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Yama aktifken çevrim içi modda anti-cheat/hesap yaptırımı riski",
+    "SSS ile kurulum notu çelişiyor",
+    "GoodbyeDPI/WinDivert çakışabilir",
+    "Orijinal olmayan sürümlerde bu sürüm ve üzeri gerekir"
+   ]
+  },
+  {
+   "id": "call-of-duty-black-ops-cold-war--patriots-ceviri",
+   "oyun_id": "call-of-duty-black-ops-cold-war",
+   "ekip_id": "patriots-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Shopier üzerinden ödeme; tutar sayfada görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "CrackV1.0",
+   "link": "https://www.patriotsceviri.com.tr/ceviriler/bocw",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Game Pass sürümüyle henüz uyumsuz",
+    "Ban riski kullanıcıya ait; doğrulamak oyun açılışını bozabilir",
+    "Sepete birden fazla yama ekleme"
+   ]
+  },
+  {
+   "id": "high-on-life-2--anonymous-ceviri",
+   "oyun_id": "high-on-life-2",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/high-on-life-2-turkce-yama",
+   "guncelleme_tarihi": "2026-03-21",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "high-on-life-2--apex-turkce-yama",
+   "oyun_id": "high-on-life-2",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "v1.0",
+   "link": "https://apexyama.com/turkce-yamalar/high-on-life-2",
+   "guncelleme_tarihi": "2026-02-16",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "Herald denetimsiz otomatik çeviri; Oracle Pro'ya dahil/ayrı satın alınır"
+   ]
+  },
+  {
+   "id": "high-on-life-2--hangar-ceviri",
+   "oyun_id": "high-on-life-2",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.1",
+   "link": "https://hangarceviri.com/turkce-yama/high-on-life-2-turkce-yama/189",
+   "guncelleme_tarihi": "2026-10-20",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "starfield--anonymous-ceviri",
+   "oyun_id": "starfield",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/starfield-turkce-yama",
+   "guncelleme_tarihi": "2026-05-01",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "starfield--apex-turkce-yama",
+   "oyun_id": "starfield",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.5",
+   "link": "https://apexyama.com/turkce-yamalar/starfield",
+   "guncelleme_tarihi": "2026-08-16",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "Shattered Space dahil"
+   ]
+  },
+  {
+   "id": "starfield--makine-ceviri",
+   "oyun_id": "starfield",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/starfield",
+   "guncelleme_tarihi": "2026-11-11",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "pragmata--anonymous-ceviri",
+   "oyun_id": "pragmata",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/pragmata-turkce-yama",
+   "guncelleme_tarihi": "2026-04-17",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Güncelleme notunda %96 çeviri, sayfada %100 iddiası"
+   ]
+  },
+  {
+   "id": "pragmata--apex-turkce-yama",
+   "oyun_id": "pragmata",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.1",
+   "link": "https://apexyama.com/turkce-yamalar/pragmata",
+   "guncelleme_tarihi": "2026-04-25",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "pragmata--hangar-ceviri",
+   "oyun_id": "pragmata",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/pragmata-turkce-yama/205",
+   "guncelleme_tarihi": "2026-10-31",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "rise-of-the-tomb-raider--anonymous-ceviri",
+   "oyun_id": "rise-of-the-tomb-raider",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Tüm sürümlerle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/rise-of-the-tomb-raider-turkce-yama",
+   "guncelleme_tarihi": "2026-07-20",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "rise-of-the-tomb-raider--apex-turkce-yama",
+   "oyun_id": "rise-of-the-tomb-raider",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://apexyama.com/turkce-yamalar/rise-of-the-tomb-raider",
+   "guncelleme_tarihi": "2026-11-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "20 Yıl Kutlaması sürümünde test edildi"
+   ]
+  },
+  {
+   "id": "rise-of-the-tomb-raider--hangar-ceviri",
+   "oyun_id": "rise-of-the-tomb-raider",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.3",
+   "link": "https://hangarceviri.com/turkce-yama/rise-of-the-tomb-raider-turkce-yama/236",
+   "guncelleme_tarihi": "2026-11-10",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "lego-batman-legacy-of-the-dark-knight--anonymous-ceviri",
+   "oyun_id": "lego-batman-legacy-of-the-dark-knight",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/lego-batman-legacy-of-the-dark-knight-turkce-yama",
+   "guncelleme_tarihi": "2026-06-27",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "lego-batman-legacy-of-the-dark-knight--apex-turkce-yama",
+   "oyun_id": "lego-batman-legacy-of-the-dark-knight",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "makine",
+   "yama_surumu": "v1.2",
+   "link": "https://apexyama.com/turkce-yamalar/lego-batman-legacy-of-the-dark-knight",
+   "guncelleme_tarihi": "2026-10-30",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "GOG test edilmedi"
+   ]
+  },
+  {
+   "id": "lego-batman-legacy-of-the-dark-knight--hangar-ceviri",
+   "oyun_id": "lego-batman-legacy-of-the-dark-knight",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/lego-batman-legacy-of-the-dark-knight-turkce-yama/103",
+   "guncelleme_tarihi": "2026-09-14",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "halo-campaign-evolved--anonymous-ceviri",
+   "oyun_id": "halo-campaign-evolved",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "link": "https://anonymousceviri.com/ceviriler/halo-campaign-evolved-turkce-yama",
+   "guncelleme_tarihi": "2026-07-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Anti-Cheat Disabled modunda başarımları engellemez"
+   ]
+  },
+  {
+   "id": "halo-campaign-evolved--apex-turkce-yama",
+   "oyun_id": "halo-campaign-evolved",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "makine",
+   "yama_surumu": "v1.1",
+   "link": "https://apexyama.com/turkce-yamalar/halo-campaign-evolved",
+   "guncelleme_tarihi": "2026-07-30",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "Epic ve GOG test edilmedi"
+   ]
+  },
+  {
+   "id": "halo-campaign-evolved--patriots-ceviri",
+   "oyun_id": "halo-campaign-evolved",
+   "ekip_id": "patriots-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Shopier üzerinden ödeme; tutar sayfada görünmüyor",
+   "yontem": "makine",
+   "yama_surumu": "PC V1.0",
+   "link": "https://www.patriotsceviri.com.tr/ceviriler/haloce",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Sepete birden fazla yama ekleme"
+   ]
+  },
+  {
+   "id": "clive-barkers-hellraiser-revival--anonymous-ceviri",
+   "oyun_id": "clive-barkers-hellraiser-revival",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "Her sürümle uyumlu",
+   "link": "https://anonymousceviri.com/ceviriler/clive-barker-s-hellraiser-revival-turkce-yama",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Güncelleme tarihi yok; yalnız yayın tarihi 2026-10-30"
+   ]
+  },
+  {
+   "id": "clive-barkers-hellraiser-revival--calypso-ceviri",
+   "oyun_id": "clive-barkers-hellraiser-revival",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "oyun_surumu": "Tüm sürümlerle uyumlu",
+   "yama_surumu": "V2",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/clive-barkers-hellraiser-revival-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Düzenlenmiş yapay zeka çevirisi",
+    "Defender/VirusTotal yanlış pozitif verebilir",
+    "Ücret açıkça yazmıyor; ücretsiz yamalar bölümünde listeleniyor"
+   ]
+  },
+  {
+   "id": "clive-barkers-hellraiser-revival--hangar-ceviri",
+   "oyun_id": "clive-barkers-hellraiser-revival",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/clive-barker-s-hellraiser-revival-turkce-yama/222",
+   "guncelleme_tarihi": "2026-11-07",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "dressmaker--anonymous-ceviri",
+   "oyun_id": "dressmaker",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "fiyat sitede yok; Lite/Plus üyelik gerekli",
+   "yontem": "elle",
+   "oyun_surumu": "410.44874e6 ve üzeri",
+   "link": "https://anonymousceviri.com/ceviriler/dressmaker-turkce-yama",
+   "guncelleme_tarihi": "2026-10-17",
+   "son_kontrol_tarihi": "2026-11-17"
+  },
+  {
+   "id": "dressmaker--calypso-ceviri",
+   "oyun_id": "dressmaker",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "oyun_surumu": "Son sürümle uyumlu",
+   "yama_surumu": "V2",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/dressmaker-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Defender/VirusTotal yanlış pozitif verebilir (lisanssız kurulum)",
+    "Kaldırmak için oyun dosyalarını doğrulamak gerekir",
+    "Ücret açıkça yazmıyor; ücretsiz yamalar bölümünde listeleniyor",
+    "Steam eşleşmesi (Dressmaker, 4019220) isimden varsayıldı"
+   ]
+  },
+  {
+   "id": "dressmaker--hangar-ceviri",
+   "oyun_id": "dressmaker",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/dressmaker-turkce-yama/120",
+   "guncelleme_tarihi": "2026-10-05",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "hitman-world-of-assassination--apex-turkce-yama",
+   "oyun_id": "hitman-world-of-assassination",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "v1.3",
+   "link": "https://apexyama.com/turkce-yamalar/hitman-world-of-assassination",
+   "guncelleme_tarihi": "2026-06-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "Herald ücretsiz; v1.3 Oracle, Apex Pro'ya dahil/ayrı satın alınır"
+   ]
+  },
+  {
+   "id": "hitman-world-of-assassination--hangar-ceviri",
+   "oyun_id": "hitman-world-of-assassination",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/hitman-world-of-assassination-turkce-yama/242",
+   "guncelleme_tarihi": "2026-11-12",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "battlefield-6--apex-turkce-yama",
+   "oyun_id": "battlefield-6",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "yama_surumu": "v1.0",
+   "link": "https://apexyama.com/turkce-yamalar/battlefield-6",
+   "guncelleme_tarihi": "2025-11-25",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir",
+    "Herald ücretsiz (giriş gerekir)"
+   ]
+  },
+  {
+   "id": "battlefield-6--makine-ceviri",
+   "oyun_id": "battlefield-6",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/battlefield-6",
+   "guncelleme_tarihi": "2026-04-29",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "mafia-definitive-edition--apex-turkce-yama",
+   "oyun_id": "mafia-definitive-edition",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.4",
+   "link": "https://apexyama.com/turkce-yamalar/mafia-definitive-edition",
+   "guncelleme_tarihi": "2026-11-17",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "mafia-definitive-edition--hangar-ceviri",
+   "oyun_id": "mafia-definitive-edition",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/mafia-definitive-edition-turkce-yama/192",
+   "guncelleme_tarihi": "2026-10-17",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "mafia-definitive-edition--makine-ceviri",
+   "oyun_id": "mafia-definitive-edition",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/mafia-definitive-edition",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "dead-space--apex-turkce-yama",
+   "oyun_id": "dead-space",
+   "ekip_id": "apex-turkce-yama",
+   "ucret": "ucretli",
+   "fiyat_notu": "Apex Pro üyeliğine dahil veya ayrı satın alınır; tutar sayfada yok",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.2",
+   "link": "https://apexyama.com/turkce-yamalar/dead-space",
+   "guncelleme_tarihi": "2026-11-17",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Antivirüs yanlış pozitif uyarısı olabilir",
+    "Büyük oyun güncellemesinde yama güncellemesi gerekebilir"
+   ]
+  },
+  {
+   "id": "dead-space--makine-ceviri",
+   "oyun_id": "dead-space",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/dead-space",
+   "guncelleme_tarihi": "2026-01-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir",
+    "Sayfadaki appid 17470 (2008 oyunu) yanlış; remake 1693980 olarak düzeltildi"
+   ]
+  },
+  {
+   "id": "cities-skylines-ii--sinnerclown-ceviri",
+   "oyun_id": "cities-skylines-ii",
+   "ekip_id": "sinnerclown-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "oyun_surumu": "1.0.11f1",
+   "link": "https://sinnerclownceviri.net/konu/cities-skylines-ii-tuerkce-yama.4720/",
+   "guncelleme_tarihi": "2023-10-29",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "İndirme linki cevap/beğeni arkasında gizli",
+    "Ücret sayfada belirtilmiyor"
+   ]
+  },
+  {
+   "id": "cities-skylines-ii--hangar-ceviri",
+   "oyun_id": "cities-skylines-ii",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/cities-skylines-ii-turkce-yama/144",
+   "guncelleme_tarihi": "2026-10-16",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "lies-of-p--hangar-ceviri",
+   "oyun_id": "lies-of-p",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/lies-of-p-turkce-yama/78",
+   "guncelleme_tarihi": "2025-07-25",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "lies-of-p--makine-ceviri",
+   "oyun_id": "lies-of-p",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/lies-of-p",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "little-nightmares-ii--hangar-ceviri",
+   "oyun_id": "little-nightmares-ii",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/little-nightmares-ii-enhanced-edition-turkce-yama/20",
+   "guncelleme_tarihi": "2023-09-28",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur",
+    "Windows Defender aracı silebilir; sayfa gerçek zamanlı korumayı kapatmayı öneriyor (güvenliği düşürür)"
+   ]
+  },
+  {
+   "id": "little-nightmares-ii--makine-ceviri",
+   "oyun_id": "little-nightmares-ii",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/little-nightmares-ii-enhanced-edition",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "alan-wake--hangar-ceviri",
+   "oyun_id": "alan-wake",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "1.0",
+   "link": "https://hangarceviri.com/turkce-yama/alan-wake-turkce-yama/155",
+   "guncelleme_tarihi": "2026-10-10",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "alan-wake--makine-ceviri",
+   "oyun_id": "alan-wake",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/alan-wake",
+   "guncelleme_tarihi": "2026-02-21",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
+   ]
+  },
+  {
+   "id": "red-dead-redemption-2--makine-ceviri",
+   "oyun_id": "red-dead-redemption-2",
+   "ekip_id": "makine-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://makineceviri.org/oyunlar/red-dead-redemption-2",
+   "son_kontrol_tarihi": "2026-11-17",
+   "uyarilar": [
+    "Kurulum yalnızca Makine Launcher ile",
+    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir",
+    "Sayfada güncelleme tarihi geçersiz"
+   ]
+  }
+ ]
 }
