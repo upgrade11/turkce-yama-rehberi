@@ -18,10 +18,11 @@ interface Props {
   sinif?: string; // fly, lit, out
   stil?: CSSProperties;
   flipAnahtar?: string;
+  kurulu?: boolean;
 }
 
 /** 3B eğilen kapak: ışık parlaması, kenar ışıması, arkadan çıkan "TR N yama" sekmesi. */
-export default function Kapak({ e, ac, tema, sinif = "", stil, flipAnahtar }: Props) {
+export default function Kapak({ e, ac, tema, sinif = "", stil, flipAnahtar, kurulu = false }: Props) {
   const { azalt } = useHareket();
   const kok = useRef<HTMLButtonElement>(null);
   const c3d = useRef<HTMLDivElement>(null);
@@ -56,7 +57,7 @@ export default function Kapak({ e, ac, tema, sinif = "", stil, flipAnahtar }: Pr
       className={`tilt${yamali ? "" : " nopatch"} ${sinif}`}
       style={stil}
       data-flip={flipAnahtar}
-      aria-label={`${e.oyun.ad}, ${kapakOzet(e)}`}
+      aria-label={`${e.oyun.ad}, ${kapakOzet(e)}${kurulu ? ", TR kurulu" : ""}`}
       onClick={ac}
       onPointerMove={hareket}
       onPointerEnter={() => {
@@ -75,6 +76,7 @@ export default function Kapak({ e, ac, tema, sinif = "", stil, flipAnahtar }: Pr
         <div className="info">
           <div className="name">{e.oyun.ad}</div>
           <div className="stat num">{kapakOzet(e)}</div>
+          {kurulu && <span className="badge b-glass trk"><span className="pip" />TR kurulu</span>}
         </div>
       </div>
     </button>

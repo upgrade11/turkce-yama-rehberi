@@ -263,3 +263,27 @@ main{padding:0 0 64px}
 .lit .trtab{transition-delay:.4s}
 .logo{background:none;border:0;color:inherit}
 .fb{position:absolute}
+
+/* ---------- Kurma / kaldırma ---------- */
+.kur-alan{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.kur-alan .btn,.kur-dugmeler .btn{margin-top:0}
+.kur-dugmeler{display:flex;gap:8px;flex-wrap:wrap}
+.kur-dugmeler:empty{display:none}
+.kur-dugmeler .btn{flex:1}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+.kur-durum{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.kur-not{font-size:12px;color:var(--text-2)}
+.kur-ilerleme{display:flex;flex-direction:column;gap:8px}
+.kur-ilerleme .progress{width:100%;margin-top:0;height:6px}
+.kur-asama{font-size:13px;font-weight:600}
+.progress.belirsiz i{animation:belirsiz 1.2s var(--ease) infinite alternate}
+@keyframes belirsiz{from{opacity:.25}to{opacity:1}}
+.banner .kur-ilerleme{flex:1;min-width:220px;flex-direction:row;align-items:center}
+.onay{width:520px;max-height:76vh;overflow:auto;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.onay .yol{word-break:break-all;color:var(--text-2)}
+.onay-not{padding-left:18px;color:var(--text-2);font-size:13px}
+.onay-alt{display:flex;justify-content:flex-end;gap:10px}
+.kartsiz{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.kartsiz .kur-ilerleme{min-width:220px}
+.trk{margin-top:8px;height:22px}
+.link:disabled{opacity:.45;cursor:default}

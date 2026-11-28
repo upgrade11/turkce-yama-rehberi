@@ -1,13 +1,14 @@
 // invoke() çağrılarının TEK yeri. Bileşenler doğrudan invoke çağırmaz.
 import { invoke } from "@tauri-apps/api/core";
-import type { KatalogDurumu, OyunlarimSonucu, ProgramSurumu, YukluOyun } from "./tipler";
-import { ornekSonuc } from "./ornek_veri";
+import { listen } from "@tauri-apps/api/event";
+import type { KaldirmaSonucu, KatalogDurumu, KurulumIlerleme, OyunlarimSonucu, ProgramSurumu, YukluOyun } from "./tipler";
+import { ornekIptal, ornekKaldir, ornekKur, ornekSonuc } from "./ornek_veri";
 
-/** Tek satır anahtar: true → Rust yerine sahte veri. */
-export const SAHTE_VERI = false;
+/** Rust yerine sahte veri: `VITE_SAHTE_VERI=1 npm run dev`. Normal derlemede kapalı. */
+export const SAHTE_VERI = import.meta.env?.VITE_SAHTE_VERI === "1";
 
 export async function oyunlarim(guncelle: boolean): Promise<OyunlarimSonucu> {
-  if (SAHTE_VERI) return ornekSonuc;
+  if (SAHTE_VERI) return structuredClone(ornekSonuc);
   return invoke("oyunlarim", { guncelle });
 }
 export function katalogu_yenile(): Promise<KatalogDurumu> {
@@ -18,6 +19,28 @@ export function elle_oyun_ekle(klasor: string): Promise<YukluOyun> {
 }
 export function elle_oyun_sil(kimlik: string): Promise<void> {
   return invoke("elle_oyun_sil", { kimlik });
+}
+// Kurma: arayüz yalnızca kimlik gönderir; adres, yol ve sha256 Rust'taki katalogdan okunur.
+let ornekDinleyici: ((i: KurulumIlerleme) => void) | null = null;
+export function yama_kur(yama_id: string, oyun_kimlik: string): Promise<void> {
+  if (SAHTE_VERI) return ornekKur(yama_id, oyun_kimlik, (i) => ornekDinleyici?.(i));
+  return invoke("yama_kur", { yamaId: yama_id, oyunKimlik: oyun_kimlik });
+}
+export function yama_kaldir(yama_id: string, oyun_kimlik: string): Promise<KaldirmaSonucu> {
+  if (SAHTE_VERI) return ornekKaldir(yama_id, oyun_kimlik);
+  return invoke("yama_kaldir", { yamaId: yama_id, oyunKimlik: oyun_kimlik });
+}
+export function kurulum_iptal(): Promise<void> {
+  if (SAHTE_VERI) return ornekIptal();
+  return invoke("kurulum_iptal");
+}
+/** Kurulum ilerlemesini dinler; dönen işlev dinlemeyi bırakır. */
+export async function ilerleme_dinle(f: (i: KurulumIlerleme) => void): Promise<() => void> {
+  if (SAHTE_VERI) {
+    ornekDinleyici = f;
+    return () => { if (ornekDinleyici === f) ornekDinleyici = null; };
+  }
+  return listen<KurulumIlerleme>("kurulum_ilerleme", (e) => f(e.payload));
 }
 export function link_ac(url: string): Promise<void> {
   return invoke("link_ac", { url });

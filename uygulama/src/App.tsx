@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  elle_oyun_ekle, elle_oyun_sil, katalogu_yenile, link_ac, oyunlarim, steam_son_guncelleme, yeni_surum_var, type YeniSurum,
+  elle_oyun_ekle, elle_oyun_sil, ilerleme_dinle, katalogu_yenile, kurulum_iptal, link_ac, oyunlarim, steam_son_guncelleme,
+  yama_kaldir, yama_kur, yeni_surum_var, type YeniSurum,
 } from "./api/komutlar";
 import type { OyunEslesmesi, OyunlarimSonucu, UygulamaHatasi } from "./api/tipler";
 import AnaSayfa from "./bilesenler/AnaSayfa";
@@ -9,8 +10,12 @@ import DurumCubugu from "./bilesenler/DurumCubugu";
 import ElleEkle from "./bilesenler/ElleEkle";
 import Filtreler from "./bilesenler/Filtreler";
 import KomutPaleti, { type Komut } from "./bilesenler/KomutPaleti";
+import {
+  IlerlemeCubugu, KartsizPanel, OnayPenceresi, type AktifIslem, type Istek, type KurulumDenetimi,
+} from "./bilesenler/Kurulum";
 import { Ikon } from "./bilesenler/ortak";
 import { HareketSaglayici, useHareket } from "./hooklar/hareket";
+import { kuranEylem } from "./mantik/kurulum";
 import { FILTRESIZ, filtreAcik, filtrele, sirala, type FiltreAyari } from "./mantik/filtre";
 import { unixTarih } from "./mantik/metin";
 import { surumBildirimi } from "./mantik/surum";
@@ -38,6 +43,21 @@ function Uygulama() {
   const [oyunTarihi, setOyunTarihi] = useState<{ kimlik: string; tarih: string | null } | null>(null);
 
   useEffect(() => { void yeni_surum_var().then(setYeniSurum); }, []);
+
+  // ---- kurma / kaldırma (aynı anda tek işlem) ----
+  const [istek, setIstek] = useState<Istek | null>(null);
+  const [aktifIslem, setAktifIslem] = useState<AktifIslem | null>(null);
+  const [bilgi, setBilgi] = useState<string | null>(null);
+  const islemVar = useRef(false);
+
+  useEffect(() => {
+    let birak: (() => void) | null = null;
+    let kapandi = false;
+    void ilerleme_dinle((i) => {
+      setAktifIslem((a) => (a && a.kur && a.yama_id === i.yama_id ? { ...a, ilerleme: i } : a));
+    }).then((f) => { if (kapandi) f(); else birak = f; }).catch(() => { /* ilerleme gösterilemez, işlem sürer */ });
+    return () => { kapandi = true; birak?.(); };
+  }, []);
 
   const yukle = useCallback(async (guncelle: boolean, yenileKomutu = false) => {
     setYukleniyor(true);
@@ -76,6 +96,47 @@ function Uygulama() {
     });
     return () => { iptal = true; };
   }, [aktif]);
+
+  async function calistir(i: Istek) {
+    setIstek(null);
+    if (islemVar.current) return;
+    islemVar.current = true;
+    const kur = kuranEylem(i.eylem);
+    setHata(null);
+    setBilgi(null);
+    setAktifIslem({ oyun_kimlik: i.oyun_kimlik, oyun_adi: i.oyun_adi, yama_id: i.yama_id, kur, ilerleme: null, iptalIstendi: false });
+    let sorun: string | null = null;
+    let not: string | null = null;
+    try {
+      if (kur) {
+        await yama_kur(i.yama_id, i.oyun_kimlik);
+        not = `${i.oyun_adi}: yama kuruldu.`;
+      } else {
+        const r = await yama_kaldir(i.yama_id, i.oyun_kimlik);
+        not = r.dokunulmayan.length
+          ? `${i.oyun_adi}: kaldırıldı. Sonradan değiştiği için dokunulmayan dosyalar: ${r.dokunulmayan.join(", ")}`
+          : `${i.oyun_adi}: orijinal dosyalar geri kondu.`;
+      }
+    } catch (h) {
+      sorun = hataYazisi(h);
+    }
+    // Başarısız olsa da durum değişmiş olabilir (yarım kayıt, kaldırılmış eski yama): listeyi tazele.
+    await yukle(false);
+    setAktifIslem(null);
+    islemVar.current = false;
+    if (sorun) setHata(sorun);
+    else setBilgi(not);
+  }
+  const kurulum: KurulumDenetimi = {
+    aktif: aktifIslem,
+    iste: setIstek,
+    iptal: () => {
+      setAktifIslem((a) => a && { ...a, iptalIstendi: true });
+      void kurulum_iptal();
+    },
+  };
+  const vazgec = useCallback(() => setIstek(null), []);
+  const kartsiz = sonuc?.kartsiz_kurulumlar ?? [];
 
   async function linkAc(url: string) {
     try { await link_ac(url); } catch (h) { setHata(hataYazisi(h)); }
@@ -155,11 +216,27 @@ function Uygulama() {
         </div>
       )}
 
+      {bilgi && (
+        <div className="banner" role="status">
+          <span>{bilgi}</span>
+          <button className="link" onClick={() => setBilgi(null)}>Kapat</button>
+        </div>
+      )}
+      {aktifIslem && aktif?.oyun.kimlik !== aktifIslem.oyun_kimlik && (
+        <div className="banner">
+          <button className="link" onClick={() => setSecili(aktifIslem.oyun_kimlik)}>{aktifIslem.oyun_adi}</button>
+          <IlerlemeCubugu islem={aktifIslem} iptal={kurulum.iptal} />
+        </div>
+      )}
+
       <main>
         {aktif ? (
-          <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)} />
+          <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)}
+            kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} />
         ) : (
+          <>
           <AnaSayfa
+            kartsiz={kartsiz}
             eslesmeler={eslesmeler}
             liste={liste}
             filtreAcik={filtreAcik(filtre)}
@@ -169,10 +246,13 @@ function Uygulama() {
             ac={setSecili}
             tema={temaAyarla}
           />
+          <KartsizPanel liste={kartsiz} d={kurulum} />
+          </>
         )}
         <DurumCubugu sonuc={sonuc} yukleniyor={yukleniyor} yenile={() => yukle(true, true)} />
       </main>
 
+      {istek && <OnayPenceresi istek={istek} vazgec={vazgec} onayla={() => void calistir(istek)} />}
       {palet && <KomutPaleti kapat={() => setPalet(false)} eslesmeler={eslesmeler} komutlar={komutlar} ac={setSecili} />}
     </>
   );

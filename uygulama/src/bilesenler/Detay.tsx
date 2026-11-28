@@ -1,8 +1,10 @@
-import { useMemo, useRef, useState, type CSSProperties } from "react";
-import type { OyunEslesmesi, YamaKarti } from "../api/tipler";
+import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { KartsizKurulum, OyunEslesmesi, YamaKarti } from "../api/tipler";
 import { useFlip } from "../hooklar/hareket";
 import { bas2, bugunNo, gunOnce, kisaEkipAdi, onceYaz, renkTonu, tarihYaz } from "../mantik/metin";
 import { steamGorsel } from "../mantik/gorsel";
+import { baskaKurulu, kayitli, kurulabilirMi } from "../mantik/kurulum";
+import { KartKurulumu, KartsizPanel, type KurulumDenetimi } from "./Kurulum";
 import {
   OLCUTLAR, UYUM_YAZI, VARSAYILAN_SECIM, olcutTutar, pusulaSirala, uyum, zamanCizgisiHesapla,
   type Olcut, type Uyum,
@@ -17,6 +19,7 @@ function siteAdi(s: string | null): string {
 }
 
 function ZamanCizgisi({ kartlar, oyunTarih, vurgula }: { kartlar: YamaKarti[]; oyunTarih: string | null; vurgula: (id: string | null) => void }) {
+  const kurulu = kartlar.find((k) => k.kurulum_tarihi && k.kurulum_durumu !== "yarim");
   const v = useMemo(() => zamanCizgisiHesapla(kartlar, oyunTarih), [kartlar, oyunTarih]);
   const oyunVar = v.oyunX != null && oyunTarih != null;
   const renk = (k: YamaKarti): Uyum => (oyunVar ? uyum(k, oyunTarih) : "bilinmiyor");
@@ -67,6 +70,11 @@ function ZamanCizgisi({ kartlar, oyunTarih, vurgula }: { kartlar: YamaKarti[]; o
       ) : (
         <p className="hint">Hiçbir yamanın tarihi bilinmiyor.</p>
       )}
+      {kurulu?.kurulum_tarihi && (
+        <div className="hint">
+          <span className="pip" />Bu bilgisayarda kuruldu ({tarihYaz(kurulu.kurulum_tarihi.slice(0, 10))}) · {kurulu.ekip.ad}
+        </div>
+      )}
       {v.tarihsiz.length > 0 && (
         <div className="hint"><Ikon ad="warn" stil={{ width: 14, height: 14 }} />Tarihi bilinmeyen: {v.tarihsiz.map((k) => k.ekip.ad).join(", ")}</div>
       )}
@@ -74,8 +82,8 @@ function ZamanCizgisi({ kartlar, oyunTarih, vurgula }: { kartlar: YamaKarti[]; o
   );
 }
 
-function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc }: {
-  k: YamaKarti; sira: number; ilk: boolean; secim: Olcut[]; oyunTarih: string | null; vurgulu: boolean; linkAc: (u: string) => void;
+function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc, kurulumAlani }: {
+  k: YamaKarti; sira: number; ilk: boolean; secim: Olcut[]; oyunTarih: string | null; vurgulu: boolean; linkAc: (u: string) => void; kurulumAlani: ReactNode;
 }) {
   const { yama, ekip } = k;
   const b = { oyunTarih, bugun: bugunNo() };
@@ -120,7 +128,10 @@ function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc }: {
       <div className="pnote">
         {yama.uyarilar?.length ? <span className="warn"><Ikon ad="warn" stil={{ width: 14, height: 14, marginTop: 1 }} />{yama.uyarilar[0]}</span> : yama.fiyat_notu}
       </div>
-      <button className="btn btn-ghost" onClick={() => linkAc(yama.link)}>Ekibin sayfasına git <Ikon ad="ext" /></button>
+      <div className="kur-alan">
+        {kurulumAlani}
+        <button className="btn btn-ghost" onClick={() => linkAc(yama.link)}>Ekibin sayfasına git <Ikon ad="ext" /></button>
+      </div>
     </article>
   );
 }
@@ -131,9 +142,12 @@ interface Props {
   linkAc: (u: string) => void;
   cikar: () => void;
   geri: () => void;
+  kurulum: KurulumDenetimi;
+  /** Bu oyunun listede kartı olmayan kurulu yamaları. */
+  kartsiz: KartsizKurulum[];
 }
 
-export default function Detay({ e, oyunTarih, linkAc, cikar, geri }: Props) {
+export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kartsiz }: Props) {
   const [secim, setSecim] = useState<Olcut[]>(VARSAYILAN_SECIM);
   const [vurgulu, setVurgulu] = useState<string | null>(null);
   const [bildirim, setBildirim] = useState(false);
@@ -178,6 +192,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri }: Props) {
       </section>
 
       {mesaj && <p className="empty" style={{ marginTop: 22 }}>{mesaj}</p>}
+      <KartsizPanel liste={kartsiz} d={kurulum} />
 
       {kartlar.length > 0 && (
         <>
@@ -186,7 +201,10 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri }: Props) {
             <div className="p-head">
               <div>
                 <div className="p-title"><Ikon ad="compass" stil={{ color: "var(--ac)" }} />Yama Pusulası</div>
-                <div className="p-sub">Senin için neyin önemli olduğunu seç; kartlar buna göre sıralanır. Program yama kurmaz, ekibin sayfasına yönlendirir.</div>
+                <div className="p-sub">Senin için neyin önemli olduğunu seç; kartlar buna göre sıralanır.{" "}
+                  {kartlar.some((k) => kurulabilirMi(k) || kayitli(k.kurulum_durumu))
+                    ? "İzin veren ekiplerin yaması buradan kurulabilir; diğerleri için ekibin sayfasına gidilir."
+                    : "Bu oyunun yamaları ekibin sayfasından indirilir."}</div>
               </div>
               <div className="chips">
                 <span className="lab">Önceliklerim</span>
@@ -204,7 +222,16 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri }: Props) {
             </div>
             <div className="pboard" ref={pano}>
               {sirali.map((k, i) => (
-                <PusulaKarti key={k.yama.id} k={k} sira={i} ilk={i === 0 && secim.length > 0} secim={secim} oyunTarih={oyunTarih} vurgulu={vurgulu === k.yama.id} linkAc={linkAc} />
+                <PusulaKarti
+                  key={k.yama.id} k={k} sira={i} ilk={i === 0 && secim.length > 0} secim={secim} oyunTarih={oyunTarih}
+                  vurgulu={vurgulu === k.yama.id} linkAc={linkAc}
+                  kurulumAlani={
+                    <KartKurulumu
+                      k={k} e={e} d={kurulum}
+                      engel={baskaKurulu(e, k.yama.id, kartsiz) ? "Bu oyunda başka bir yama kurulu; önce onu kaldırın." : null}
+                    />
+                  }
+                />
               ))}
             </div>
             <div className="hint">Program hiçbir ekibi önermez ya da kötülemez; sıra yalnızca senin seçtiğin önceliklere göre oluşur.</div>
@@ -215,7 +242,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri }: Props) {
       <footer className="detay-alt">
         <button className="link" onClick={() => setBildirim(true)}>Yama eksik/yanlış mı? Bildirin</button>
         {bildirim && <span>Bildirim formu yakında eklenecek.</span>}
-        {oyun.magaza === "elle" && <button className="link" onClick={cikar}>Listeden çıkar</button>}
+        {oyun.magaza === "elle" && <button className="link" onClick={cikar} disabled={kurulum.aktif?.oyun_kimlik === oyun.kimlik}>Listeden çıkar</button>}
       </footer>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { OyunEslesmesi } from "../api/tipler";
+import type { KartsizKurulum, OyunEslesmesi } from "../api/tipler";
 import { useFlip, useHareket } from "../hooklar/hareket";
+import { trKurulu } from "../mantik/kurulum";
 import { sayiEki } from "../mantik/metin";
 import Kapak from "./Kapak";
 import { GorselKutu } from "./ortak";
@@ -40,6 +41,7 @@ function karistir(l: OyunEslesmesi[]): OyunEslesmesi[] {
 
 interface Props {
   eslesmeler: OyunEslesmesi[]; // süzülmemiş
+  kartsiz: KartsizKurulum[];
   liste: OyunEslesmesi[]; // süzülmüş + sıralı
   filtreAcik: boolean;
   filtre: ReactNode;
@@ -49,7 +51,7 @@ interface Props {
   tema: (e: OyunEslesmesi | null) => void;
 }
 
-export default function AnaSayfa({ eslesmeler, liste, filtreAcik, filtre, sov, hazir, ac, tema }: Props) {
+export default function AnaSayfa({ kartsiz, eslesmeler, liste, filtreAcik, filtre, sov, hazir, ac, tema }: Props) {
   const { azalt } = useHareket();
   const [faz, setFaz] = useState<Faz>("bitti");
   const [n, setN] = useState(0);
@@ -145,6 +147,7 @@ export default function AnaSayfa({ eslesmeler, liste, filtreAcik, filtre, sov, h
             key={e.oyun.kimlik}
             e={e}
             sinif={sinif}
+            kurulu={trKurulu(e, kartsiz)}
             flipAnahtar={e.oyun.kimlik}
             stil={faz === "tarama" ? { ["--fx" as string]: `${((i % 3) - 1) * 40}px`, ["--fr" as string]: `${i % 2 ? 7 : -7}deg` } : undefined}
             ac={() => ac(e.oyun.kimlik)}
@@ -170,7 +173,7 @@ export default function AnaSayfa({ eslesmeler, liste, filtreAcik, filtre, sov, h
           {yamasizAcik && (
             <div className="wall small" ref={yamasizDuvar} style={{ marginTop: 24, padding: "0 40px" }}>
               {yamasizlar.map((e) => (
-                <Kapak key={e.oyun.kimlik} e={e} flipAnahtar={e.oyun.kimlik} ac={() => ac(e.oyun.kimlik)} tema={tema} />
+                <Kapak key={e.oyun.kimlik} e={e} kurulu={trKurulu(e, kartsiz)} flipAnahtar={e.oyun.kimlik} ac={() => ac(e.oyun.kimlik)} tema={tema} />
               ))}
             </div>
           )}
