@@ -108,7 +108,7 @@ Her adım ayrı bir oturuma verilebilir. "Önce" sütunu, hangi adımın bitmesi
 
 **Aynı anda başlatılabilecekler:** 1, 2 ve 3. Ardından 7 ve 8 paralel gider.
 
-**Kurma (v2) durumu (2026-11-28):** Tek tıkla kurma için `KURMA_PLANI.md` K1–K8 ve K10 tamam (sürüm 0.3.0). K9 (gerçek yamayla elle deneme) henüz yapılmadı, ekip izni bekleniyor; gerçek oyunda denenmedi. Kurma metinleri: `KURMA_METINLERI.md`. Kötü niyetli test zip'leri: `uygulama/araclar/kotu_zip_uret.py`.
+**Kurma (v2) durumu (2026-11-28):** Tek tıkla kurma için `KURMA_PLANI.md` K1–K10 tamam (sürüm 0.3.0). K9 RDR2'de yerel zip ile denendi; gerçek sunucudan indirme henüz denenmedi. Kurma metinleri: `KURMA_METINLERI.md`. Kötü niyetli test zip'leri: `uygulama/araclar/kotu_zip_uret.py`.
 
 **Model mantığı:** Haiku = elle kopyalama gibi mekanik işler (ucuz). Sonnet = standart kod ve araştırma. Opus = her şeyin dayandığı kararlar (veri yapısı, mimari) ve son denetim.
 

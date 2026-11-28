@@ -25,9 +25,12 @@ Ramazan'ın kararı gereken yerler: aday ~35 oyundan 20–30'unu seçmek, ekiple
 
 ## Kurma (v2) durumu (2026-11-28)
 - K1–K8 ve K10 tamam, sürüm 0.3.0. `cargo test` ve `npm test` geçiyor.
-- **K9 yapılmadı:** gerçek küçük yamayla kur → oyunu aç → kaldır denemesi ekip izni bekliyor. Yani kurma özelliği gerçek oyunda henüz denenmedi.
+- **K9 tamam (2026-11-28):** RDR2'de yerel zip ile (yalnız debug deneme yolu) kur → oyunu aç → kaldır denendi. Türkçe ve diğer modlar sorunsuz; kaldırınca 3 dosya orijinaline döndü (sha256). Denenmeyenler: gerçek sunucudan indirme, Program Files'taki oyun.
 - Kötü niyetli zip test betiği: `uygulama/araclar/kotu_zip_uret.py` (çıktısı depoya eklenmez).
 - Kurma metinleri listesi: `KURMA_METINLERI.md`.
+
+## İleride belki (emin değiliz, çok düşük ihtimal)
+- Bizim kurduğumuz oyunlarda ana menüde / açılışta logo ya da "Türkçe Yama Rehberi" yazısı (2026-11-28). Oyun dosyalarına kendimiz dokunmayız; ancak yama ekipleri kendi paketlerine eklerse olabilir.
 
 ## Konuşulup elenenler
 - Otomatik Türkçe altyazı programı (Whisper + yerel çeviri) önerildi, elendi: dizi/film altyazısı yapan yeterince site ve kişi var.
