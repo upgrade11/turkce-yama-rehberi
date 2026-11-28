@@ -3,6 +3,7 @@
 //! UNC, ters eğik çizgi), Windows özel adları, alternatif veri akışı (`:`), symlink, zip bombası (sayı, boyut,
 //! oran, yalan söyleyen başlık), çakışan/yinelenen adlar, çalıştırılabilir uzantılar.
 use super::indir::sha256_dosya;
+use super::kayit::TMP_UZANTISI;
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::fs::{self, File};
@@ -21,6 +22,8 @@ pub const HER_ZAMAN_YASAK_UZANTILAR: &[&str] = &[".msi", ".com", ".lnk", ".hta",
 const ESKI_ADLAR: &[&str] = &[
     "CON", "PRN", "AUX", "NUL", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
     "LPT0", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "CONIN$", "CONOUT$",
+    // Windows üst simge rakamlı aygıt adlarını da ayırır.
+    "COM¹", "COM²", "COM³", "LPT¹", "LPT²", "LPT³",
 ];
 
 #[derive(Debug, PartialEq, Eq)]
@@ -207,7 +210,12 @@ pub fn plan_cikar(arsiv: &mut Arsiv, ayar: &PlanAyari) -> Result<Plan, PlanHatas
             return Err(gecersiz(&ad));
         }
         if !dizin {
-            uzanti_kontrol(parcalar.last().unwrap(), &ayar.izinli_uzantilar)?;
+            let son = parcalar.last().unwrap();
+            // Programın kendi geçici dosya uzantısı: açılış temizliği ve kopyalama bu adları siler.
+            if son.to_lowercase().ends_with(TMP_UZANTISI) {
+                return Err(gecersiz(&ad));
+            }
+            uzanti_kontrol(son, &ayar.izinli_uzantilar)?;
         }
         toplam = toplam.saturating_add(f.size());
         if toplam > EN_COK_ACILMIS_BOYUT {
@@ -506,9 +514,12 @@ mod testler {
 
     #[test]
     fn v09_windows_ozel_adlari() {
-        for ad in ["CON", "con.txt", "Data/NUL", "AUX.json", "a/COM1.dat", "LPT9.x", "prn", "Data/Com3.tar.gz", "CONIN$"] {
+        for ad in ["CON", "con.txt", "Data/NUL", "AUX.json", "a/COM1.dat", "LPT9.x", "prn", "Data/Com3.tar.gz", "CONIN$", "COM¹.txt", "lpt³"] {
             assert!(gecersiz_mi(tek(ad)), "{ad}");
         }
+        // K8: programın geçici dosya uzantısı (açılış temizliği silerdi)
+        assert!(gecersiz_mi(tek("Data/metin.txt.tr-yama-tmp")));
+        assert!(gecersiz_mi(tek("a.TR-YAMA-TMP")));
         // benzer ama özel olmayan adlar serbest
         assert!(tek("CONSOLE.txt").is_ok());
         assert!(tek("COM10.txt").is_ok());

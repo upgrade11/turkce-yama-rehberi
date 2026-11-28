@@ -301,9 +301,12 @@ pub fn acilis_temizligi(veri: &Path) -> TemizlikRaporu {
         if k.durum == KayitDurumu::Basladi {
             // Oyun klasöründe planlanan yolların `.tr-yama-tmp` artıkları (yalnızca kayıttaki yollar).
             for d in &k.dosyalar {
-                let hedef = Path::new(&k.oyun_klasoru).join(&d.yol);
-                let tmp = PathBuf::from(format!("{}{}", hedef.display(), TMP_UZANTISI));
-                if tmp.exists() && fs::remove_file(&tmp).is_ok() {
+                // Kayıttaki yol da denetlenir (elle değiştirilmiş kayıt oyun klasörü dışını işaret edemez).
+                let Ok(tmp) = super::zip_plan::guvenli_hedef(Path::new(&k.oyun_klasoru), &format!("{}{TMP_UZANTISI}", d.yol))
+                else {
+                    continue;
+                };
+                if tmp.is_file() && fs::remove_file(&tmp).is_ok() {
                     r.silinen_tmp += 1;
                 }
             }
@@ -486,6 +489,26 @@ mod testler {
         assert_eq!(r.silinen_tmp, 1);
         assert!(!oyun.path().join("a.txt.tr-yama-tmp").exists());
         assert!(oyun.path().join("baska.tr-yama-tmp").exists(), "kayıtta olmayan dosyaya dokunulmaz");
+    }
+
+    /// K8: elle bozulmuş kayıttaki `..` yolu oyun klasörü dışındaki dosyayı sildirmemeli.
+    #[test]
+    fn acilis_kayittaki_kacis_yolunu_izlemez() {
+        let d = tempfile::tempdir().unwrap();
+        let ust = tempfile::tempdir().unwrap();
+        let oyun = ust.path().join("oyun");
+        fs::create_dir_all(&oyun).unwrap();
+        let mut k = ornek("steam:1", "y1", KayitDurumu::Basladi);
+        k.oyun_klasoru = oyun.to_string_lossy().to_string();
+        k.dosyalar.push(KayitDosya {
+            yol: "../disari.txt".into(), tur: DosyaTuru::Yeni, durum: DosyaDurumu::Yaziliyor,
+            sha256: "0".repeat(64), boyut: 1, yedek_sha256: None,
+        });
+        yaz(d.path(), &k);
+        fs::write(ust.path().join("disari.txt.tr-yama-tmp"), b"x").unwrap();
+        let r = acilis_temizligi(d.path());
+        assert_eq!(r.silinen_tmp, 0);
+        assert!(ust.path().join("disari.txt.tr-yama-tmp").exists());
     }
 
     #[test]
