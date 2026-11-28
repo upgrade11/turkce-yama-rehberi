@@ -24,7 +24,9 @@ fn katalog_yukle(veri: &Path, guncelle: bool) -> KatalogDurumu {
 pub fn oyunlarim_hesapla(veri: &Path, guncelle: bool) -> OyunlarimSonucu {
     let (tarama, _uyarilar) = crate::tarayici::tara_hepsi(veri);
     let kd = katalog_yukle(veri, guncelle);
-    birlestir(tarama, kd)
+    let mut sonuc = birlestir(tarama, kd);
+    crate::kurulum::kontrol::durumlari_uygula(&mut sonuc.eslesmeler, veri);
+    sonuc
 }
 
 pub fn birlestir(tarama: TaramaSonucu, kd: KatalogDurumu) -> OyunlarimSonucu {
