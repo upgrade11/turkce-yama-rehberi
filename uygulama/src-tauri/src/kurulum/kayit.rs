@@ -111,6 +111,26 @@ pub fn atomik_yaz(yol: &Path, icerik: &[u8]) -> std::io::Result<()> {
     fs::rename(&tmp, yol)
 }
 
+pub const KILIT_ADI: &str = "islem.kilit";
+
+/// Programın iki kopyası aynı anda kurmasın, biri diğerinin geçici dosyalarını silmesin. Dosya paylaşımsız
+/// açılır (Windows); dönen dosya açık kaldıkça başka kopya (ya da aynı süreç) alamaz. `None`: başkası tutuyor.
+pub fn surec_kilidi(veri: &Path) -> std::io::Result<Option<File>> {
+    fs::create_dir_all(veri)?;
+    let mut o = OpenOptions::new();
+    o.read(true).write(true).create(true).truncate(false);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        o.share_mode(0);
+    }
+    match o.open(veri.join(KILIT_ADI)) {
+        Ok(f) => Ok(Some(f)),
+        Err(e) if e.raw_os_error() == Some(32) => Ok(None), // ERROR_SHARING_VIOLATION
+        Err(e) => Err(e),
+    }
+}
+
 pub fn kayit_yaz(yedek: &Path, k: &KurulumKaydi) -> std::io::Result<()> {
     let j = serde_json::to_vec_pretty(k).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
     atomik_yaz(&kayit_yolu(yedek), &j)
@@ -279,6 +299,12 @@ fn rastgele_tmp_sil(dizin: &Path, sayac: &mut u32) {
 /// `kurulum.json`'u olmayan artık yedek klasörlerini kaldırır.
 pub fn acilis_temizligi(veri: &Path) -> TemizlikRaporu {
     let mut r = TemizlikRaporu::default();
+    // Programın başka bir kopyası şu an kuruyor/kaldırıyorsa onun dosyalarına dokunulmaz.
+    let _kilit = match surec_kilidi(veri) {
+        Ok(None) => return r,
+        Ok(Some(f)) => Some(f),
+        Err(_) => None,
+    };
     // kurulum.json'u olmayan (yarım silinmiş / hiç başlamamış) klasörler
     if let Ok(oyunlar) = fs::read_dir(yedekler_koku(veri)) {
         for o in oyunlar.flatten() {
@@ -489,6 +515,24 @@ mod testler {
         assert_eq!(r.silinen_tmp, 1);
         assert!(!oyun.path().join("a.txt.tr-yama-tmp").exists());
         assert!(oyun.path().join("baska.tr-yama-tmp").exists(), "kayıtta olmayan dosyaya dokunulmaz");
+    }
+
+    /// K8: başka bir kopya işlem yaparken açılış temizliği hiçbir şey silmez.
+    #[cfg(windows)]
+    #[test]
+    fn surec_kilidi_tutulurken_acilis_temizligi_dokunmaz() {
+        let d = tempfile::tempdir().unwrap();
+        let tutulan = surec_kilidi(d.path()).unwrap().expect("ilk alış");
+        assert!(surec_kilidi(d.path()).unwrap().is_none(), "ikinci alış reddedilmeli");
+        let yetim = yedekler_koku(d.path()).join("steam_1").join("y1");
+        fs::create_dir_all(&yetim).unwrap();
+        fs::write(d.path().join("x.tmp"), b"suren islem").unwrap();
+        acilis_temizligi(d.path());
+        assert!(yetim.exists() && d.path().join("x.tmp").exists());
+        drop(tutulan);
+        acilis_temizligi(d.path());
+        assert!(!yetim.exists() && !d.path().join("x.tmp").exists());
+        assert!(surec_kilidi(d.path()).unwrap().is_some());
     }
 
     /// K8: elle bozulmuş kayıttaki `..` yolu oyun klasörü dışındaki dosyayı sildirmemeli.

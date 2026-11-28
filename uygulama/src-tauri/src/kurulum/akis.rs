@@ -46,6 +46,16 @@ impl Drop for Islem<'_> {
     }
 }
 
+/// Süreçler arası kilit: programın ikinci bir kopyası açıksa aynı anda işlem yapılmaz. `IslemKilidi`
+/// alındıktan sonra alınır; dönen dosya işlem bitene dek tutulmalı.
+pub fn surec_kilidi_al(veri: &Path) -> Result<std::fs::File, UygulamaHatasi> {
+    match surec_kilidi(veri) {
+        Ok(Some(f)) => Ok(f),
+        Ok(None) => Err(hata("islem_suruyor", "Programın başka bir penceresinde kurulum ya da kaldırma sürüyor.")),
+        Err(_) => Err(hata("disk_hatasi", "Program veri klasörüne yazılamıyor.")),
+    }
+}
+
 fn hata(kod: &str, mesaj: &str) -> UygulamaHatasi {
     UygulamaHatasi::yeni(kod, mesaj)
 }
@@ -414,5 +424,15 @@ mod testler {
         assert!(a.iptal.load(Ordering::Relaxed));
         drop(a);
         assert!(!k.al().unwrap().iptal.load(Ordering::Relaxed));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn ikinci_program_kopyasi_ayni_anda_islem_yapamaz() {
+        let t = tempfile::tempdir().unwrap();
+        let tutulan = surec_kilidi_al(t.path()).unwrap();
+        assert_eq!(surec_kilidi_al(t.path()).unwrap_err().kod, "islem_suruyor");
+        drop(tutulan);
+        assert!(surec_kilidi_al(t.path()).is_ok());
     }
 }

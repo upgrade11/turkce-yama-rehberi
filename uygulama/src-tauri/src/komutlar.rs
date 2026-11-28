@@ -106,10 +106,12 @@ pub fn program_surumu() -> Result<ProgramSurumu, UygulamaHatasi> {
 /// Disk/ağ işini kilit altında ayrı iş parçacığında yürütür.
 async fn kilitli<T: Send + 'static>(
     kilit: Arc<IslemKilidi>,
+    veri: PathBuf,
     is: impl FnOnce(&std::sync::atomic::AtomicBool) -> Result<T, UygulamaHatasi> + Send + 'static,
 ) -> Result<T, UygulamaHatasi> {
     tauri::async_runtime::spawn_blocking(move || {
         let islem = kilit.al()?;
+        let _surec = crate::kurulum::akis::surec_kilidi_al(&veri)?;
         is(&islem.iptal)
     })
     .await
@@ -125,7 +127,7 @@ pub async fn yama_kur(
 ) -> Result<(), UygulamaHatasi> {
     use tauri::Emitter;
     let veri = veri_klasoru(&app)?;
-    kilitli(kilit.inner().clone(), move |iptal| {
+    kilitli(kilit.inner().clone(), veri.clone(), move |iptal| {
         let (tarama, _) = crate::tarayici::tara_hepsi(&veri);
         let eslesmeler = crate::eslestirme::eslestir(&tarama.oyunlar, &katalog_yukle(&veri, false).katalog);
         let (oyun, kart) = eslesmeler
@@ -149,7 +151,7 @@ pub async fn yama_kaldir(
     oyun_kimlik: String,
 ) -> Result<KaldirmaSonucu, UygulamaHatasi> {
     let veri = veri_klasoru(&app)?;
-    kilitli(kilit.inner().clone(), move |_| {
+    kilitli(kilit.inner().clone(), veri.clone(), move |_| {
         kaldir_akisi(&veri, &oyun_kimlik, &yama_id).map(|r| KaldirmaSonucu { dokunulmayan: r.dokunulmayan })
     })
     .await
