@@ -15,10 +15,17 @@ pub const EN_COK_GIRDI: usize = 20_000;
 pub const EN_COK_ACILMIS_BOYUT: u64 = 4 * 1024 * 1024 * 1024;
 pub const EN_COK_ORAN: u64 = 100;
 pub const EN_COK_YOL_UZUNLUGU: usize = 240;
-/// Açık izin olmadan reddedilen uzantılar. İlk yedi `izinli_uzantilar` ile açılabilir (şema listesiyle aynı).
-pub const IZINLENEBILIR_UZANTILAR: &[&str] = &[".exe", ".dll", ".bat", ".cmd", ".ps1", ".vbs", ".scr"];
-/// Hiçbir koşulda kabul edilmeyen ek çalıştırılabilir uzantılar.
-pub const HER_ZAMAN_YASAK_UZANTILAR: &[&str] = &[".msi", ".com", ".lnk", ".hta", ".reg", ".wsf", ".pif", ".cpl", ".jse", ".vbe"];
+/// Açık izin olmadan reddedilen uzantılar; `izinli_uzantilar` ile açılabilir (şema listesiyle AYNI, testi var).
+/// `.asi`: ASI loader'ın oyuna yüklediği DLL. `.js`: RPG Maker / NW.js oyunlarında yama dosyası olabilir ama
+/// kod çalıştırır. `.jar`: Java oyun/mod kodu.
+pub const IZINLENEBILIR_UZANTILAR: &[&str] =
+    &[".exe", ".dll", ".asi", ".bat", ".cmd", ".ps1", ".vbs", ".scr", ".js", ".jar"];
+/// Hiçbir koşulda kabul edilmeyen uzantılar: kurulum paketi, kısayol, kayıt defteri, betik, sürücü (`.sys`,
+/// `.drv`) ve ActiveX (`.ocx`). Bir Türkçe yamanın bunlara ihtiyacı yoktur.
+pub const HER_ZAMAN_YASAK_UZANTILAR: &[&str] = &[
+    ".msi", ".msp", ".com", ".lnk", ".hta", ".reg", ".wsf", ".wsh", ".pif", ".cpl", ".jse", ".vbe", ".sys",
+    ".drv", ".ocx",
+];
 const ESKI_ADLAR: &[&str] = &[
     "CON", "PRN", "AUX", "NUL", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
     "LPT0", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "CONIN$", "CONOUT$",
@@ -640,6 +647,41 @@ mod testler {
     #[test]
     fn v23_klasor_girdisi_slip() {
         assert!(gecersiz_mi(plan(vec![G::Dizin("../x/"), G::Dosya("a.txt", vec![1])], &PlanAyari::default())));
+    }
+
+    #[test]
+    fn v33_asi_js_jar_acik_izin_ister() {
+        for (ad, uz) in [("yama.asi", ".asi"), ("x/Y.ASI", ".asi"), ("js/plugin.js", ".js"), ("mod.jar", ".jar")] {
+            assert!(matches!(tek(ad), Err(PlanHatasi::YasakUzanti(_))), "{ad}");
+            let ayar = PlanAyari { izinli_uzantilar: vec![uz.into()], ..Default::default() };
+            assert!(plan(vec![G::Dosya(ad, vec![1])], &ayar).is_ok(), "{ad}");
+        }
+        // .dll izni .asi'yi açmaz
+        let ayar = PlanAyari { izinli_uzantilar: vec![".dll".into()], ..Default::default() };
+        assert!(matches!(plan(vec![G::Dosya("a.asi", vec![1])], &ayar), Err(PlanHatasi::YasakUzanti(_))));
+        assert!(tek("veri.json").is_ok());
+    }
+
+    #[test]
+    fn v34_surucu_ve_activex_izinle_bile_yasak() {
+        for uz in [".sys", ".drv", ".ocx", ".msp", ".wsh"] {
+            let ayar = PlanAyari { izinli_uzantilar: vec![uz.into()], ..Default::default() };
+            let r = plan(vec![G::Dosya(&format!("a{uz}"), vec![1])], &ayar);
+            assert!(matches!(r, Err(PlanHatasi::YasakUzanti(_))), "{uz}");
+        }
+    }
+
+    #[test]
+    fn v35_sema_uzanti_listesi_programla_ayni() {
+        let sema: serde_json::Value =
+            serde_json::from_str(include_str!("../../../../katalog/katalog.schema.json")).unwrap();
+        let liste: Vec<&str> = sema["$defs"]["kurulum"]["properties"]["izinli_uzantilar"]["items"]["enum"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect();
+        assert_eq!(liste, IZINLENEBILIR_UZANTILAR);
     }
 
     // ---- bomba ----

@@ -179,6 +179,9 @@ h, _ = denetle(kopya(v2), sema, ornek_izin=True, bugun=BUGUN)
 assert not h, h
 h, _ = denetle(kopya(exe_bilgi), sema, ornek_izin=True, bugun=BUGUN)
 assert not h, h
+asi_izni = lambda v: (v2(v), [y["kurulum"].update(izinli_uzantilar=[".dll", ".asi"]) for y in v["yamalar"] if "kurulum" in y])
+h, _ = denetle(kopya(asi_izni), sema, ornek_izin=True, bugun=BUGUN)
+assert not h, h
 print("şema 2: kurulumsuz, zip kurulumlu ve exe bilgili katalog kabul edildi")
 kacan = 0
 for ad, f, onek in VAKALAR + V2_VAKALAR:

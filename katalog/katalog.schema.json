@@ -405,11 +405,14 @@
             "enum": [
               ".exe",
               ".dll",
+              ".asi",
               ".bat",
               ".cmd",
               ".ps1",
               ".vbs",
-              ".scr"
+              ".scr",
+              ".js",
+              ".jar"
             ]
           }
         },

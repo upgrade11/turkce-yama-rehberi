@@ -58,6 +58,13 @@ def vakalar():
     v.append(("14_bat_izinli_degil_kok", ["calistir.bat.exe"]))
     v.append(("15_cift_uzanti", ["oyun.txt.exe"]))
     v.append(("16_izinsiz_uzanti_yama", ["belge.pdf"]))
+    # Açık izin isteyen kod dosyaları (izinli_uzantilar boşken reddedilmeli)
+    v.append(("24_asi_izinsiz", ["yama.asi"]))
+    v.append(("25_js_izinsiz", ["js/eklenti.js"]))
+    v.append(("26_jar_izinsiz", ["mod.jar"]))
+    # İzinle bile reddedilmeli
+    v.append(("27_surucu_sys", ["surucu.sys"]))
+    v.append(("28_activex_ocx", ["denetim.ocx"]))
     # Symlink
     v.append(("17_symlink", [("link.dll", b"../../../hedef", True)]))
     v.append(("18_klasor_symlinki", [("klasor_link", b"C:\\", True), "klasor_link/x.dll"]))
@@ -70,7 +77,7 @@ def vakalar():
     v.append(("22_cok_girdi", ["f%05d.dll" % i for i in range(20001)]))
     # Boş arşiv
     v.append(("23_bos_arsiv", []))
-    # Normal, reddedilmemesi gereken yama (karşılaştırma için)
+    # Normal yama (karşılaştırma için): izinli_uzantilar [".dll"] ile kabul edilmeli
     v.append(("00_normal_yama", ["oyun/yama.dll", "oyun/metin.txt"]))
     return v
 

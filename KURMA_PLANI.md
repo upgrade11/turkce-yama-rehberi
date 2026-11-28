@@ -125,7 +125,7 @@ Her zip girdisi için, **hiçbir şey yazmadan önce**:
 - Windows'a özgü: `CON`, `NUL`, `AUX`, `COM1` vb. adlar, sondaki nokta/boşluk, `:` (alternatif veri akışı), 260+ karakter → red.
 - Sembolik bağ (symlink) girdileri → red. Hedef yoldaki mevcut klasörlerden biri bağlantı (junction/symlink) ise → red.
 - Sınırlar: en fazla 20.000 dosya, açılmış toplam boyut ≤ 4 GB ve sıkıştırma oranı ≤ 100 (zip bombası).
-- Uzantı kara listesi uyarısı: zip içinde `.exe .dll .bat .cmd .ps1 .vbs .scr` varsa katalogda `kurulum.izinli_uzantilar` ile açıkça izinlenmemişse **red**. (Bazı yamalar `.dll` ister; bu durumda bilinçli onay katalogda görünür olur.)
+- Uzantı kara listesi uyarısı: zip içinde `.exe .dll .asi .bat .cmd .ps1 .vbs .scr .js .jar` varsa katalogda `kurulum.izinli_uzantilar` ile açıkça izinlenmemişse **red**; `.msi .msp .com .lnk .hta .reg .wsf .wsh .pif .cpl .jse .vbe .sys .drv .ocx` her durumda **red**. (Bazı yamalar `.dll`/`.asi` ister; bu durumda bilinçli onay katalogda görünür olur.)
 - Kurulan dosyalar **çalıştırılmaz**.
 
 ### 4.3 Yönetici izni yok — Program Files

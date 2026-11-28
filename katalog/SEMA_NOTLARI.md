@@ -11,7 +11,7 @@ Yamaya isteğe bağlı `kurulum` nesnesi eklendi (tek tıkla kur; ayrıntı `KUR
 - `dosya.url`: yalnızca `https`, **izinli alan adı** (şemada `izinli_dosya_adresi`; şu an yer tutucu `dosya.turkceyama.invalid`). Port, kullanıcı adı, `?`, `#`, `..` yok. Bu liste programdaki sabit listeyle aynı tutulur; katalog listeyi genişletemez.
 - `dosya.sha256`: 64 küçük onaltılık karakter. `dosya.boyut`: 1 bayt – 2 GB.
 - `hedef`: `kok` = `oyun_klasoru`; `kontrol_dosyasi` zorunlu; `alt_klasor`, `zip_ic_kok` isteğe bağlı. Hepsi `goreli_yol`: `/` ile ayrılır; mutlak yol, `C:`, `\`, `.`/`..` parçası, sonu nokta/boşluk yasak.
-- `izinli_uzantilar`: normalde reddedilen `.exe .dll .bat .cmd .ps1 .vbs .scr`'den bilinçli izin verilenler.
+- `izinli_uzantilar`: normalde reddedilen `.exe .dll .asi .bat .cmd .ps1 .vbs .scr .js .jar`'dan bilinçli izin verilenler. `.msi .msp .com .lnk .hta .reg .wsf .wsh .pif .cpl .jse .vbe .sys .drv .ocx` izinle bile kurulmaz (liste programda: `zip_plan.rs`).
 
 `denetle.py` ek kuralları: `kurulum` varsa `sema_surumu` 2 olmalı · ekip `izin_verdi` olmalı · `izin_tarihi` gelecekte olamaz · hedef yollarda Windows'a ayrılmış ad (`CON`, `NUL`, `COM1`…) olamaz · zip adresi `.zip` ile bitmeli · aynı dosya adresi iki yamada olamaz.
 
