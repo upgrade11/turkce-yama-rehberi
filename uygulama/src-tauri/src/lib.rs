@@ -1,3 +1,6 @@
+// Yerel zip deneme yolu: yayın derlemesinde yok.
+#[cfg(debug_assertions)]
+mod deneme;
 mod eslestirme;
 mod hata;
 mod katalog;

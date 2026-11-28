@@ -13,13 +13,17 @@ fn veri_klasoru(app: &tauri::AppHandle) -> Result<PathBuf, UygulamaHatasi> {
 }
 
 fn katalog_yukle(veri: &Path, guncelle: bool) -> KatalogDurumu {
-    crate::katalog::yukle(
+    #[cfg_attr(not(debug_assertions), allow(unused_mut))]
+    let mut kd = crate::katalog::yukle(
         &crate::katalog::katalog_adresi(),
         veri,
         crate::katalog::GOMULU,
         &crate::katalog::indirme::UreqIndirici,
         guncelle,
-    )
+    );
+    #[cfg(debug_assertions)]
+    crate::deneme::uygula(&mut kd.katalog);
+    kd
 }
 
 /// Tarama, katalog ve eşleştirme sonucunu tek seferde üretir.
@@ -135,7 +139,11 @@ pub async fn yama_kur(
             .filter(|e| e.oyun.kimlik == oyun_kimlik)
             .find_map(|e| e.kartlar.iter().find(|k| k.yama.id == yama_id).map(|k| (&e.oyun, k)))
             .ok_or_else(|| UygulamaHatasi::yeni("kurulamaz", "Bu yama ya da oyun artık listede yok. Yeniden tarayın."))?;
-        kur_akisi(&veri, oyun, &kart.ekip, &kart.yama, &crate::kurulum::indir::UreqGetirici, iptal, &mut |i| {
+        #[cfg(not(debug_assertions))]
+        let getirici = crate::kurulum::indir::UreqGetirici;
+        #[cfg(debug_assertions)]
+        let getirici = crate::deneme::getirici();
+        kur_akisi(&veri, oyun, &kart.ekip, &kart.yama, &getirici, iptal, &mut |i| {
             let _ = app.emit("kurulum_ilerleme", i);
         })
     })

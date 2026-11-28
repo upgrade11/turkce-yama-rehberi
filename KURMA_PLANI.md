@@ -187,3 +187,7 @@ Sıra: K1 → K2 → (K3, K4, K5, K6 aynı anda; hepsi yalnızca kendi dosyası)
 1. Dosya sunucusunun alan adı (izinli listeye girecek) — R2 seçilirse özel alan adı bağlanmalı.
 2. Ekiplerden yazılı izin: hangi ekip, hangi yama; `izin_tarihi` buna göre yazılır.
 3. Kod imzalama sertifikası alınacak mı (antivirüs uyarılarını belirgin azaltır, ücretli).
+
+## Yerel zip denemesi (yalnız geliştirme derlemesi, K9)
+
+`TURKCE_YAMA_DENEME` ortam değişkeni yerel bir ayar dosyasını gösterirse, debug derlemesi kataloğa bellekte bir "Yerel deneme" kartı ekler ve zip’i ağ yerine diskten okur (`uygulama/src-tauri/src/deneme.rs`). İzinli alan listesi ve kurulum adımları aynıdır; yayın derlemesinde bu kod yoktur. Ayar ve zip `uygulama/araclar/deneme_hazirla.py` ile `%TEMP%` altında üretilir, depoya eklenmez.
