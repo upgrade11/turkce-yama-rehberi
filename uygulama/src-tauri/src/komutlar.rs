@@ -1,5 +1,7 @@
 //! Tauri komutları: ince katman. Tarama + katalog + eşleştirme burada birleşir.
 use crate::hata::UygulamaHatasi;
+use crate::kurulum::akis::{kaldir_akisi, kur_akisi, IslemKilidi};
+use std::sync::Arc;
 use crate::tipler::*;
 use std::path::{Path, PathBuf};
 
@@ -24,8 +26,9 @@ fn katalog_yukle(veri: &Path, guncelle: bool) -> KatalogDurumu {
 pub fn oyunlarim_hesapla(veri: &Path, guncelle: bool) -> OyunlarimSonucu {
     let (tarama, _uyarilar) = crate::tarayici::tara_hepsi(veri);
     let kd = katalog_yukle(veri, guncelle);
+    let katalog = kd.katalog.clone();
     let mut sonuc = birlestir(tarama, kd);
-    crate::kurulum::kontrol::durumlari_uygula(&mut sonuc.eslesmeler, veri);
+    sonuc.kartsiz_kurulumlar = crate::kurulum::kontrol::durumlari_uygula(&mut sonuc.eslesmeler, &katalog, veri);
     sonuc
 }
 
@@ -36,6 +39,7 @@ pub fn birlestir(tarama: TaramaSonucu, kd: KatalogDurumu) -> OyunlarimSonucu {
         katalog_kaynagi: kd.kaynak,
         katalog_tarihi: kd.katalog.katalog_tarihi,
         uyarilar: kd.uyari.into_iter().collect(),
+        kartsiz_kurulumlar: vec![],
     }
 }
 
@@ -94,6 +98,66 @@ pub fn steam_son_guncelleme(klasor: String, steam_appid: u32) -> Option<u64> {
 #[tauri::command]
 pub fn program_surumu() -> Result<ProgramSurumu, UygulamaHatasi> {
     Ok(ProgramSurumu { mevcut: env!("CARGO_PKG_VERSION").into(), en_yeni: None })
+}
+
+// ---- kurma / kaldırma ----
+// Arayüzden yalnızca kimlikler gelir; adres, yol ve sha256 Rust'taki katalog, tarama ve kayıtlardan okunur.
+
+/// Disk/ağ işini kilit altında ayrı iş parçacığında yürütür.
+async fn kilitli<T: Send + 'static>(
+    kilit: Arc<IslemKilidi>,
+    is: impl FnOnce(&std::sync::atomic::AtomicBool) -> Result<T, UygulamaHatasi> + Send + 'static,
+) -> Result<T, UygulamaHatasi> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let islem = kilit.al()?;
+        is(&islem.iptal)
+    })
+    .await
+    .map_err(|_| UygulamaHatasi::yeni("beklenmeyen", "İşlem beklenmedik şekilde durdu."))?
+}
+
+#[tauri::command]
+pub async fn yama_kur(
+    app: tauri::AppHandle,
+    kilit: tauri::State<'_, Arc<IslemKilidi>>,
+    yama_id: String,
+    oyun_kimlik: String,
+) -> Result<(), UygulamaHatasi> {
+    use tauri::Emitter;
+    let veri = veri_klasoru(&app)?;
+    kilitli(kilit.inner().clone(), move |iptal| {
+        let (tarama, _) = crate::tarayici::tara_hepsi(&veri);
+        let eslesmeler = crate::eslestirme::eslestir(&tarama.oyunlar, &katalog_yukle(&veri, false).katalog);
+        let (oyun, kart) = eslesmeler
+            .iter()
+            .filter(|e| e.oyun.kimlik == oyun_kimlik)
+            .find_map(|e| e.kartlar.iter().find(|k| k.yama.id == yama_id).map(|k| (&e.oyun, k)))
+            .ok_or_else(|| UygulamaHatasi::yeni("kurulamaz", "Bu yama ya da oyun artık listede yok. Yeniden tarayın."))?;
+        kur_akisi(&veri, oyun, &kart.ekip, &kart.yama, &crate::kurulum::indir::UreqGetirici, iptal, &mut |i| {
+            let _ = app.emit("kurulum_ilerleme", i);
+        })
+    })
+    .await
+}
+
+/// Kaldırır, yarım kurulumu geri alır ya da (oyun güncellenmişse) kaydı güvenle temizler. Katalog gerekmez.
+#[tauri::command]
+pub async fn yama_kaldir(
+    app: tauri::AppHandle,
+    kilit: tauri::State<'_, Arc<IslemKilidi>>,
+    yama_id: String,
+    oyun_kimlik: String,
+) -> Result<KaldirmaSonucu, UygulamaHatasi> {
+    let veri = veri_klasoru(&app)?;
+    kilitli(kilit.inner().clone(), move |_| {
+        kaldir_akisi(&veri, &oyun_kimlik, &yama_id).map(|r| KaldirmaSonucu { dokunulmayan: r.dokunulmayan })
+    })
+    .await
+}
+
+#[tauri::command]
+pub fn kurulum_iptal(kilit: tauri::State<'_, Arc<IslemKilidi>>) {
+    kilit.iptal_et();
 }
 
 #[cfg(test)]

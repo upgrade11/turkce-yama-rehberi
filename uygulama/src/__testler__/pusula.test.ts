@@ -9,7 +9,7 @@ function kart(id: string, o: Partial<YamaKarti["yama"]> = {}, ust: Partial<YamaK
   return {
     yama: { id, oyun_id: "o", ekip_id: id, ucret: "ucretli", fiyat_notu: null, yontem: "makine", oyun_surumu: null, steam_build_id: null, yama_surumu: null, link: "https://x.test", guncelleme_tarihi: null, son_kontrol_tarihi: "2026-11-17", uyarilar: null, ...o },
     ekip: { id, ad: id, site: null, discord: null, iletisim: null, izin_durumu: "bilgilendirilmedi", not: null },
-    kurulum_durumu: "kurulamaz", kurulu_surum: null, surum_uyarisi: "bilinmiyor", beklenen_build: null, mevcut_build: null, ...ust,
+    kurulum_durumu: "kurulamaz", kurulu_surum: null, kurulum_tarihi: null, oyun_guncellendi: false, surum_uyarisi: "bilinmiyor", beklenen_build: null, mevcut_build: null, ...ust,
   };
 }
 

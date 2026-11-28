@@ -263,7 +263,7 @@ fn kur_ic(
         build_id: istek.build_id,
         oyun_klasoru: oyun.to_string_lossy().to_string(),
         durum: KayitDurumu::Basladi,
-        yedek_tamam: false,
+        yedek_tamam: false, temizleme: false,
         yeni_klasorler,
         dosyalar,
     };
@@ -417,6 +417,19 @@ pub fn kaldir(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaR
     r
 }
 
+/// Oyun güncellenip yamayı kısmen ezdiyse: yalnızca hâlâ yamalı (ya da silinmiş) dosyalar geri alınır, sonra
+/// kayıt silinir. Yarıda kesilirse sonraki "Geri al" da aynı kurala uyar (kayıttaki `temizleme`).
+pub fn kaydi_temizle(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaRaporu, YedekHatasi> {
+    let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
+    if !kayit_yolu(&yedek).exists() {
+        return Err(YedekHatasi::KayitYok);
+    }
+    let mut kayit = kayit_oku(&yedek).map_err(|_| YedekHatasi::KayitBozuk)?;
+    kayit.temizleme = true;
+    kayit_yaz(&yedek, &kayit).map_err(disk)?;
+    kaldir(veri, oyun_kimlik, yama_id)
+}
+
 fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -> Result<KaldirmaRaporu, YedekHatasi> {
     let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
     if !kayit_yolu(&yedek).exists() {
@@ -473,6 +486,19 @@ fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -
                 };
                 if sha_ayni(&hedef, sha) {
                     continue; // zaten orijinal
+                }
+                if kayit.temizleme && hedef.exists() {
+                    match sha256_dosya(&hedef) {
+                        Ok(s) if s == d.sha256 => {}
+                        Ok(_) => {
+                            r.dokunulmayan.push(d.yol.clone());
+                            continue;
+                        }
+                        Err(_) => {
+                            r.basarisiz.push(d.yol.clone());
+                            continue;
+                        }
+                    }
                 }
                 let kaynak = yedek_dosyalari(&yedek).join(&d.yol);
                 if guvenli_kopyala(&kaynak, &hedef, sha).and_then(|()| diske_isle(&hedef)).is_err() {

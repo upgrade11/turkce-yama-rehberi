@@ -163,6 +163,10 @@ pub enum SurumUyarisi { Uyumlu, Farkli, Bilinmiyor, Desteklenmiyor }
 pub struct YamaKarti {
     pub kurulum_durumu: KurulumDurumu,
     pub kurulu_surum: Option<String>,
+    /// Bu bilgisayarda kurulduysa kurulum zamanı (ISO, UTC).
+    pub kurulum_tarihi: Option<String>,
+    /// Yama sağlam ama Steam sürümü kurulumdan sonra değişti (KURMA_PLANI 3.4).
+    pub oyun_guncellendi: bool,
     pub yama: Yama,
     pub ekip: Ekip,
     pub surum_uyarisi: SurumUyarisi,
@@ -189,6 +193,23 @@ pub struct OyunlarimSonucu {
     pub katalog_kaynagi: KatalogKaynagi,
     pub katalog_tarihi: String,
     pub uyarilar: Vec<UyariKodu>,
+    /// Kartı olmayan kurulu yamalar: kaldırma her zaman mümkün olsun (KURMA_PLANI 2.2).
+    pub kartsiz_kurulumlar: Vec<KartsizKurulum>,
+}
+
+/// Bu bilgisayarda kurulu ama listede kartı kalmayan yama (ekip izni geri çekildi, yama katalogdan silindi,
+/// oyuna resmî Türkçe geldi ya da oyun taramada bulunamadı).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KartsizKurulum {
+    pub oyun_kimlik: String,
+    pub oyun_adi: String,
+    pub yama_id: String,
+    /// Yama ya da ekibi katalogdan silindiyse bilinmez.
+    pub ekip_adi: Option<String>,
+    pub yama_surumu: Option<String>,
+    pub tarih: String,
+    /// `Kurulu`, `KuruluBozulmus` ya da `Yarim`.
+    pub durum: KurulumDurumu,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -211,4 +232,10 @@ pub struct KurulumIlerleme {
     pub yama_id: String,
     pub asama: KurulumAsamasi,
     pub yuzde: u8,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KaldirmaSonucu {
+    /// Kurulumdan sonra değiştiği için olduğu gibi bırakılan dosyalar.
+    pub dokunulmayan: Vec<String>,
 }

@@ -20,7 +20,7 @@ export function ornekKart(
   durum: YamaKarti["kurulum_durumu"] = "kurulamaz", kuruluSurum: string | null = null,
 ): YamaKarti {
   return {
-    kurulum_durumu: durum, kurulu_surum: kuruluSurum,
+    kurulum_durumu: durum, kurulu_surum: kuruluSurum, kurulum_tarihi: null, oyun_guncellendi: false,
     yama: {
       id: "y-" + ekip.id, oyun_id: "o", ekip_id: ekip.id, ucret: "ucretsiz", fiyat_notu: null,
       yontem: "elle", oyun_surumu: "1.0", steam_build_id: 100, yama_surumu: null,
@@ -56,4 +56,5 @@ export const ornekSonuc: OyunlarimSonucu = {
   katalog_kaynagi: "gomulu",
   katalog_tarihi: "2026-11-16",
   uyarilar: [],
+  kartsiz_kurulumlar: [],
 };

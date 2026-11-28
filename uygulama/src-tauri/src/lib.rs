@@ -12,6 +12,15 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_log::Builder::default().build())
+        .manage(std::sync::Arc::new(kurulum::akis::IslemKilidi::default()))
+        .setup(|app| {
+            // Yalnızca açılışta (henüz hiçbir kurulum sürmezken): artıklar ve yarım kalanlar.
+            use tauri::Manager;
+            if let Ok(veri) = app.path().app_data_dir() {
+                kurulum::kayit::acilis_temizligi(&veri);
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             komutlar::oyunlarim,
             komutlar::katalogu_yenile,
@@ -20,6 +29,9 @@ pub fn run() {
             komutlar::link_ac,
             komutlar::program_surumu,
             komutlar::steam_son_guncelleme,
+            komutlar::yama_kur,
+            komutlar::yama_kaldir,
+            komutlar::kurulum_iptal,
             surum::yeni_surum_var,
         ])
         .run(tauri::generate_context!())

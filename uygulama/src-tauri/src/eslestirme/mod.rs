@@ -66,6 +66,8 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
                     Some(YamaKarti {
                         kurulum_durumu: baslangic_durumu(ekip, y),
                         kurulu_surum: None,
+                        kurulum_tarihi: None,
+                        oyun_guncellendi: false,
                         yama: y.clone(),
                         ekip: ekip.clone(),
                         surum_uyarisi: surum::uyari(oyun, y),

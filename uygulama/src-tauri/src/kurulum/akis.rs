@@ -1,0 +1,418 @@
+//! Kurma ve kaldırmanın baştan sona akışı (KURMA_PLANI.md bölüm 3). Komut katmanı yalnızca bunu çağırır.
+//! Tüm girdiler Rust'taki katalog, tarayıcı ve kurulum kayıtlarından gelir; arayüzden yalnızca kimlikler alınır.
+use super::indir::{indir, Getirici, IndirHata};
+use super::kayit::*;
+use super::kontrol::{kayit_durumu, olc, on_kontrol, oyun_calisiyor, KontrolHatasi, OnKontrol};
+use super::yedek::{self, Asama, KaldirmaRaporu, KurulumIstegi, YedekHatasi};
+use super::zip_plan::{arsiv_ac, plan_cikar, PlanAyari};
+use crate::eslestirme::baslangic_durumu;
+use crate::hata::UygulamaHatasi;
+use crate::tipler::*;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+
+/// Aynı anda tek kurulum/kaldırma. `iptal` yalnızca süren işlemin bayrağıdır.
+#[derive(Default)]
+pub struct IslemKilidi {
+    iptal: Mutex<Option<Arc<AtomicBool>>>,
+}
+
+pub struct Islem<'a> {
+    kilit: &'a IslemKilidi,
+    pub iptal: Arc<AtomicBool>,
+}
+
+impl IslemKilidi {
+    pub fn al(&self) -> Result<Islem<'_>, UygulamaHatasi> {
+        let mut g = self.iptal.lock().unwrap_or_else(|e| e.into_inner());
+        if g.is_some() {
+            return Err(hata("islem_suruyor", "Şu an başka bir kurulum ya da kaldırma sürüyor."));
+        }
+        let iptal = Arc::new(AtomicBool::new(false));
+        *g = Some(iptal.clone());
+        Ok(Islem { kilit: self, iptal })
+    }
+    pub fn iptal_et(&self) {
+        if let Some(b) = self.iptal.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+            b.store(true, Ordering::Relaxed);
+        }
+    }
+}
+
+impl Drop for Islem<'_> {
+    fn drop(&mut self) {
+        *self.kilit.iptal.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+}
+
+fn hata(kod: &str, mesaj: &str) -> UygulamaHatasi {
+    UygulamaHatasi::yeni(kod, mesaj)
+}
+fn k_hata(e: KontrolHatasi) -> UygulamaHatasi {
+    hata(e.kod(), &e.mesaj())
+}
+fn i_hata(e: IndirHata) -> UygulamaHatasi {
+    hata(e.kod(), &e.mesaj())
+}
+fn y_hata(e: YedekHatasi) -> UygulamaHatasi {
+    hata(e.kod(), &e.mesaj())
+}
+
+/// Bir kurulum kaydını kaldırır. Tamamlanmış ama dosyaları sonradan değişmiş kurulumda (oyun güncellenmiş)
+/// güvenli temizleme yapılır: yalnızca hâlâ yamalı olan dosyalar geri alınır. Katalog gerekmez.
+pub fn kaldir_akisi(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaRaporu, UygulamaHatasi> {
+    let kayit = oyun_kayitlari(veri, oyun_kimlik)
+        .into_iter()
+        .find(|k| k.yama_id == yama_id)
+        .ok_or_else(|| y_hata(YedekHatasi::KayitYok))?;
+    // Yedek bitmediyse oyuna hiç dokunulmamıştır; oyun açık olsa da kayıt silinebilir.
+    if kayit.yedek_tamam {
+        let ek: Vec<&str> = kayit.dosyalar.iter().map(|d| d.yol.as_str()).collect();
+        if let Some(ad) = oyun_calisiyor(Path::new(&kayit.oyun_klasoru), &ek) {
+            return Err(k_hata(KontrolHatasi::OyunCalisiyor(ad)));
+        }
+    }
+    let bozulmus = kayit.durum == KayitDurumu::Tamam && !olc(&kayit).tutmayan.is_empty();
+    let r = if bozulmus {
+        yedek::kaydi_temizle(veri, oyun_kimlik, yama_id)
+    } else {
+        yedek::kaldir(veri, oyun_kimlik, yama_id)
+    }
+    .map_err(y_hata)?;
+    if !r.basarisiz.is_empty() {
+        return Err(hata(
+            "geri_alinamadi",
+            &format!("Şu dosyalar geri yüklenemedi: {}. Yedek korunuyor, tekrar deneyin.", r.basarisiz.join(", ")),
+        ));
+    }
+    Ok(r)
+}
+
+/// Kurar. Aynı yamanın eski ya da bozulmuş kurulumu varsa ("Güncelle" / "Yeniden kur") yeni dosya inip
+/// doğrulandıktan sonra eskisi kaldırılır.
+pub fn kur_akisi(
+    veri: &Path,
+    oyun: &YukluOyun,
+    ekip: &Ekip,
+    yama: &Yama,
+    getirici: &dyn Getirici,
+    iptal: &AtomicBool,
+    olay: &mut dyn FnMut(KurulumIlerleme),
+) -> Result<(), UygulamaHatasi> {
+    let kurulamaz = || hata("kurulamaz", "Bu yama programın içinden kurulamıyor. Ekibin sayfasından indirebilirsiniz.");
+    if baslangic_durumu(ekip, yama) != KurulumDurumu::Kurulabilir {
+        return Err(kurulamaz());
+    }
+    let k = yama.kurulum.as_ref().ok_or_else(kurulamaz)?;
+    let (Some(dosya), Some(hedef)) = (k.dosya.as_ref(), k.hedef.as_ref()) else { return Err(kurulamaz()) };
+    if hedef.kok != "oyun_klasoru" {
+        return Err(kurulamaz());
+    }
+
+    let mevcut = oyun_kayitlari(veri, &oyun.kimlik);
+    let yenileme = match mevcut.as_slice() {
+        [] => false,
+        [e] if e.yama_id == yama.id => match kayit_durumu(e, yama, true) {
+            KurulumDurumu::KuruluEski | KurulumDurumu::KuruluBozulmus => true,
+            KurulumDurumu::Yarim => {
+                return Err(hata("yarim_kurulum", "Önceki kurulum yarım kalmış. Önce \"Geri al\" düğmesine basın."))
+            }
+            _ => return Err(k_hata(KontrolHatasi::ZatenKurulu)),
+        },
+        _ => return Err(k_hata(KontrolHatasi::ZatenKurulu)),
+    };
+
+    let klasor = PathBuf::from(&oyun.klasor);
+    on_kontrol(&OnKontrol {
+        veri,
+        oyun_kimlik: &oyun.kimlik,
+        oyun_klasoru: &klasor,
+        kontrol_dosyasi: &hedef.kontrol_dosyasi,
+        alt_klasor: hedef.alt_klasor.as_deref(),
+        boyut: dosya.boyut,
+        yenileme,
+    })
+    .map_err(k_hata)?;
+
+    let mut son = None;
+    let mut bildir = |asama: KurulumAsamasi, yuzde: u8| {
+        if son != Some((asama, yuzde)) {
+            son = Some((asama, yuzde));
+            olay(KurulumIlerleme { yama_id: yama.id.clone(), asama, yuzde });
+        }
+    };
+    let gunluk = |olay: &str, asama: &str, sonuc: &str| {
+        gunluge_yaz(veri, &GunlukOlayi::yeni(olay, &oyun.kimlik, &yama.id, Some(asama), Some(sonuc)));
+    };
+
+    bildir(KurulumAsamasi::Indiriliyor, 0);
+    let zip = indir(getirici, &dosya.url, &dosya.sha256, dosya.boyut, &indirilenler(veri), iptal, &mut |n, t| {
+        bildir(KurulumAsamasi::Indiriliyor, (n.saturating_mul(100) / t.max(1)).min(100) as u8);
+        if n >= t {
+            bildir(KurulumAsamasi::Dogrulaniyor, 100);
+        }
+    })
+    .map_err(|e| {
+        gunluk(if e == IndirHata::Iptal { "iptal" } else { "hata" }, "indirme", e.kod());
+        i_hata(e)
+    })?;
+    bildir(KurulumAsamasi::Dogrulaniyor, 100);
+    if iptal.load(Ordering::Relaxed) {
+        gunluk("iptal", "dogrulama", "oyuna dokunulmadı");
+        return Err(y_hata(YedekHatasi::Iptal));
+    }
+
+    let ayar = PlanAyari {
+        zip_ic_kok: hedef.zip_ic_kok.clone(),
+        alt_klasor: hedef.alt_klasor.clone(),
+        izinli_uzantilar: k.izinli_uzantilar.clone().unwrap_or_default(),
+    };
+    // İndirme uzun sürmüş olabilir: oyun bu arada açılmış mı.
+    if let Some(ad) = oyun_calisiyor(&klasor, &[&hedef.kontrol_dosyasi]) {
+        return Err(k_hata(KontrolHatasi::OyunCalisiyor(ad)));
+    }
+    if yenileme {
+        // Eski kurulum, yeni arşiv sorunsuz okunmadan kaldırılmaz.
+        arsiv_ac(&zip)
+            .and_then(|mut a| plan_cikar(&mut a, &ayar))
+            .map_err(|e| y_hata(YedekHatasi::Plan(e)))?;
+        kaldir_akisi(veri, &oyun.kimlik, &yama.id)?;
+    }
+
+    let istek = KurulumIstegi {
+        oyun_kimlik: oyun.kimlik.clone(),
+        yama_id: yama.id.clone(),
+        yama_surumu: yama.yama_surumu.clone(),
+        zip_sha256: dosya.sha256.clone(),
+        build_id: oyun.build_id,
+        oyun_klasoru: klasor,
+        zip_yolu: zip,
+        ayar,
+    };
+    yedek::kur(
+        veri,
+        &istek,
+        // Eski yama kaldırıldıktan sonra iptal kabul edilmez: kullanıcı yamasız kalmasın.
+        &|| !yenileme && iptal.load(Ordering::Relaxed),
+        &mut |a, yuzde| {
+            let asama = match a {
+                Asama::Yedekleniyor => KurulumAsamasi::Yedekleniyor,
+                Asama::Kopyalaniyor => KurulumAsamasi::Kopyalaniyor,
+            };
+            bildir(asama, yuzde);
+        },
+    )
+    .map_err(|e| {
+        let mut h = y_hata(e);
+        if yenileme {
+            h.mesaj.push_str(" Eski yama kaldırılmıştı; oyun şu an yamasız.");
+        }
+        h
+    })?;
+    bildir(KurulumAsamasi::Bitti, 100);
+    Ok(())
+}
+
+#[cfg(test)]
+mod testler {
+    use super::super::indir::{sha256_dosya, Yanit, IZINLI_ALANLAR};
+    use super::*;
+    use std::cell::Cell;
+    use std::fs;
+    use std::io::{Cursor, Write};
+
+    struct Sahte {
+        veri: Vec<u8>,
+        cagri: Cell<u32>,
+    }
+    impl Getirici for Sahte {
+        fn al(&self, _url: &str, bas: u64) -> Result<Yanit, IndirHata> {
+            self.cagri.set(self.cagri.get() + 1);
+            let kalan = self.veri[bas as usize..].to_vec();
+            Ok(Yanit::Icerik {
+                durum: if bas > 0 { 206 } else { 200 },
+                uzunluk: Some(kalan.len() as u64),
+                okuyucu: Box::new(Cursor::new(kalan)),
+            })
+        }
+    }
+
+    fn zip_yap(dosyalar: &[(&str, &str)]) -> Vec<u8> {
+        let mut z = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for (ad, icerik) in dosyalar {
+            z.start_file(*ad, zip::write::SimpleFileOptions::default()).unwrap();
+            z.write_all(icerik.as_bytes()).unwrap();
+        }
+        z.finish().unwrap().into_inner()
+    }
+
+    struct Ortam {
+        t: tempfile::TempDir,
+        veri: PathBuf,
+        oyun: YukluOyun,
+        ekip: Ekip,
+    }
+    impl Ortam {
+        fn yeni() -> Self {
+            let t = tempfile::tempdir().unwrap();
+            let veri = t.path().join("veri");
+            let klasor = t.path().join("oyun");
+            fs::create_dir_all(&klasor).unwrap();
+            fs::write(klasor.join("oyun.dat"), "x").unwrap();
+            fs::write(klasor.join("metin.txt"), "english").unwrap();
+            let oyun = YukluOyun {
+                kimlik: "steam:1".into(), magaza: Magaza::Steam, ad: "O".into(),
+                klasor: klasor.to_string_lossy().into(), steam_appid: Some(1), build_id: Some(7),
+                epic_id: None, gog_id: None, exe_adlari: vec![],
+            };
+            let ekip = Ekip {
+                id: "e".into(), ad: "Ekip".into(), site: None, discord: None, iletisim: None,
+                izin_durumu: IzinDurumu::IzinVerdi, not: None,
+            };
+            Self { t, veri, oyun, ekip }
+        }
+        fn oku(&self, yol: &str) -> String {
+            fs::read_to_string(Path::new(&self.oyun.klasor).join(yol)).unwrap_or_default()
+        }
+        fn yaz(&self, yol: &str, icerik: &str) {
+            fs::write(Path::new(&self.oyun.klasor).join(yol), icerik).unwrap();
+        }
+        fn kur(&self, yama: &Yama, g: &Sahte) -> Result<(), UygulamaHatasi> {
+            kur_akisi(&self.veri, &self.oyun, &self.ekip, yama, g, &AtomicBool::new(false), &mut |_| {})
+        }
+        fn kayit_var(&self) -> bool {
+            !oyun_kayitlari(&self.veri, "steam:1").is_empty()
+        }
+    }
+
+    fn yama(o: &Ortam, surum: &str, zip: &[u8]) -> (Yama, Sahte) {
+        let gecici = o.t.path().join("ozet.bin");
+        fs::write(&gecici, zip).unwrap();
+        let yama = Yama {
+            id: "y".into(), oyun_id: "o".into(), ekip_id: "e".into(), ucret: Ucret::Ucretsiz, fiyat_notu: None,
+            yontem: Yontem::Elle, oyun_surumu: None, steam_build_id: None, yama_surumu: Some(surum.into()),
+            link: "https://example.com".into(), guncelleme_tarihi: None, son_kontrol_tarihi: "2026-11-01".into(),
+            uyarilar: None,
+            kurulum: Some(Kurulum {
+                tur: KurulumTuru::Zip,
+                izin_tarihi: "2026-11-01".into(),
+                dosya: Some(KurulumDosyasi {
+                    url: format!("https://{}/a.zip", IZINLI_ALANLAR[0]),
+                    sha256: sha256_dosya(&gecici).unwrap(),
+                    boyut: zip.len() as u64,
+                }),
+                hedef: Some(KurulumHedefi {
+                    kok: "oyun_klasoru".into(), alt_klasor: None,
+                    kontrol_dosyasi: "oyun.dat".into(), zip_ic_kok: None,
+                }),
+                izinli_uzantilar: None,
+                notlar: None,
+            }),
+        };
+        (yama, Sahte { veri: zip.to_vec(), cagri: Cell::new(0) })
+    }
+
+    #[test]
+    fn kur_ilerleme_ve_kaldir() {
+        let o = Ortam::yeni();
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce"), ("yeni.txt", "y")]));
+        let mut asamalar = vec![];
+        kur_akisi(&o.veri, &o.oyun, &o.ekip, &y, &g, &AtomicBool::new(false), &mut |i| {
+            assert_eq!(i.yama_id, "y");
+            asamalar.push(i.asama);
+        })
+        .unwrap();
+        asamalar.dedup();
+        use KurulumAsamasi::*;
+        assert_eq!(asamalar, [Indiriliyor, Dogrulaniyor, Yedekleniyor, Kopyalaniyor, Bitti]);
+        assert_eq!(o.oku("metin.txt"), "turkce");
+        assert_eq!(o.kur(&y, &g).unwrap_err().kod, "zaten_kurulu");
+        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        assert_eq!(o.oku("metin.txt"), "english");
+        assert!(!o.kayit_var());
+        assert_eq!(kaldir_akisi(&o.veri, "steam:1", "y").unwrap_err().kod, "kayit_yok");
+    }
+
+    #[test]
+    fn izinsiz_ekipte_indirme_bile_yok() {
+        let mut o = Ortam::yeni();
+        o.ekip.izin_durumu = IzinDurumu::Bilgilendirildi;
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
+        assert_eq!(o.kur(&y, &g).unwrap_err().kod, "kurulamaz");
+        assert_eq!(g.cagri.get(), 0);
+    }
+
+    #[test]
+    fn indirirken_iptal_oyuna_dokunmaz_ve_gunluge_yazilir() {
+        let o = Ortam::yeni();
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
+        let e = kur_akisi(&o.veri, &o.oyun, &o.ekip, &y, &g, &AtomicBool::new(true), &mut |_| {}).unwrap_err();
+        assert_eq!(e.kod, "iptal");
+        assert_eq!(o.oku("metin.txt"), "english");
+        assert!(!o.kayit_var());
+        assert!(gunluk_oku(&o.veri).iter().any(|g| g.olay == "iptal"));
+    }
+
+    #[test]
+    fn guncelle_eskisini_kaldirip_yenisini_kurar() {
+        let o = Ortam::yeni();
+        let (y1, g1) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "bir"), ("eski.txt", "e")]));
+        o.kur(&y1, &g1).unwrap();
+        let (y2, g2) = yama(&o, "2.0", &zip_yap(&[("metin.txt", "iki")]));
+        o.kur(&y2, &g2).unwrap();
+        assert_eq!(o.oku("metin.txt"), "iki");
+        assert_eq!(o.oku("eski.txt"), "");
+        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        assert_eq!(o.oku("metin.txt"), "english");
+    }
+
+    #[test]
+    fn guncellemede_bozuk_arsiv_eski_yamayi_birakir() {
+        let o = Ortam::yeni();
+        let (y1, g1) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "bir")]));
+        o.kur(&y1, &g1).unwrap();
+        let (y2, g2) = yama(&o, "2.0", &zip_yap(&[("../disari.txt", "x")]));
+        assert_eq!(o.kur(&y2, &g2).unwrap_err().kod, "zip_guvensiz");
+        assert_eq!(o.oku("metin.txt"), "bir");
+        assert!(o.kayit_var());
+    }
+
+    #[test]
+    fn bozulmus_kurulumu_temizlemek_guncellenmis_dosyaya_dokunmaz() {
+        let o = Ortam::yeni();
+        o.yaz("iki.txt", "two");
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce"), ("iki.txt", "iki")]));
+        o.kur(&y, &g).unwrap();
+        o.yaz("metin.txt", "english v2"); // oyun güncellendi
+        let r = kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        assert_eq!(r.dokunulmayan, ["metin.txt"]);
+        assert_eq!(o.oku("metin.txt"), "english v2");
+        assert_eq!(o.oku("iki.txt"), "two");
+        assert!(!o.kayit_var());
+    }
+
+    #[test]
+    fn yeniden_kur_yeni_oyun_dosyasini_yedekler() {
+        let o = Ortam::yeni();
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
+        o.kur(&y, &g).unwrap();
+        o.yaz("metin.txt", "english v2");
+        o.kur(&y, &g).unwrap();
+        assert_eq!(o.oku("metin.txt"), "turkce");
+        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        assert_eq!(o.oku("metin.txt"), "english v2");
+    }
+
+    #[test]
+    fn tek_seferde_tek_islem() {
+        let k = IslemKilidi::default();
+        k.iptal_et(); // boştayken etkisiz
+        let a = k.al().unwrap();
+        assert_eq!(k.al().err().unwrap().kod, "islem_suruyor");
+        k.iptal_et();
+        assert!(a.iptal.load(Ordering::Relaxed));
+        drop(a);
+        assert!(!k.al().unwrap().iptal.load(Ordering::Relaxed));
+    }
+}

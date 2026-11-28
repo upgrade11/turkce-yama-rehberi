@@ -51,6 +51,9 @@ pub struct KurulumKaydi {
     pub durum: KayitDurumu,
     /// true: tüm yedekler alındı ve doğrulandı. false iken oyun dosyalarına hiç dokunulmamıştır.
     pub yedek_tamam: bool,
+    /// "Kaydı temizle" başladı: geri alırken kurulandan farklı (güncellenmiş) dosyalara dokunulmaz.
+    #[serde(default)]
+    pub temizleme: bool,
     /// Kurulumun açtığı (önceden olmayan) klasörler; kaldırmada boşsa silinir.
     pub yeni_klasorler: Vec<String>,
     pub dosyalar: Vec<KayitDosya>,
@@ -347,7 +350,7 @@ mod testler {
             build_id: Some(5),
             oyun_klasoru: "C:/yok".into(),
             durum,
-            yedek_tamam: true,
+            yedek_tamam: true, temizleme: false,
             yeni_klasorler: vec![],
             dosyalar: vec![],
         }

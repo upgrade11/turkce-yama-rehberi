@@ -1,9 +1,9 @@
 //! Kurulum öncesi kontroller ve kurulu yamanın durumu. Sözleşme: KURMA_PLANI.md bölüm 3.1, 3.4, 4.3.
 //! Hiçbir program çalıştırılmaz; oyun dosyalarının içeriği değiştirilmez.
 use super::indir::sha256_dosya;
-use super::kayit::{oyun_kayitlari, DosyaTuru, KayitDurumu, KurulumKaydi, TMP_UZANTISI};
+use super::kayit::{oyun_kayitlari, tara, DosyaTuru, KayitDurumu, KurulumKaydi, TMP_UZANTISI};
 use super::zip_plan::{baglanti_mi, guvenli_hedef};
-use crate::tipler::{KurulumDurumu, OyunEslesmesi, Yama};
+use crate::tipler::{KartsizKurulum, Katalog, KurulumDurumu, Magaza, OyunEslesmesi, Yama};
 use std::fs::{self, OpenOptions};
 use std::path::{Path, PathBuf};
 
@@ -214,6 +214,8 @@ pub struct OnKontrol<'a> {
     pub alt_klasor: Option<&'a str>,
     /// İndirilecek zip'in katalogdaki boyutu.
     pub boyut: u64,
+    /// Güncelle / Yeniden kur: bu oyundaki mevcut kayıt kaldırılıp yenisi kurulacak.
+    pub yenileme: bool,
 }
 
 /// İndirmeye başlamadan önce çağrılır.
@@ -229,7 +231,7 @@ fn on_kontrol_ic(i: &OnKontrol, disk: &Disk) -> Result<(), KontrolHatasi> {
     if !guvenli_hedef(oyun, i.kontrol_dosyasi).is_ok_and(|p| p.is_file()) {
         return Err(KontrolHatasi::KontrolDosyasiYok(i.kontrol_dosyasi.to_string()));
     }
-    if !oyun_kayitlari(i.veri, i.oyun_kimlik).is_empty() {
+    if !i.yenileme && !oyun_kayitlari(i.veri, i.oyun_kimlik).is_empty() {
         return Err(KontrolHatasi::ZatenKurulu);
     }
     if let Some(ad) = oyun_calisiyor(oyun, &[i.kontrol_dosyasi]) {
@@ -290,33 +292,73 @@ fn katalog_daha_yeni(k: &KurulumKaydi, yama: &Yama, kurulabilir: bool) -> bool {
         && (dosya.sha256 != k.zip_sha256 || (yama.yama_surumu.is_some() && yama.yama_surumu != k.yama_surumu))
 }
 
-/// Bir kurulum kaydının kart durumu. `kurulabilir`: katalog bu yamayı şu an programdan kurdurabiliyor mu.
-pub fn kayit_durumu(k: &KurulumKaydi, yama: &Yama, kurulabilir: bool) -> KurulumDurumu {
+/// Kataloğa bakmadan kaydın hali: `Yarim`, `KuruluBozulmus` ya da `Kurulu`.
+fn temel_durum(k: &KurulumKaydi) -> KurulumDurumu {
     if k.durum == KayitDurumu::Basladi {
         KurulumDurumu::Yarim
     } else if !olc(k).tutmayan.is_empty() {
         KurulumDurumu::KuruluBozulmus
-    } else if katalog_daha_yeni(k, yama, kurulabilir) {
-        KurulumDurumu::KuruluEski
     } else {
         KurulumDurumu::Kurulu
     }
 }
 
-/// Eşleştirme sonucuna kurulu yamaların durumunu işler. Kartı olmayan kayıtlar değişmez.
-pub fn durumlari_uygula(eslesmeler: &mut [OyunEslesmesi], veri: &Path) {
-    for e in eslesmeler {
-        if e.kartlar.is_empty() {
-            continue;
-        }
-        let kayitlar = oyun_kayitlari(veri, &e.oyun.kimlik);
-        for kart in &mut e.kartlar {
-            let Some(k) = kayitlar.iter().find(|k| k.yama_id == kart.yama.id) else { continue };
-            let kurulabilir = kart.kurulum_durumu == KurulumDurumu::Kurulabilir;
-            kart.kurulum_durumu = kayit_durumu(k, &kart.yama, kurulabilir);
-            kart.kurulu_surum = k.yama_surumu.clone();
-        }
+/// Bir kurulum kaydının kart durumu. `kurulabilir`: katalog bu yamayı şu an programdan kurdurabiliyor mu.
+pub fn kayit_durumu(k: &KurulumKaydi, yama: &Yama, kurulabilir: bool) -> KurulumDurumu {
+    match temel_durum(k) {
+        KurulumDurumu::Kurulu if katalog_daha_yeni(k, yama, kurulabilir) => KurulumDurumu::KuruluEski,
+        d => d,
     }
+}
+
+/// Elle eklenen oyunların kimliği silinip yeniden kullanılabilir; orada klasör de tutmalı.
+fn ayni_oyun(k: &KurulumKaydi, e: &OyunEslesmesi) -> bool {
+    k.oyun_kimlik == e.oyun.kimlik
+        && (e.oyun.magaza != Magaza::Elle || k.oyun_klasoru.eq_ignore_ascii_case(&e.oyun.klasor))
+}
+
+/// Eşleştirme sonucuna kurulu yamaların durumunu işler; kartı olmayan kayıtları ayrıca döner.
+pub fn durumlari_uygula(eslesmeler: &mut [OyunEslesmesi], katalog: &Katalog, veri: &Path) -> Vec<KartsizKurulum> {
+    let mut kartsiz = Vec::new();
+    for k in tara(veri).kayitlar {
+        let eslesme = eslesmeler.iter_mut().find(|e| ayni_oyun(&k, e));
+        let mut oyun_adi = None;
+        if let Some(e) = eslesme {
+            oyun_adi = Some(e.oyun.ad.clone());
+            let build = e.oyun.build_id;
+            if let Some(kart) = e.kartlar.iter_mut().find(|c| c.yama.id == k.yama_id) {
+                let kurulabilir = kart.kurulum_durumu == KurulumDurumu::Kurulabilir;
+                kart.kurulum_durumu = kayit_durumu(&k, &kart.yama, kurulabilir);
+                kart.kurulu_surum = k.yama_surumu.clone();
+                kart.kurulum_tarihi = Some(k.tarih.clone());
+                kart.oyun_guncellendi = matches!(kart.kurulum_durumu, KurulumDurumu::Kurulu | KurulumDurumu::KuruluEski)
+                    && k.build_id.zip(build).is_some_and(|(a, b)| a != b);
+                continue;
+            }
+        }
+        // Taramada yoksa klasör adı.
+        let oyun_adi = oyun_adi.unwrap_or_else(|| {
+            Path::new(&k.oyun_klasoru)
+                .file_name()
+                .map_or_else(|| k.oyun_kimlik.clone(), |a| a.to_string_lossy().to_string())
+        });
+        let ekip_adi = katalog
+            .yamalar
+            .iter()
+            .find(|y| y.id == k.yama_id)
+            .and_then(|y| katalog.ekipler.iter().find(|e| e.id == y.ekip_id))
+            .map(|e| e.ad.clone());
+        kartsiz.push(KartsizKurulum {
+            durum: temel_durum(&k),
+            oyun_adi,
+            ekip_adi,
+            oyun_kimlik: k.oyun_kimlik,
+            yama_id: k.yama_id,
+            yama_surumu: k.yama_surumu,
+            tarih: k.tarih,
+        });
+    }
+    kartsiz
 }
 
 #[cfg(test)]
@@ -352,6 +394,7 @@ mod testler {
             kontrol_dosyasi: "bin/oyun.exe",
             alt_klasor: Some("Data/tr"),
             boyut: 100,
+            yenileme: false,
         }
     }
 
@@ -380,7 +423,7 @@ mod testler {
             build_id: None,
             oyun_klasoru: o.oyun.path().to_string_lossy().to_string(),
             durum,
-            yedek_tamam: true,
+            yedek_tamam: true, temizleme: false,
             yeni_klasorler: vec![],
             dosyalar: vec![
                 dosya("a.txt", DosyaTuru::Degisti, "TR-a", Some("orijinal")),
@@ -570,6 +613,8 @@ mod testler {
         let kart = |id: &str| YamaKarti {
             kurulum_durumu: KurulumDurumu::Kurulabilir,
             kurulu_surum: None,
+            kurulum_tarihi: None,
+            oyun_guncellendi: false,
             yama: Yama { id: id.into(), ..yama("1.0", &"a".repeat(64)) },
             ekip: Ekip {
                 id: "e".into(), ad: "e".into(), site: None, discord: None, iletisim: None,
@@ -590,10 +635,52 @@ mod testler {
             kartlar: vec![kart("y1"), kart("y2")],
         };
         let mut s = vec![eslesme("steam:1"), eslesme("steam:2")];
-        durumlari_uygula(&mut s, o.veri.path());
+        s[0].oyun.build_id = Some(9);
+        let bos = Katalog {
+            sema_surumu: 2, katalog_tarihi: "2026-11-28".into(), ornek: None,
+            oyunlar: vec![], ekipler: vec![], yamalar: vec![],
+        };
+        assert!(durumlari_uygula(&mut s, &bos, o.veri.path()).is_empty());
         assert_eq!(s[0].kartlar[0].kurulum_durumu, KurulumDurumu::Kurulu);
         assert_eq!(s[0].kartlar[0].kurulu_surum.as_deref(), Some("1.0"));
+        assert!(s[0].kartlar[0].kurulum_tarihi.is_some());
+        assert!(!s[0].kartlar[0].oyun_guncellendi, "kayıtta build yoksa söylenmez");
         assert_eq!(s[0].kartlar[1].kurulum_durumu, KurulumDurumu::Kurulabilir);
         assert!(s[1].kartlar.iter().all(|k| k.kurulum_durumu == KurulumDurumu::Kurulabilir && k.kurulu_surum.is_none()));
+    }
+
+    /// Kart kaybolsa da kurulum listede kalır: izin geri çekildi / yama silindi / resmî Türkçe / oyun bulunamadı.
+    #[test]
+    fn karti_olmayan_kurulum_listelenir() {
+        let o = ortam();
+        kurulu(&o, KayitDurumu::Tamam);
+        let mut katalog = Katalog {
+            sema_surumu: 2, katalog_tarihi: "2026-11-28".into(), ornek: None, oyunlar: vec![],
+            ekipler: vec![Ekip {
+                id: "e".into(), ad: "Ekip E".into(), site: None, discord: None, iletisim: None,
+                izin_durumu: IzinDurumu::Istemiyor, not: None,
+            }],
+            yamalar: vec![yama("1.0", &"a".repeat(64))],
+        };
+        let mut s = vec![OyunEslesmesi {
+            oyun: YukluOyun {
+                kimlik: "steam:1".into(), magaza: Magaza::Steam, ad: "Oyun Adı".into(),
+                klasor: o.oyun.path().to_string_lossy().to_string(),
+                steam_appid: None, build_id: None, epic_id: None, gog_id: None, exe_adlari: vec![],
+            },
+            katalog_oyun_id: Some("a".into()),
+            durum: EslesmeDurumu::ResmiTurkce,
+            kartlar: vec![],
+        }];
+        let r = durumlari_uygula(&mut s, &katalog, o.veri.path());
+        assert_eq!(r.len(), 1);
+        assert_eq!((r[0].oyun_adi.as_str(), r[0].ekip_adi.as_deref()), ("Oyun Adı", Some("Ekip E")));
+        assert_eq!(r[0].durum, KurulumDurumu::Kurulu);
+
+        katalog.yamalar.clear();
+        let r = durumlari_uygula(&mut [], &katalog, o.veri.path());
+        assert_eq!(r.len(), 1);
+        assert_eq!(r[0].ekip_adi, None);
+        assert_eq!(r[0].oyun_adi, o.oyun.path().file_name().unwrap().to_string_lossy());
     }
 }

@@ -111,6 +111,8 @@ export interface KurulumIlerleme { yama_id: string; asama: KurulumAsamasi; yuzde
 export interface YamaKarti {
   kurulum_durumu: KurulumDurumu;
   kurulu_surum: string | null;
+  kurulum_tarihi: string | null; // ISO, UTC
+  oyun_guncellendi: boolean;
   yama: Yama;
   ekip: Ekip;
   surum_uyarisi: SurumUyarisi;
@@ -130,7 +132,19 @@ export interface OyunlarimSonucu {
   katalog_kaynagi: KatalogKaynagi;
   katalog_tarihi: string;
   uyarilar: UyariKodu[];
+  kartsiz_kurulumlar: KartsizKurulum[];
 }
+/** Kurulu ama listede kartı olmayan yama; kaldırma her zaman mümkün. */
+export interface KartsizKurulum {
+  oyun_kimlik: string;
+  oyun_adi: string;
+  yama_id: string;
+  ekip_adi: string | null;
+  yama_surumu: string | null;
+  tarih: string;
+  durum: KurulumDurumu;
+}
+export interface KaldirmaSonucu { dokunulmayan: string[] }
 export interface ProgramSurumu {
   mevcut: string;
   en_yeni: string | null;

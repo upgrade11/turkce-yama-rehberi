@@ -141,7 +141,15 @@ OyunEslesmesi { oyun: YukluOyun, katalog_oyun_id: Option<String>,
 
 OyunlarimSonucu { eslesmeler: Vec<OyunEslesmesi>, magazalar: Vec<MagazaDurumu>,
                   katalog_kaynagi: KatalogKaynagi, katalog_tarihi: String,
-                  uyarilar: Vec<UyariKodu> }
+                  uyarilar: Vec<UyariKodu>, kartsiz_kurulumlar: Vec<KartsizKurulum> }
+
+// Kurma (ayrıntı: KURMA_PLANI.md)
+YamaKarti      += { kurulum_durumu: KurulumDurumu, kurulu_surum: Option<String>,
+                    kurulum_tarihi: Option<String>, oyun_guncellendi: bool }
+KartsizKurulum  { oyun_kimlik, oyun_adi, yama_id, ekip_adi: Option<String>,
+                  yama_surumu: Option<String>, tarih, durum: KurulumDurumu }  // kartı kalmayan kurulu yama
+KaldirmaSonucu  { dokunulmayan: Vec<String> }
+KurulumIlerleme { yama_id, asama, yuzde: u8 }          // `kurulum_ilerleme` olayı
 
 UyariKodu       = "internet_yok" | "indirilen_katalog_bozuk" | "saklanan_katalog_bozuk"
                 | "katalog_surumu_yeni"          // program güncellenmeli
@@ -167,6 +175,9 @@ Açılış ──► oyunlarim(guncelle=true)
 | `katalogu_yenile` | — | `KatalogDurumu` | "Yenile" düğmesi; ardından arayüz `oyunlarim(false)` çağırır. |
 | `elle_oyun_ekle` | `klasor: String` | `YukluOyun` | Klasörü arayüz, dialog eklentisiyle seçtirir. |
 | `elle_oyun_sil` | `kimlik: String` | `()` | Yalnızca kendi listemizden siler, oyuna dokunmaz. |
+| `yama_kur` | `yama_id, oyun_kimlik` | `()` | Kurar / günceller / yeniden kurar. İlerleme `kurulum_ilerleme` olayıyla. |
+| `yama_kaldir` | `yama_id, oyun_kimlik` | `KaldirmaSonucu` | Kaldır / "Geri al" / "Kaydı temizle". Katalog gerekmez. |
+| `kurulum_iptal` | — | `()` | Süren kurulumun indirmesini keser. Aynı anda tek işlem. |
 | `link_ac` | `url: String` | `()` | Bölüm 7'deki denetimden geçerse varsayılan tarayıcıda açar. |
 | `program_surumu` | — | `{ mevcut, en_yeni: Option }` | Adım 14 doldurur; 8'de boş iskelet. |
 
