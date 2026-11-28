@@ -152,7 +152,11 @@ pub async fn yama_kaldir(
 ) -> Result<KaldirmaSonucu, UygulamaHatasi> {
     let veri = veri_klasoru(&app)?;
     kilitli(kilit.inner().clone(), veri.clone(), move |_| {
-        kaldir_akisi(&veri, &oyun_kimlik, &yama_id).map(|r| KaldirmaSonucu { dokunulmayan: r.dokunulmayan })
+        // Oyun taşındıysa bugünkü klasörü (yalnızca kayıttaki klasör yoksa kullanılır).
+        let (tarama, _) = crate::tarayici::tara_hepsi(&veri);
+        let guncel = tarama.oyunlar.iter().find(|o| o.kimlik == oyun_kimlik).map(|o| PathBuf::from(&o.klasor));
+        kaldir_akisi(&veri, &oyun_kimlik, &yama_id, guncel.as_deref())
+            .map(|r| KaldirmaSonucu { dokunulmayan: r.dokunulmayan })
     })
     .await
 }

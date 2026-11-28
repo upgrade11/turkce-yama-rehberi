@@ -71,11 +71,34 @@ fn y_hata(e: YedekHatasi) -> UygulamaHatasi {
 
 /// Bir kurulum kaydını kaldırır. Tamamlanmış ama dosyaları sonradan değişmiş kurulumda (oyun güncellenmiş)
 /// güvenli temizleme yapılır: yalnızca hâlâ yamalı olan dosyalar geri alınır. Katalog gerekmez.
-pub fn kaldir_akisi(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaRaporu, UygulamaHatasi> {
-    let kayit = oyun_kayitlari(veri, oyun_kimlik)
+/// `guncel_klasor`: taramanın bu oyun için bugün bulduğu klasör. Kayıttaki klasör artık yoksa (oyun taşınmış)
+/// kaldırma oraya güvenli temizleme kipinde uygulanır. Elle eklenen oyunların kimliği yeniden
+/// kullanılabildiği için onlarda uygulanmaz.
+pub fn kaldir_akisi(
+    veri: &Path,
+    oyun_kimlik: &str,
+    yama_id: &str,
+    guncel_klasor: Option<&Path>,
+) -> Result<KaldirmaRaporu, UygulamaHatasi> {
+    let mut kayit = oyun_kayitlari(veri, oyun_kimlik)
         .into_iter()
         .find(|k| k.yama_id == yama_id)
         .ok_or_else(|| y_hata(YedekHatasi::KayitYok))?;
+    if kayit.yedek_tamam && !Path::new(&kayit.oyun_klasoru).is_dir() {
+        match guncel_klasor.filter(|p| p.is_dir() && !oyun_kimlik.starts_with("elle:")) {
+            Some(yeni) => kayit = yedek::klasoru_tasi(veri, oyun_kimlik, yama_id, yeni).map_err(y_hata)?,
+            None => {
+                return Err(hata(
+                    "oyun_klasoru_yok",
+                    &format!(
+                        "Yamanın kurulduğu oyun klasörü bulunamadı ({}). Oyunu taşıdıysanız listeyi yenileyip tekrar \
+                         deneyin. Orijinal dosyaların yedeği korunuyor.",
+                        kayit.oyun_klasoru
+                    ),
+                ))
+            }
+        }
+    }
     // Yedek bitmediyse oyuna hiç dokunulmamıştır; oyun açık olsa da kayıt silinebilir.
     if kayit.yedek_tamam {
         let ek: Vec<&str> = kayit.dosyalar.iter().map(|d| d.yol.as_str()).collect();
@@ -187,7 +210,7 @@ pub fn kur_akisi(
         arsiv_ac(&zip)
             .and_then(|mut a| plan_cikar(&mut a, &ayar))
             .map_err(|e| y_hata(YedekHatasi::Plan(e)))?;
-        kaldir_akisi(veri, &oyun.kimlik, &yama.id)?;
+        kaldir_akisi(veri, &oyun.kimlik, &yama.id, Some(&klasor))?;
     }
 
     let istek = KurulumIstegi {
@@ -338,10 +361,10 @@ mod testler {
         assert_eq!(asamalar, [Indiriliyor, Dogrulaniyor, Yedekleniyor, Kopyalaniyor, Bitti]);
         assert_eq!(o.oku("metin.txt"), "turkce");
         assert_eq!(o.kur(&y, &g).unwrap_err().kod, "zaten_kurulu");
-        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap();
         assert_eq!(o.oku("metin.txt"), "english");
         assert!(!o.kayit_var());
-        assert_eq!(kaldir_akisi(&o.veri, "steam:1", "y").unwrap_err().kod, "kayit_yok");
+        assert_eq!(kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap_err().kod, "kayit_yok");
     }
 
     #[test]
@@ -373,7 +396,7 @@ mod testler {
         o.kur(&y2, &g2).unwrap();
         assert_eq!(o.oku("metin.txt"), "iki");
         assert_eq!(o.oku("eski.txt"), "");
-        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap();
         assert_eq!(o.oku("metin.txt"), "english");
     }
 
@@ -395,7 +418,7 @@ mod testler {
         let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce"), ("iki.txt", "iki")]));
         o.kur(&y, &g).unwrap();
         o.yaz("metin.txt", "english v2"); // oyun güncellendi
-        let r = kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        let r = kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap();
         assert_eq!(r.dokunulmayan, ["metin.txt"]);
         assert_eq!(o.oku("metin.txt"), "english v2");
         assert_eq!(o.oku("iki.txt"), "two");
@@ -410,8 +433,49 @@ mod testler {
         o.yaz("metin.txt", "english v2");
         o.kur(&y, &g).unwrap();
         assert_eq!(o.oku("metin.txt"), "turkce");
-        kaldir_akisi(&o.veri, "steam:1", "y").unwrap();
+        kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap();
         assert_eq!(o.oku("metin.txt"), "english v2");
+    }
+
+    /// K8: Steam kütüphanesi taşınınca kayıt eski klasörü gösterir; kaldırma yeni klasörde güvenle çalışır.
+    #[test]
+    fn tasinan_oyunda_kaldirma_yeni_klasorde_calisir() {
+        let mut o = Ortam::yeni();
+        o.yaz("iki.txt", "two");
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce"), ("iki.txt", "iki"), ("yeni.txt", "y")]));
+        o.kur(&y, &g).unwrap();
+        let yeni = o.t.path().join("tasindi");
+        fs::rename(&o.oyun.klasor, &yeni).unwrap();
+        fs::write(yeni.join("iki.txt"), "two v2").unwrap(); // taşındıktan sonra güncellenmiş dosya
+
+        let e = kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap_err();
+        assert_eq!(e.kod, "oyun_klasoru_yok");
+        assert!(o.kayit_var(), "klasör bulunamayınca kayıt ve yedek korunur");
+
+        let r = kaldir_akisi(&o.veri, "steam:1", "y", Some(&yeni)).unwrap();
+        assert_eq!(r.dokunulmayan, ["iki.txt"]);
+        assert_eq!(fs::read_to_string(yeni.join("metin.txt")).unwrap(), "english");
+        assert_eq!(fs::read_to_string(yeni.join("iki.txt")).unwrap(), "two v2");
+        assert!(!yeni.join("yeni.txt").exists());
+        assert!(!o.kayit_var());
+
+        // taşınan oyuna yeniden kurulum da artık engellenmez
+        o.oyun.klasor = yeni.to_string_lossy().into();
+        o.kur(&y, &g).unwrap();
+    }
+
+    /// Elle eklenen oyunun kimliği başka bir oyuna verilmiş olabilir: kayıt oraya taşınmaz.
+    #[test]
+    fn elle_oyunda_tasima_yapilmaz() {
+        let mut o = Ortam::yeni();
+        o.oyun.kimlik = "elle:1".into();
+        o.oyun.magaza = Magaza::Elle;
+        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
+        o.kur(&y, &g).unwrap();
+        let baska = o.t.path().join("baska");
+        fs::rename(&o.oyun.klasor, o.t.path().join("silindi")).unwrap();
+        fs::create_dir_all(&baska).unwrap();
+        assert_eq!(kaldir_akisi(&o.veri, "elle:1", "y", Some(&baska)).unwrap_err().kod, "oyun_klasoru_yok");
     }
 
     #[test]

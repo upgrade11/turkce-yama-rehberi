@@ -444,6 +444,21 @@ fn kayit_ac(yedek: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KurulumKay
     Ok(kayit)
 }
 
+/// Oyun klasörü taşınmışsa (Steam kütüphanesi taşıma) kaydı yeni yere bağlar ve güvenli temizleme kipine
+/// alır: geri alırken yalnızca hâlâ birebir yamalı olan dosyalara dokunulur.
+pub fn klasoru_tasi(veri: &Path, oyun_kimlik: &str, yama_id: &str, yeni: &Path) -> Result<KurulumKaydi, YedekHatasi> {
+    let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
+    let mut kayit = kayit_ac(&yedek, oyun_kimlik, yama_id)?;
+    if !yeni.is_dir() {
+        return Err(YedekHatasi::OyunKlasoruYok);
+    }
+    kayit.oyun_klasoru = yeni.to_string_lossy().to_string();
+    kayit.temizleme = true;
+    kayit_yaz(&yedek, &kayit).map_err(disk)?;
+    gunluge_yaz(veri, &GunlukOlayi::yeni("klasor_tasindi", oyun_kimlik, yama_id, None, Some(&kayit.oyun_klasoru)));
+    Ok(kayit)
+}
+
 fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -> Result<KaldirmaRaporu, YedekHatasi> {
     let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
     let mut kayit = kayit_ac(&yedek, oyun_kimlik, yama_id)?;
