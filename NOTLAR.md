@@ -23,6 +23,12 @@ Plandaki ilk üç iş aynı anda başlatılabilir:
 3. Genel mimari notunu yaz, `MIMARI.md` (Opus).
 Ramazan'ın kararı gereken yerler: aday ~35 oyundan 20–30'unu seçmek, ekiplere bilgilendirme mesajını göndermek.
 
+## Kurma (v2) durumu (2026-11-28)
+- K1–K8 ve K10 tamam, sürüm 0.3.0. `cargo test` ve `npm test` geçiyor.
+- **K9 yapılmadı:** gerçek küçük yamayla kur → oyunu aç → kaldır denemesi ekip izni bekliyor. Yani kurma özelliği gerçek oyunda henüz denenmedi.
+- Kötü niyetli zip test betiği: `uygulama/araclar/kotu_zip_uret.py` (çıktısı depoya eklenmez).
+- Kurma metinleri listesi: `KURMA_METINLERI.md`.
+
 ## Konuşulup elenenler
 - Otomatik Türkçe altyazı programı (Whisper + yerel çeviri) önerildi, elendi: dizi/film altyazısı yapan yeterince site ve kişi var.
 - Endişeler konuşuldu: ekip izinleri (çoğu ücretsiz yapıyor, link verilir ya da izin alınır), bakım yükü (takip sistemiyle çözülecek). Rakip var diye vazgeçilmedi; farkı net koymak gerekiyor.
