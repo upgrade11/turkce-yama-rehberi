@@ -249,6 +249,11 @@ fn kur_ic(
     }
 
     let yedek = yedek_dizini(veri, &istek.oyun_kimlik, &istek.yama_id);
+    if kayit_yolu(&yedek).exists() {
+        // Klasör adı başka bir kimlikle çakışıyor (`guvenli_ad`: "a.b" ve "a_b" aynı ad): o kurulumun
+        // yedeği silinmez, kurulum yapılmaz.
+        return Err(YedekHatasi::ZatenKurulu(String::new()));
+    }
     if yedek.exists() {
         // `kurulum.json`'suz artık: oyuna dokunulmamış ya da geri alınmıştır.
         fs::remove_dir_all(&yedek).map_err(disk)?;
@@ -421,21 +426,27 @@ pub fn kaldir(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaR
 /// kayıt silinir. Yarıda kesilirse sonraki "Geri al" da aynı kurala uyar (kayıttaki `temizleme`).
 pub fn kaydi_temizle(veri: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KaldirmaRaporu, YedekHatasi> {
     let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
-    if !kayit_yolu(&yedek).exists() {
-        return Err(YedekHatasi::KayitYok);
-    }
-    let mut kayit = kayit_oku(&yedek).map_err(|_| YedekHatasi::KayitBozuk)?;
+    let mut kayit = kayit_ac(&yedek, oyun_kimlik, yama_id)?;
     kayit.temizleme = true;
     kayit_yaz(&yedek, &kayit).map_err(disk)?;
     kaldir(veri, oyun_kimlik, yama_id)
 }
 
-fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -> Result<KaldirmaRaporu, YedekHatasi> {
-    let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
-    if !kayit_yolu(&yedek).exists() {
+/// Klasördeki kaydı okur; kayıt başka bir oyun/yamaya aitse (klasör adı çakışması) "kayıt yok" sayılır.
+fn kayit_ac(yedek: &Path, oyun_kimlik: &str, yama_id: &str) -> Result<KurulumKaydi, YedekHatasi> {
+    if !kayit_yolu(yedek).exists() {
         return Err(YedekHatasi::KayitYok);
     }
-    let mut kayit = kayit_oku(&yedek).map_err(|_| YedekHatasi::KayitBozuk)?;
+    let kayit = kayit_oku(yedek).map_err(|_| YedekHatasi::KayitBozuk)?;
+    if kayit.oyun_kimlik != oyun_kimlik || kayit.yama_id != yama_id {
+        return Err(YedekHatasi::KayitYok);
+    }
+    Ok(kayit)
+}
+
+fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -> Result<KaldirmaRaporu, YedekHatasi> {
+    let yedek = yedek_dizini(veri, oyun_kimlik, yama_id);
+    let mut kayit = kayit_ac(&yedek, oyun_kimlik, yama_id)?;
     let mut r = KaldirmaRaporu::default();
     // Yedek bitmediyse oyuna hiç dokunulmamıştır.
     if !kayit.yedek_tamam {
@@ -895,5 +906,32 @@ mod testler {
         assert_eq!(isaret, 150);
         kaldir(o.veri.path(), "steam:1", "y1").unwrap();
         assert_eq!(goruntu(o.oyun.path()), once);
+    }
+
+    /// K8: "epic:a.b" ve "epic:a_b" aynı yedek klasörüne düşer. İkinci kurulum birincinin yedeğini silmemeli,
+    /// ikincinin kimliğiyle birincinin kaydı kaldırılamamalı.
+    #[test]
+    fn cakisan_klasor_adi_baska_kurulumun_yedegini_silmez() {
+        let mut o = ortam();
+        o.istek.oyun_kimlik = "epic:a.b".into();
+        kur_basit(&o).unwrap();
+        let yedek = yedek_dizini(o.veri.path(), "epic:a.b", "y1");
+        assert_eq!(yedek, yedek_dizini(o.veri.path(), "epic:a_b", "y1"));
+
+        let o2 = ortam();
+        let mut istek2 = o2.istek.clone();
+        istek2.oyun_kimlik = "epic:a_b".into();
+        istek2.zip_yolu = o.istek.zip_yolu.clone();
+        zip_yaz(&istek2.zip_yolu, &[("a.txt", "TR-a")]);
+        let e = kur(o.veri.path(), &istek2, &|| false, &mut |_, _| {}).unwrap_err();
+        assert_eq!(e.kod(), "zaten_kurulu");
+        assert_eq!(oku(&o2, "a.txt"), "orijinal-a");
+        assert_eq!(fs::read_to_string(yedek_dosyalari(&yedek).join("a.txt")).unwrap(), "orijinal-a");
+
+        assert_eq!(kaldir(o.veri.path(), "epic:a_b", "y1").unwrap_err(), YedekHatasi::KayitYok);
+        assert_eq!(kaydi_temizle(o.veri.path(), "epic:a_b", "y1").unwrap_err(), YedekHatasi::KayitYok);
+        assert_eq!(oku(&o, "a.txt"), "TR-a");
+        kaldir(o.veri.path(), "epic:a.b", "y1").unwrap();
+        assert_eq!(oku(&o, "a.txt"), "orijinal-a");
     }
 }
