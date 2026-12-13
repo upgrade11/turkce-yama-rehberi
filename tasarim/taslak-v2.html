@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkçe Yama Rehberi — Taslak v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Dinamik tema: --ac (vurgu), --g1/--g2 (arka plan ışıması) oyunun kapağından üretilir; geçiş yumuşak */
+@property --ac{syntax:'<color>';inherits:true;initial-value:#FF4757}
+@property --g1{syntax:'<color>';inherits:true;initial-value:#5a1420}
+@property --g2{syntax:'<color>';inherits:true;initial-value:#14203a}
+:root{
+  --ac:#FF4757;--g1:#5a1420;--g2:#14203a;--ac-ink:#fff;
+  --ac-soft:color-mix(in srgb,var(--ac) 16%,transparent);
+  --bg:#08090C;--surface:rgba(20,23,30,.72);--surface-solid:#14171E;--surface-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.15);
+  --text:#F4F5F8;--text-2:#A6ADBA;--text-3:#6B7280;
+  --free:#3DDC97;--paid:#F7C948;--old:#8B93A1;--warn:#FF9F43;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);
+  --font-d:'Sora',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;
+  transition:--ac .7s var(--ease),--g1 1s var(--ease),--g2 1s var(--ease);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font:14px/1.5 var(--font-b);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Arka plan ışıması (aurora) ---------- */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vw;height:70vw;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){background:var(--g1);top:-35vw;left:-15vw;animation:drift1 38s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:var(--g2);bottom:-40vw;right:-20vw;animation:drift2 46s ease-in-out infinite alternate}
+.aurora::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent,var(--bg) 75%)}
+@keyframes drift1{to{transform:translate3d(18vw,10vw,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-15vw,-8vw,0) scale(1.1)}}
+
+/* ---------- Yüzen üst çubuk ---------- */
+.top{position:sticky;top:12px;z-index:50;margin:12px 24px 0;height:60px;display:flex;align-items:center;gap:20px;padding:0 10px 0 16px;
+  border-radius:18px;background:rgba(14,16,21,.66);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px var(--font-d);white-space:nowrap}
+.logo-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:var(--ac-ink);box-shadow:0 8px 22px -8px var(--ac)}
+.seg{display:flex;padding:4px;border-radius:12px;background:var(--surface-2);gap:2px}
+.seg a{padding:6px 14px;border-radius:9px;color:var(--text-2);font-weight:600;font-size:13px;transition:background .2s var(--ease),color .2s}
+.seg a:hover{color:var(--text)}
+.seg a[aria-current=page]{background:rgba(255,255,255,.1);color:var(--text)}
+.spacer{flex:1}
+.cmdk{display:flex;align-items:center;gap:10px;width:340px;height:40px;padding:0 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-3);transition:border-color .2s}
+.cmdk:hover{border-color:var(--line-2);color:var(--text-2)}
+.kbd{margin-left:auto;font-size:11px;padding:1px 6px;border:1px solid var(--line-2);border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:600;white-space:nowrap;transition:transform .12s ease-out,background .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-ac{background:var(--ac);color:var(--ac-ink);box-shadow:0 10px 26px -12px var(--ac)}
+.btn-ac:hover{box-shadow:0 14px 34px -10px var(--ac)}
+.btn-ghost{background:var(--surface-2);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+main{padding:0 0 64px}
+.view{animation:viewIn .3s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{padding:0 40px}
+
+/* ---------- Rozetler ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.b-free{color:var(--free);background:rgba(61,220,151,.12)}
+.b-paid{color:var(--paid);background:rgba(247,201,72,.12)}
+.b-old{color:var(--old);background:rgba(139,147,161,.12)}
+.b-n{color:var(--text-2);background:rgba(255,255,255,.07)}
+.b-glass{color:#fff;background:rgba(8,9,12,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+
+/* ---------- Görsel + yedek ---------- */
+.img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s var(--ease)}
+.img.ok{opacity:1}
+.fb{position:absolute;inset:0;display:grid;place-items:start center;padding:28% 14px 0;text-align:center;
+  background:radial-gradient(120% 90% at 30% 10%,hsl(var(--h) 45% 28%),hsl(var(--h) 40% 8%) 70%);font:700 19px/1.15 var(--font-d);color:rgba(255,255,255,.9)}
+
+/* ---------- Ana sayfa başlığı + tarama ---------- */
+.head{padding:44px 40px 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.h-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);display:flex;align-items:center;gap:8px}
+.h-title{font:800 64px/1 var(--font-d);letter-spacing:-.035em;margin-top:10px}
+.h-line{margin-top:14px;font-size:17px;color:var(--text-2)}
+.h-line b{color:var(--text);font-weight:700}
+.h-line .ac{color:var(--ac)}
+.progress{height:3px;width:420px;max-width:100%;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:18px}
+.progress i{display:block;height:100%;background:var(--ac);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s var(--ease);box-shadow:0 0 12px var(--ac)}
+.scan-src{display:flex;gap:8px;margin-top:12px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 var(--ac);animation:pulse 1.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* ---------- Kapak duvarı ---------- */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 26px;padding:12px 40px 0}
+.wall.small{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 20px;padding:0}
+.tilt{position:relative;display:block;perspective:900px;outline:0}
+.c3d{position:relative;transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.tilt.hot .c3d{transition:transform .08s linear}
+.art{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--surface-solid);box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(0,0,0,.9);transition:box-shadow .3s var(--ease)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.45) 26%,transparent 48%)}
+.glare{position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.55),transparent 55%)}
+.tilt:hover .glare,.tilt.demo .glare,.tilt:focus-visible .glare{opacity:1}
+.tilt:hover .art,.tilt.demo .art,.tilt:focus-visible .art{box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 70%,transparent),0 30px 60px -24px rgba(0,0,0,.9),0 0 40px -10px color-mix(in srgb,var(--ac) 60%,transparent)}
+.info{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;transform:translateZ(30px)}
+.name{font:600 15px/1.25 var(--font-d);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.stat{margin-top:6px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-2)}
+.pip{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--free)}
+/* Arkadaki Türkçe yama sayısı rozeti: kapağın arkasından yukarı doğru çıkar */
+.trtab{position:absolute;top:0;right:14px;z-index:-1;transform:translateY(0) translateZ(-1px);height:34px;padding:0 10px 8px;border-radius:10px 10px 0 0;
+  display:flex;align-items:flex-start;gap:5px;padding-top:6px;background:var(--ac);color:var(--ac-ink);font:800 12px var(--font-d);letter-spacing:.02em;transition:transform .35s var(--spring)}
+.trtab b{font-size:14px}
+.tilt:hover .trtab,.tilt.demo .trtab,.tilt:focus-visible .trtab,.lit .trtab{transform:translateY(-26px) translateZ(-1px)}
+.nopatch .art{filter:saturate(.25) brightness(.7)}
+.nopatch .stat{color:var(--text-3)}
+/* Tarama şovu: uçarak gelme + parıltı */
+.fly{animation:fly .7s var(--spring) both}
+@keyframes fly{from{opacity:0;transform:translate3d(var(--fx,0),90px,0) rotate(var(--fr,-6deg)) scale(.7)}to{opacity:1;transform:none}}
+.shine{position:absolute;inset:0;z-index:4;border-radius:16px;pointer-events:none;overflow:hidden}
+.shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;left:-60%;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent)}
+.lit .shine::before{animation:sweep .9s .15s var(--ease) both}
+.lit .art{animation:ring 1.4s var(--ease) both}
+@keyframes sweep{to{transform:translateX(420%) skewX(-18deg)}}
+@keyframes ring{0%{box-shadow:0 0 0 1px var(--ac),0 0 0 0 color-mix(in srgb,var(--ac) 70%,transparent)}100%{box-shadow:0 0 0 1px var(--line),0 0 0 18px transparent}}
+.out{animation:out .35s var(--ease) both}
+@keyframes out{to{opacity:0;transform:scale(.85)}}
+.hidden-row{margin:36px 40px 0;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--text-2);animation:viewIn .4s var(--ease) both}
+.minis{display:flex}
+.minis span{width:26px;height:38px;border-radius:5px;overflow:hidden;position:relative;margin-left:-8px;box-shadow:0 0 0 2px var(--bg);filter:saturate(.3)}
+.minis span:first-child{margin-left:0}
+
+/* ---------- Detay ---------- */
+.dhero{position:relative;height:340px;margin:-72px 0 0;overflow:hidden;isolation:isolate}
+.dhero .bg{position:absolute;inset:0;z-index:-2}
+.dhero .bg .img{animation:kb 22s linear infinite alternate}
+.dhero .bg .fb{font-size:0}
+@keyframes kb{to{transform:scale(1.08)}}
+.dhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,12,.95),rgba(8,9,12,.55) 50%,rgba(8,9,12,.15)),linear-gradient(0deg,var(--bg),transparent 55%)}
+.dh-in{position:absolute;left:40px;bottom:30px;right:40px;display:flex;align-items:flex-end;gap:28px}
+.dh-cover{width:132px;flex:none;aspect-ratio:2/3;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--line-2),0 24px 50px -16px rgba(0,0,0,.9)}
+.dh-logo{max-width:360px;max-height:110px;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.dh-title{font:800 44px/1.05 var(--font-d);letter-spacing:-.03em}
+.dh-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.back{position:absolute;top:92px;left:40px;display:inline-flex;gap:6px;align-items:center;color:var(--text-2);font-weight:600}
+.back:hover{color:var(--text)}
+.panel{margin:22px 40px 0;padding:22px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.p-title{font:700 19px var(--font-d);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.p-sub{color:var(--text-3);font-size:13px;margin-top:2px}
+
+/* ---------- Uyumluluk zaman çizgisi ---------- */
+.tl{position:relative;height:178px;margin:18px 6px 0}
+.tl-axis{position:absolute;left:0;right:0;top:64px;height:2px;background:linear-gradient(90deg,var(--line),var(--line-2))}
+.tl-zone{position:absolute;top:58px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--free) 14%,transparent);border:1px solid color-mix(in srgb,var(--free) 30%,transparent)}
+.tl-tick{position:absolute;top:72px;transform:translateX(-50%);font-size:11px;color:var(--text-3);padding-top:6px;white-space:nowrap}
+.tl-tick::before{content:"";position:absolute;top:0;left:50%;width:1px;height:5px;background:var(--line-2)}
+.tl-game{position:absolute;top:0;height:74px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.tl-game span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line-2);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tl-game i{flex:1;width:2px;background:repeating-linear-gradient(0deg,var(--text) 0 4px,transparent 4px 8px)}
+.tl-pt{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;animation:viewIn .4s var(--ease) both;animation-delay:calc(var(--i)*80ms + 150ms)}
+.tl-pt .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 14px var(--c);transition:transform .2s var(--spring)}
+.tl-pt .stem{width:1px;background:color-mix(in srgb,var(--c) 50%,transparent)}
+.tl-pt .lbl{font-size:12px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:8px;background:var(--surface-solid);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.tl-pt .lbl small{color:var(--text-3);font-weight:500;margin-left:6px}
+.tl-pt:hover .dot,.tl-pt.on .dot{transform:scale(1.35)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+
+/* ---------- Yama Pusulası ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:12px;color:var(--text-3);font-weight:600;margin-right:4px}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--text-2);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:background .2s var(--ease),border-color .2s,color .2s,transform .12s}
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.chip:active{transform:scale(.96)}
+.chip .ck{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:background .2s}
+.chip .ck svg{width:10px;height:10px;stroke-width:3.5;opacity:0;transition:opacity .2s}
+.chip[aria-pressed=true]{background:var(--ac-soft);border-color:var(--ac);color:var(--text)}
+.chip[aria-pressed=true] .ck{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.chip[aria-pressed=true] .ck svg{opacity:1}
+.pboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.pcard{position:relative;display:flex;flex-direction:column;border-radius:18px;background:var(--surface-solid);border:1px solid var(--line);padding:18px;gap:14px;transition:border-color .3s,box-shadow .3s var(--ease)}
+.pcard:hover{border-color:var(--line-2)}
+.pcard.first{border-color:var(--ac);box-shadow:0 26px 60px -28px var(--ac),inset 0 1px 0 color-mix(in srgb,var(--ac) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--surface-solid)),var(--surface-solid) 45%)}
+.rank{position:absolute;top:16px;right:16px;font:800 28px/1 var(--font-d);color:rgba(255,255,255,.08)}
+.pcard.first .rank{color:color-mix(in srgb,var(--ac) 55%,transparent)}
+.firstlbl{display:none;align-self:flex-start;margin:-30px 0 -4px;height:24px;padding:0 10px;border-radius:999px;align-items:center;gap:6px;background:var(--ac);color:var(--ac-ink);font-size:11px;font-weight:700;box-shadow:0 8px 20px -8px var(--ac)}
+.pcard.first .firstlbl{display:inline-flex}
+.team{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 12px var(--font-d);background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 70% 80%);flex:none}
+.tname{font:700 15px/1.2 var(--font-d)}
+.tsite{font-size:12px;color:var(--text-3)}
+.meter{display:flex;flex-direction:column;gap:6px}
+.meter .bar{display:flex;gap:4px}
+.meter .bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.08);transition:background .3s}
+.meter .bar i.y{background:var(--ac)}
+.meter .txt{font-size:12px;color:var(--text-2)}
+.meter .txt b{color:var(--text)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-size:13px}
+.facts dt{color:var(--text-3);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.facts dd{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fact-miss{opacity:.45}
+.pnote{font-size:12px;color:var(--text-2);line-height:1.4;min-height:34px}
+.warn{color:var(--warn);display:flex;gap:6px;font-size:12px;font-weight:500}
+.pcard .btn{margin-top:auto}
+.hint{margin-top:16px;font-size:12px;color:var(--text-3);display:flex;gap:8px;align-items:center}
+
+/* ---------- Tüm oyunlar ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 40px 24px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.filters .chip[aria-pressed=true]{background:var(--ac-soft)}
+.sep{width:1px;height:20px;background:var(--line-2);margin:0 4px}
+.result{color:var(--text-3);font-size:13px;margin:0 0 18px}
+
+/* ---------- Komut paleti ---------- */
+.pal-scrim{position:fixed;inset:0;z-index:200;background:rgba(4,5,8,.6);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.pal-open .pal-scrim{opacity:1;pointer-events:auto}
+.pal{width:640px;max-width:calc(100vw - 32px);border-radius:20px;background:rgba(18,20,26,.96);border:1px solid var(--line-2);box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03);overflow:hidden;transform:translateY(-10px) scale(.98);transition:transform .25s var(--spring)}
+.pal-open .pal{transform:none}
+.pal-in{display:flex;align-items:center;gap:12px;padding:0 18px;height:60px;border-bottom:1px solid var(--line)}
+.pal-in input{flex:1;outline:0;font-size:17px}
+.pal-in input::placeholder{color:var(--text-3)}
+.pal-list{max-height:420px;overflow:auto;padding:8px}
+.pal-grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);padding:10px 10px 6px}
+.pal-it{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.pal-it[aria-selected=true]{background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 var(--ac)}
+.pal-th{width:70px;height:33px;border-radius:6px;overflow:hidden;position:relative;flex:none;background:var(--surface-solid)}
+.pal-th .fb{font-size:0;padding:0}
+.pal-ic{width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--text-2);flex:none}
+.pal-it .t{font-weight:600}
+.pal-it .s{font-size:12px;color:var(--text-3)}
+.pal-it .go{margin-left:auto;font-size:11px;color:var(--text-3)}
+.pal-it mark{background:none;color:var(--ac)}
+.pal-foot{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--text-3)}
+
+/* ---------- Hareketi azalt ---------- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.12s!important}.aurora i{display:none}}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition-duration:.12s!important}
+
+@media (max-width:900px){.top{margin:8px;gap:10px}.cmdk{width:44px}.cmdk span,.cmdk .kbd{display:none}.wrap,.head,.wall,.panel{padding-left:16px;padding-right:16px}.panel{margin-left:16px;margin-right:16px}.h-title{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<header class="top">
+  <a class="logo" href="#/"><span class="logo-mark"><svg viewBox="0 0 24 24" class="i" style="stroke-width:2.6"><path d="M4 7h7M4 12h5M4 17h7"/><path d="M15 6l5 6-5 6"/></svg></span>Türkçe Yama Rehberi</a>
+  <nav class="seg" aria-label="Ana menü"><a href="#/" data-tab="home">Oyunlarım</a><a href="#/tum" data-tab="all">Tüm Oyunlar</a></nav>
+  <div class="spacer"></div>
+  <button class="cmdk" id="cmdkBtn" aria-label="Komut paleti"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Oyun ara ya da komut yaz…</span><span class="kbd">Ctrl K</span></button>
+  <button class="btn btn-ghost" id="scanBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Tara</button>
+</header>
+<main id="app"></main>
+
+<div class="pal-scrim" id="palScrim">
+  <div class="pal" role="dialog" aria-label="Komut paleti">
+    <div class="pal-in"><svg class="i" viewBox="0 0 24 24" style="color:var(--text-3)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palQ" placeholder="Oyun, ekip ya da komut…" autocomplete="off" role="combobox" aria-controls="palList"><span class="kbd">Esc</span></div>
+    <div class="pal-list" id="palList" role="listbox"></div>
+    <div class="pal-foot"><span>↑↓ gez</span><span>Enter aç</span><span>Esc kapat</span></div>
+  </div>
+</div>
+
+<script>
+const KATALOG = {"sema_surumu":1,"katalog_tarihi":"2026-11-17","oyunlar":[{"id":"call-of-duty-modern-warfare-4","ad":"Call of Duty: Modern Warfare 4","steam_appid":4435490,"resmi_turkce":false},{"id":"phantom-blade-zero","ad":"Phantom Blade Zero","steam_appid":4115450,"resmi_turkce":false},{"id":"assassins-creed-black-flag-resynced","ad":"Assassin's Creed Black Flag Resynced","steam_appid":3751950,"resmi_turkce":false},{"id":"call-of-duty-black-ops-ii","ad":"Call of Duty: Black Ops II","steam_appid":202970,"resmi_turkce":false},{"id":"hogwarts-legacy","ad":"Hogwarts Legacy","steam_appid":990080,"resmi_turkce":false},{"id":"it-takes-two","ad":"It Takes Two","steam_appid":1426210,"resmi_turkce":false},{"id":"marvels-spider-man-2","ad":"Marvel's Spider-Man 2","steam_appid":2651280,"resmi_turkce":false},{"id":"mortal-kombat-1","ad":"Mortal Kombat 1","steam_appid":1971870,"resmi_turkce":false},{"id":"onimusha-way-of-the-sword","ad":"Onimusha: Way of the Sword","steam_appid":2638890,"resmi_turkce":false},{"id":"reanimal","ad":"REANIMAL","steam_appid":2129530,"resmi_turkce":false},{"id":"resident-evil-7-biohazard","ad":"Resident Evil 7 Biohazard","steam_appid":418370,"resmi_turkce":false},{"id":"resident-evil-4-remake","ad":"Resident Evil 4 (Remake)","steam_appid":2050650,"resmi_turkce":false},{"id":"resident-evil-village","ad":"Resident Evil Village","steam_appid":1196590,"resmi_turkce":false},{"id":"silent-hill-f","ad":"Silent Hill f","steam_appid":2947440,"resmi_turkce":false},{"id":"silent-hill-2-remake","ad":"Silent Hill 2 (Remake)","steam_appid":2124490,"resmi_turkce":false},{"id":"silent-hill-townfall","ad":"Silent Hill: Townfall","steam_appid":1636440,"resmi_turkce":false},{"id":"resident-evil-requiem","ad":"Resident Evil Requiem","steam_appid":3764200,"resmi_turkce":false},{"id":"a-way-out","ad":"A Way Out","steam_appid":1222700,"resmi_turkce":false},{"id":"alone-in-the-dark-2024","ad":"Alone in the Dark (2024)","steam_appid":1310410,"resmi_turkce":false},{"id":"assassins-creed-mirage","ad":"Assassin's Creed Mirage","steam_appid":3035570,"resmi_turkce":false},{"id":"assassins-creed-shadows","ad":"Assassin's Creed Shadows","steam_appid":3159330,"resmi_turkce":false},{"id":"control-ultimate-edition","ad":"CONTROL Ultimate Edition","steam_appid":870780,"resmi_turkce":false},{"id":"cuphead","ad":"Cuphead","steam_appid":268910,"resmi_turkce":false},{"id":"devil-may-cry-5","ad":"Devil May Cry 5","steam_appid":601150,"resmi_turkce":false},{"id":"elden-ring","ad":"ELDEN RING","steam_appid":1245620,"resmi_turkce":false},{"id":"heavy-rain","ad":"Heavy Rain","steam_appid":960910,"resmi_turkce":false},{"id":"hollow-knight","ad":"Hollow Knight","steam_appid":367520,"resmi_turkce":false},{"id":"hollow-knight-silksong","ad":"Hollow Knight: Silksong","steam_appid":1030300,"resmi_turkce":false},{"id":"sekiro-shadows-die-twice","ad":"Sekiro: Shadows Die Twice","steam_appid":814380,"resmi_turkce":false},{"id":"split-fiction","ad":"Split Fiction","steam_appid":2001120,"resmi_turkce":false}],"ekipler":[{"id":"anonymous-ceviri","ad":"Anonymous Çeviri","site":"https://anonymousceviri.com","discord":"https://discord.gg/anonymous-ceviri","izin_durumu":"bilgilendirilmedi"},{"id":"apex-turkce-yama","ad":"Apex Türkçe Yama","site":"https://apexyama.com/","izin_durumu":"bilgilendirilmedi"},{"id":"makine-ceviri","ad":"Makine Çeviri","site":"https://makineceviri.org/","discord":"https://discord.com/invite/makine-ceviri-885595211806441482","izin_durumu":"bilgilendirilmedi"},{"id":"calypso-ceviri","ad":"Calypso Çeviri","site":"https://www.calypsoceviri.com","discord":"https://discord.com/invite/9zJe7ttAjS","izin_durumu":"bilgilendirilmedi"},{"id":"hangar-ceviri","ad":"Hangar Çeviri","site":"https://hangarceviri.com","discord":"https://discord.com/invite/aRk893bFkN","izin_durumu":"bilgilendirilmedi"},{"id":"patriots-ceviri","ad":"PATRIOTS Çeviri","site":"https://www.patriotsceviri.com.tr/","discord":"https://discord.gg/5ZyFCvBzKy","izin_durumu":"bilgilendirilmedi"},{"id":"tg-yama","ad":"TG Yama","site":"https://tgyama.com/","discord":"https://discord.gg/hM2MtQR","izin_durumu":"bilgilendirilmedi"}],"yamalar":[{"id":"call-of-duty-modern-warfare-4--apex-turkce-yama","oyun_id":"call-of-duty-modern-warfare-4","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.0","link":"https://apexyama.com/turkce-yamalar/call-of-duty-modern-warfare-4","guncelleme_tarihi":"2026-10-25","son_kontrol_tarihi":"2026-11-17"},{"id":"phantom-blade-zero--apex-turkce-yama","oyun_id":"phantom-blade-zero","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.1","link":"https://apexyama.com/turkce-yamalar/phantom-blade-zero","guncelleme_tarihi":"2026-11-05","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-black-flag-resynced--apex-turkce-yama","oyun_id":"assassins-creed-black-flag-resynced","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok","yontem":"karisik","oyun_surumu":"1.0.8","yama_surumu":"1.8","link":"https://apexyama.com/turkce-yamalar/assassin-s-creed-black-flag-resynced","guncelleme_tarihi":"2026-10-28","son_kontrol_tarihi":"2026-11-17"},{"id":"call-of-duty-black-ops-ii--apex-turkce-yama","oyun_id":"call-of-duty-black-ops-ii","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.2","link":"https://apexyama.com/turkce-yamalar/call-of-duty-black-ops-ii","guncelleme_tarihi":"2026-10-14","son_kontrol_tarihi":"2026-11-17"},{"id":"hogwarts-legacy--apex-turkce-yama","oyun_id":"hogwarts-legacy","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Herald ücretsiz (giriş gerekir); Oracle: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok","yontem":"makine","yama_surumu":"1.1","link":"https://apexyama.com/turkce-yamalar/hogwarts-legacy","guncelleme_tarihi":"2026-03-19","son_kontrol_tarihi":"2026-11-17"},{"id":"marvels-spider-man-2--apex-turkce-yama","oyun_id":"marvels-spider-man-2","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.2","link":"https://apexyama.com/turkce-yamalar/marvel-s-spider-man-2","guncelleme_tarihi":"2026-01-31","son_kontrol_tarihi":"2026-11-17"},{"id":"mortal-kombat-1--apex-turkce-yama","oyun_id":"mortal-kombat-1","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.3","link":"https://apexyama.com/turkce-yamalar/mortal-kombat-1","guncelleme_tarihi":"2025-12-01","son_kontrol_tarihi":"2026-11-17"},{"id":"onimusha-way-of-the-sword--apex-turkce-yama","oyun_id":"onimusha-way-of-the-sword","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"makine","yama_surumu":"1.0","link":"https://apexyama.com/turkce-yamalar/onimusha-way-of-the-sword","guncelleme_tarihi":"2026-09-05","son_kontrol_tarihi":"2026-11-17"},{"id":"reanimal--apex-turkce-yama","oyun_id":"reanimal","ekip_id":"apex-turkce-yama","ucret":"ucretsiz","yontem":"makine","yama_surumu":"1.0","link":"https://apexyama.com/turkce-yamalar/reanimal","guncelleme_tarihi":"2026-02-13","son_kontrol_tarihi":"2026-11-17","uyarilar":["Apex sitesinde giriş gerekir"]},{"id":"resident-evil-7-biohazard--apex-turkce-yama","oyun_id":"resident-evil-7-biohazard","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.2","link":"https://apexyama.com/turkce-yamalar/resident-evil-7-biohazard","guncelleme_tarihi":"2026-11-17","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-4-remake--apex-turkce-yama","oyun_id":"resident-evil-4-remake","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"2.1.1","link":"https://apexyama.com/turkce-yamalar/resident-evil-4-remake","guncelleme_tarihi":"2026-02-12","son_kontrol_tarihi":"2026-11-16"},{"id":"resident-evil-village--apex-turkce-yama","oyun_id":"resident-evil-village","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.2","link":"https://apexyama.com/turkce-yamalar/resident-evil-village","guncelleme_tarihi":"2026-11-17","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-f--apex-turkce-yama","oyun_id":"silent-hill-f","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok","yontem":"karisik","yama_surumu":"2","link":"https://apexyama.com/turkce-yamalar/silent-hill-f","guncelleme_tarihi":"2026-03-21","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-2-remake--apex-turkce-yama","oyun_id":"silent-hill-2-remake","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.0","link":"https://apexyama.com/turkce-yamalar/silent-hill-2-remake","guncelleme_tarihi":"2025-10-06","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-townfall--apex-turkce-yama","oyun_id":"silent-hill-townfall","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Oracle kademesi Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"makine","yama_surumu":"1.0","link":"https://apexyama.com/turkce-yamalar/silent-hill-townfall","guncelleme_tarihi":"2026-09-22","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-requiem--anonymous-ceviri","oyun_id":"resident-evil-requiem","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/resident-evil-requiem-turkce-yama","guncelleme_tarihi":"2026-02-28","son_kontrol_tarihi":"2026-11-16"},{"id":"resident-evil-requiem--apex-turkce-yama","oyun_id":"resident-evil-requiem","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Herald ücretsiz (giriş gerekir); Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok","yontem":"karisik","yama_surumu":"1.4","link":"https://apexyama.com/turkce-yamalar/resident-evil-requiem","guncelleme_tarihi":"2026-05-15","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-mirage--apex-turkce-yama","oyun_id":"assassins-creed-mirage","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Profesyonel kademe Apex Pro üyeliğine dahil veya tek tek satın alınır; fiyat sitede görünmüyor","yontem":"elle","yama_surumu":"1.1","link":"https://apexyama.com/turkce-yamalar/assassin-s-creed-mirage","guncelleme_tarihi":"2025-12-18","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-shadows--apex-turkce-yama","oyun_id":"assassins-creed-shadows","ekip_id":"apex-turkce-yama","ucret":"ucretli","fiyat_notu":"Oracle ve Profesyonel: Apex Pro'ya dahil ya da tek tek; fiyat sitede yok","yontem":"karisik","yama_surumu":"1.1.11.1","link":"https://apexyama.com/turkce-yamalar/assassin-s-creed-shadows","guncelleme_tarihi":"2026-10-02","son_kontrol_tarihi":"2026-11-17"},{"id":"heavy-rain--anonymous-ceviri","oyun_id":"heavy-rain","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/heavy-rain-turkce-yama","guncelleme_tarihi":"2019-08-01","son_kontrol_tarihi":"2026-11-17"},{"id":"control-ultimate-edition--anonymous-ceviri","oyun_id":"control-ultimate-edition","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/control-ultimate-edition-turkce-yama","guncelleme_tarihi":"2020-09-20","son_kontrol_tarihi":"2026-11-17"},{"id":"call-of-duty-black-ops-ii--anonymous-ceviri","oyun_id":"call-of-duty-black-ops-ii","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/call-of-duty-black-ops-ii-turkce-yama","guncelleme_tarihi":"2020-12-29","son_kontrol_tarihi":"2026-11-17"},{"id":"it-takes-two--anonymous-ceviri","oyun_id":"it-takes-two","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/it-takes-two-turkce-yama","guncelleme_tarihi":"2021-04-05","son_kontrol_tarihi":"2026-11-17"},{"id":"a-way-out--anonymous-ceviri","oyun_id":"a-way-out","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/a-way-out-turkce-yama","guncelleme_tarihi":"2022-12-30","son_kontrol_tarihi":"2026-11-17"},{"id":"hogwarts-legacy--anonymous-ceviri","oyun_id":"hogwarts-legacy","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/hogwarts-legacy-turkce-yama","guncelleme_tarihi":"2023-04-20","son_kontrol_tarihi":"2026-11-17"},{"id":"sekiro-shadows-die-twice--anonymous-ceviri","oyun_id":"sekiro-shadows-die-twice","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/sekiro-shadows-die-twice-turkce-yama","guncelleme_tarihi":"2023-06-02","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-7-biohazard--anonymous-ceviri","oyun_id":"resident-evil-7-biohazard","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/resident-evil-7-biohazard-turkce-yama","guncelleme_tarihi":"2023-06-26","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-village--anonymous-ceviri","oyun_id":"resident-evil-village","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/resident-evil-village-turkce-yama","guncelleme_tarihi":"2023-08-21","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-mirage--anonymous-ceviri","oyun_id":"assassins-creed-mirage","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/assassin-s-creed-mirage-turkce-yama","guncelleme_tarihi":"2025-12-16","son_kontrol_tarihi":"2026-11-17"},{"id":"devil-may-cry-5--anonymous-ceviri","oyun_id":"devil-may-cry-5","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/devil-may-cry-5-turkce-yama","guncelleme_tarihi":"2024-03-12","son_kontrol_tarihi":"2026-11-17"},{"id":"alone-in-the-dark-2024--anonymous-ceviri","oyun_id":"alone-in-the-dark-2024","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/alone-in-the-dark-turkce-yama","guncelleme_tarihi":"2024-04-17","son_kontrol_tarihi":"2026-11-17"},{"id":"mortal-kombat-1--anonymous-ceviri","oyun_id":"mortal-kombat-1","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/mortal-kombat-1-turkce-yama","guncelleme_tarihi":"2025-02-23","son_kontrol_tarihi":"2026-11-17"},{"id":"elden-ring--anonymous-ceviri","oyun_id":"elden-ring","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/elden-ring-turkce-yama","guncelleme_tarihi":"2024-06-30","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-2-remake--anonymous-ceviri","oyun_id":"silent-hill-2-remake","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/silent-hill-2-turkce-yama","guncelleme_tarihi":"2024-10-06","son_kontrol_tarihi":"2026-11-17"},{"id":"marvels-spider-man-2--anonymous-ceviri","oyun_id":"marvels-spider-man-2","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/marvel-s-spider-man-2-turkce-yama","guncelleme_tarihi":"2025-01-31","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight--anonymous-ceviri","oyun_id":"hollow-knight","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/hollow-knight-turkce-yama","guncelleme_tarihi":"2025-04-16","son_kontrol_tarihi":"2026-11-17"},{"id":"split-fiction--anonymous-ceviri","oyun_id":"split-fiction","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/split-fiction-turkce-yama","guncelleme_tarihi":"2025-03-08","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-shadows--anonymous-ceviri","oyun_id":"assassins-creed-shadows","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/assassin-s-creed-shadows-turkce-yama","guncelleme_tarihi":"2025-12-16","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight-silksong--anonymous-ceviri","oyun_id":"hollow-knight-silksong","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/hollow-knight-silksong-turkce-yama","guncelleme_tarihi":"2025-09-08","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-f--anonymous-ceviri","oyun_id":"silent-hill-f","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/silent-hill-f-turkce-yama","guncelleme_tarihi":"2025-09-23","son_kontrol_tarihi":"2026-11-17"},{"id":"cuphead--anonymous-ceviri","oyun_id":"cuphead","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/cuphead-turkce-yama","guncelleme_tarihi":"2025-10-18","son_kontrol_tarihi":"2026-11-17"},{"id":"reanimal--anonymous-ceviri","oyun_id":"reanimal","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/reanimal-turkce-yama","guncelleme_tarihi":"2026-02-18","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-black-flag-resynced--anonymous-ceviri","oyun_id":"assassins-creed-black-flag-resynced","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/assassin-s-creed-black-flag-resynced-turkce-yama","guncelleme_tarihi":"2026-07-12","son_kontrol_tarihi":"2026-11-17"},{"id":"onimusha-way-of-the-sword--anonymous-ceviri","oyun_id":"onimusha-way-of-the-sword","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/onimusha-way-of-the-sword-turkce-yama","guncelleme_tarihi":"2026-09-18","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-townfall--anonymous-ceviri","oyun_id":"silent-hill-townfall","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/silent-hill-townfall-turkce-yama","guncelleme_tarihi":"2026-09-24","son_kontrol_tarihi":"2026-11-17"},{"id":"call-of-duty-modern-warfare-4--anonymous-ceviri","oyun_id":"call-of-duty-modern-warfare-4","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/call-of-duty-modern-warfare-4-turkce-yama","son_kontrol_tarihi":"2026-11-17"},{"id":"phantom-blade-zero--anonymous-ceviri","oyun_id":"phantom-blade-zero","ekip_id":"anonymous-ceviri","ucret":"ucretli","fiyat_notu":"Lite/Plus üyelik kapsamında; tek tek fiyat sayfada yok","yontem":"elle","link":"https://anonymousceviri.com/ceviriler/phantom-blade-zero-turkce-yama","son_kontrol_tarihi":"2026-11-17"},{"id":"phantom-blade-zero--hangar-ceviri","oyun_id":"phantom-blade-zero","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/phantom-blade-zero-turkce-yama/149","guncelleme_tarihi":"2026-10-31","son_kontrol_tarihi":"2026-11-17"},{"id":"call-of-duty-modern-warfare-4--hangar-ceviri","oyun_id":"call-of-duty-modern-warfare-4","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","yama_surumu":"v2.5","link":"https://hangarceviri.com/turkce-yama/call-of-duty-modern-warfare-4-turkce-yama/145","guncelleme_tarihi":"2026-10-28","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-7-biohazard--hangar-ceviri","oyun_id":"resident-evil-7-biohazard","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/resident-evil-7-biohazard-turkce-yama/56","guncelleme_tarihi":"2025-01-13","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-village--hangar-ceviri","oyun_id":"resident-evil-village","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/resident-evil-8-village-turkce-yama/81","guncelleme_tarihi":"2025-08-07","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-requiem--hangar-ceviri","oyun_id":"resident-evil-requiem","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/resident-evil-requiem-re9-turkce-yama/99","guncelleme_tarihi":"2026-05-24","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-2-remake--hangar-ceviri","oyun_id":"silent-hill-2-remake","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/silent-hill-2-turkce-yama/48","guncelleme_tarihi":"2024-12-15","son_kontrol_tarihi":"2026-11-17"},{"id":"mortal-kombat-1--hangar-ceviri","oyun_id":"mortal-kombat-1","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/mortal-kombat-1-turkce-yama/85","guncelleme_tarihi":"2026-02-13","son_kontrol_tarihi":"2026-11-17"},{"id":"a-way-out--hangar-ceviri","oyun_id":"a-way-out","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/a-way-out-turkce-yama/47","guncelleme_tarihi":"2024-12-15","son_kontrol_tarihi":"2026-11-17"},{"id":"alone-in-the-dark-2024--hangar-ceviri","oyun_id":"alone-in-the-dark-2024","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/alone-in-the-dark-turkce-yama/41","guncelleme_tarihi":"2024-11-25","son_kontrol_tarihi":"2026-11-17"},{"id":"cuphead--hangar-ceviri","oyun_id":"cuphead","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/cuphead-turkce-yama/114","guncelleme_tarihi":"2026-09-21","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight--hangar-ceviri","oyun_id":"hollow-knight","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/hollow-knight-turkce-yama/142","guncelleme_tarihi":"2026-10-12","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight-silksong--hangar-ceviri","oyun_id":"hollow-knight-silksong","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/hollow-knight-silksong-turkce-yama/90","guncelleme_tarihi":"2026-02-14","son_kontrol_tarihi":"2026-11-17"},{"id":"it-takes-two--hangar-ceviri","oyun_id":"it-takes-two","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/it-takes-two-turkce-yama/60","guncelleme_tarihi":"2025-02-06","son_kontrol_tarihi":"2026-11-17"},{"id":"onimusha-way-of-the-sword--hangar-ceviri","oyun_id":"onimusha-way-of-the-sword","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/onimusha-way-of-the-sword-turkce-yama/118","guncelleme_tarihi":"2026-09-26","son_kontrol_tarihi":"2026-11-17"},{"id":"reanimal--hangar-ceviri","oyun_id":"reanimal","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/reanimal-turkce-yama/89","guncelleme_tarihi":"2026-02-13","son_kontrol_tarihi":"2026-11-17"},{"id":"split-fiction--hangar-ceviri","oyun_id":"split-fiction","ekip_id":"hangar-ceviri","ucret":"ucretsiz","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/split-fiction-turkce-yama/65","guncelleme_tarihi":"2025-04-09","son_kontrol_tarihi":"2026-11-17"},{"id":"hogwarts-legacy--hangar-ceviri","oyun_id":"hogwarts-legacy","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.3","link":"https://hangarceviri.com/turkce-yama/hogwarts-legacy-turkce-yama/190","guncelleme_tarihi":"2026-11-03","son_kontrol_tarihi":"2026-11-17"},{"id":"elden-ring--hangar-ceviri","oyun_id":"elden-ring","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/elden-ring-turkce-yama/179","guncelleme_tarihi":"2026-10-07","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-f--hangar-ceviri","oyun_id":"silent-hill-f","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/silent-hill-f-turkce-yama/138","guncelleme_tarihi":"2026-10-17","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-townfall--hangar-ceviri","oyun_id":"silent-hill-townfall","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","link":"https://hangarceviri.com/turkce-yama/silent-hill-townfall-turkce-yama/116","guncelleme_tarihi":"2026-09-24","son_kontrol_tarihi":"2026-11-17"},{"id":"marvels-spider-man-2--hangar-ceviri","oyun_id":"marvels-spider-man-2","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.5","link":"https://hangarceviri.com/turkce-yama/marvel-s-spider-man-2-turkce-yama/238","guncelleme_tarihi":"2026-11-11","son_kontrol_tarihi":"2026-11-17"},{"id":"sekiro-shadows-die-twice--hangar-ceviri","oyun_id":"sekiro-shadows-die-twice","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/sekiro-shadows-die-twice-turkce-yama/208","guncelleme_tarihi":"2026-10-26","son_kontrol_tarihi":"2026-11-17"},{"id":"devil-may-cry-5--hangar-ceviri","oyun_id":"devil-may-cry-5","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/devil-may-cry-5-turkce-yama/177","guncelleme_tarihi":"2026-10-17","son_kontrol_tarihi":"2026-11-17"},{"id":"control-ultimate-edition--hangar-ceviri","oyun_id":"control-ultimate-edition","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/control-ultimate-edition-turkce-yama/170","guncelleme_tarihi":"2026-10-14","son_kontrol_tarihi":"2026-11-17"},{"id":"heavy-rain--hangar-ceviri","oyun_id":"heavy-rain","ekip_id":"hangar-ceviri","ucret":"ucretli","fiyat_notu":"Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL","yontem":"bilinmiyor","yama_surumu":"v1.0","link":"https://hangarceviri.com/turkce-yama/heavy-rain-turkce-yama/186","guncelleme_tarihi":"2026-10-28","son_kontrol_tarihi":"2026-11-17"},{"id":"a-way-out--makine-ceviri","oyun_id":"a-way-out","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/a-way-out","guncelleme_tarihi":"2026-03-01","son_kontrol_tarihi":"2026-11-17"},{"id":"alone-in-the-dark-2024--makine-ceviri","oyun_id":"alone-in-the-dark-2024","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/alone-in-the-dark","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-black-flag-resynced--makine-ceviri","oyun_id":"assassins-creed-black-flag-resynced","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/assassin-s-creed-black-flag-resynced","guncelleme_tarihi":"2026-11-02","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-mirage--makine-ceviri","oyun_id":"assassins-creed-mirage","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/assassin-s-creed-mirage","guncelleme_tarihi":"2026-01-28","son_kontrol_tarihi":"2026-11-17"},{"id":"assassins-creed-shadows--makine-ceviri","oyun_id":"assassins-creed-shadows","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/assassin-s-creed-shadows","son_kontrol_tarihi":"2026-11-17"},{"id":"call-of-duty-modern-warfare-4--makine-ceviri","oyun_id":"call-of-duty-modern-warfare-4","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/call-of-duty-modern-warfare-4","guncelleme_tarihi":"2026-11-02","son_kontrol_tarihi":"2026-11-17"},{"id":"control-ultimate-edition--makine-ceviri","oyun_id":"control-ultimate-edition","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/control-ultimate-edition","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"cuphead--makine-ceviri","oyun_id":"cuphead","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/cuphead","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"devil-may-cry-5--makine-ceviri","oyun_id":"devil-may-cry-5","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/devil-may-cry-5","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"elden-ring--makine-ceviri","oyun_id":"elden-ring","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/elden-ring","guncelleme_tarihi":"2026-10-30","son_kontrol_tarihi":"2026-11-17"},{"id":"heavy-rain--makine-ceviri","oyun_id":"heavy-rain","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/heavy-rain","guncelleme_tarihi":"2026-11-02","son_kontrol_tarihi":"2026-11-17"},{"id":"hogwarts-legacy--makine-ceviri","oyun_id":"hogwarts-legacy","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/hogwarts-legacy","guncelleme_tarihi":"2026-02-01","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight--makine-ceviri","oyun_id":"hollow-knight","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/hollow-knight","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"hollow-knight-silksong--makine-ceviri","oyun_id":"hollow-knight-silksong","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/hollow-knight-silksong","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"it-takes-two--makine-ceviri","oyun_id":"it-takes-two","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/it-takes-two","guncelleme_tarihi":"2026-02-21","son_kontrol_tarihi":"2026-11-17"},{"id":"marvels-spider-man-2--makine-ceviri","oyun_id":"marvels-spider-man-2","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/marvel-s-spider-man-2","guncelleme_tarihi":"2026-01-28","son_kontrol_tarihi":"2026-11-17"},{"id":"mortal-kombat-1--makine-ceviri","oyun_id":"mortal-kombat-1","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/mortal-kombat-1","guncelleme_tarihi":"2026-03-15","son_kontrol_tarihi":"2026-11-17"},{"id":"phantom-blade-zero--makine-ceviri","oyun_id":"phantom-blade-zero","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/phantom-blade-zero","guncelleme_tarihi":"2026-11-06","son_kontrol_tarihi":"2026-11-17"},{"id":"reanimal--makine-ceviri","oyun_id":"reanimal","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/reanimal","guncelleme_tarihi":"2026-02-13","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-7-biohazard--makine-ceviri","oyun_id":"resident-evil-7-biohazard","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/resident-evil-7-biohazard","guncelleme_tarihi":"2026-01-28","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-4-remake--makine-ceviri","oyun_id":"resident-evil-4-remake","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/resident-evil-4","guncelleme_tarihi":"2026-02-03","son_kontrol_tarihi":"2026-11-17"},{"id":"resident-evil-village--makine-ceviri","oyun_id":"resident-evil-village","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/resident-evil-village","guncelleme_tarihi":"2026-02-12","son_kontrol_tarihi":"2026-11-17"},{"id":"sekiro-shadows-die-twice--makine-ceviri","oyun_id":"sekiro-shadows-die-twice","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/sekiro-shadows-die-twice","guncelleme_tarihi":"2026-10-08","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-2-remake--makine-ceviri","oyun_id":"silent-hill-2-remake","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/silent-hill-2","guncelleme_tarihi":"2026-05-18","son_kontrol_tarihi":"2026-11-17"},{"id":"silent-hill-f--makine-ceviri","oyun_id":"silent-hill-f","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/silent-hill-f","guncelleme_tarihi":"2026-01-28","son_kontrol_tarihi":"2026-11-17"},{"id":"split-fiction--makine-ceviri","oyun_id":"split-fiction","ekip_id":"makine-ceviri","ucret":"ucretsiz","yontem":"karisik","link":"https://makineceviri.org/oyunlar/split-fiction","guncelleme_tarihi":"2026-03-01","son_kontrol_tarihi":"2026-11-17"},{"id":"phantom-blade-zero--calypso-ceviri","oyun_id":"phantom-blade-zero","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V3","link":"https://www.calypsoceviri.com/turkce-yamalar/phantom-blade-zero-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"call-of-duty-modern-warfare-4--calypso-ceviri","oyun_id":"call-of-duty-modern-warfare-4","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V3","link":"https://www.calypsoceviri.com/turkce-yamalar/call-of-duty-modern-warfare-4-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"silent-hill-townfall--calypso-ceviri","oyun_id":"silent-hill-townfall","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V3","link":"https://www.calypsoceviri.com/turkce-yamalar/silent-hill-townfall-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"onimusha-way-of-the-sword--calypso-ceviri","oyun_id":"onimusha-way-of-the-sword","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V2","link":"https://www.calypsoceviri.com/turkce-yamalar/onimusha-way-of-the-sword-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"it-takes-two--calypso-ceviri","oyun_id":"it-takes-two","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"elle","yama_surumu":"V1","link":"https://www.calypsoceviri.com/turkce-yamalar/it-takes-two-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"assassins-creed-black-flag-resynced--calypso-ceviri","oyun_id":"assassins-creed-black-flag-resynced","ekip_id":"calypso-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V3","link":"https://www.calypsoceviri.com/turkce-yamalar/assassins-creed-black-flag-resynced-turkce-yama-indir","son_kontrol_tarihi":"2026-11-17","uyarilar":["Ücretsiz bilgisi sitenin genel beyanına dayanıyor; yama sayfasında ayrıca yazmıyor"]},{"id":"call-of-duty-black-ops-ii--patriots-ceviri","oyun_id":"call-of-duty-black-ops-ii","ekip_id":"patriots-ceviri","ucret":"ucretsiz","yontem":"makine","yama_surumu":"V2.0","link":"https://www.patriotsceviri.com.tr/ceviriler/call-of-duty-black-ops-2","son_kontrol_tarihi":"2026-11-17","uyarilar":["Sayfada Shopier ödeme seçeneği de görünüyor; ücret doğrulanmalı"]},{"id":"call-of-duty-black-ops-ii--tg-yama","oyun_id":"call-of-duty-black-ops-ii","ekip_id":"tg-yama","ucret":"ucretli","fiyat_notu":"129,99 TL (mağaza paketi)","yontem":"bilinmiyor","link":"https://tgyama.com/call-of-duty-black-ops-ii-turkce-yama/","son_kontrol_tarihi":"2026-11-17"}]};
+/* ---------- Taslak verileri (gerçek programda tarayıcı ve Steam'den gelir) ---------- */
+const YUKLU = ['hogwarts-legacy','silent-hill-2-remake','resident-evil-village','it-takes-two','mortal-kombat-1','marvels-spider-man-2','elden-ring','resident-evil-7-biohazard','phantom-blade-zero','hollow-knight'];
+// Taramada bulunan ama katalogda yaması olmayan oyunlar (taklit)
+const YAMASIZ = [{id:'x-cs2',ad:'Counter-Strike 2',steam_appid:730},{id:'x-bg3',ad:"Baldur's Gate 3",steam_appid:1086940},{id:'x-stardew',ad:'Stardew Valley',steam_appid:413150},{id:'x-hades',ad:'Hades',steam_appid:1145360},{id:'x-terraria',ad:'Terraria',steam_appid:105600},{id:'x-cp',ad:'Cyberpunk 2077',steam_appid:1091500}];
+// Oyunun son güncelleme tarihi (gerçekte: Steam appmanifest_<id>.acf → LastUpdated)
+const OYUN_GUNC = {'hogwarts-legacy':'2026-03-01','silent-hill-2-remake':'2026-07-15','resident-evil-village':'2026-05-20','it-takes-two':'2025-11-02','mortal-kombat-1':'2026-08-12','marvels-spider-man-2':'2026-06-30','elden-ring':'2026-04-10','phantom-blade-zero':'2026-10-20'};
+// Önceden hesaplanmış kapak renkleri (canvas CORS yüzünden okuyamazsa kullanılır)
+const PALET = {'hogwarts-legacy':['#D9A441','#2B4A7A'],'silent-hill-2-remake':['#A9BFA9','#2E3B33'],'resident-evil-village':['#CDB47A','#34402F'],'it-takes-two':['#F2C230','#B23A2A'],'mortal-kombat-1':['#4F8DF5','#9A7A26'],'marvels-spider-man-2':['#FF4458','#1F2E7A'],'elden-ring':['#E8B04A','#3A3322'],'resident-evil-7-biohazard':['#C99060','#3A261A'],'phantom-blade-zero':['#5FC6B8','#173535'],'hollow-knight':['#8FB8E0','#1A2738']};
+
+const OYUN = Object.fromEntries([...KATALOG.oyunlar,...YAMASIZ].map(o=>[o.id,o]));
+const EKIP = Object.fromEntries(KATALOG.ekipler.map(e=>[e.id,e]));
+const YAMALAR = id=>KATALOG.yamalar.filter(y=>y.oyun_id===id);
+const BUGUN = new Date(KATALOG.katalog_tarihi);
+const Q = new URLSearchParams(location.search);
+const RM = ()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('calm');
+const CDN=(a,f)=>`https://cdn.cloudflare.steamstatic.com/steam/apps/${a}/${f}`;
+const YONTEM={elle:'Elle çeviri',karisik:'Karışık',makine:'Makine çevirisi',bilinmiyor:'Bilinmiyor'};
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+const gun=d=>d?Math.round((BUGUN-new Date(d))/864e5):null;
+const tarih=d=>{if(!d)return '—';const t=new Date(d);return `${t.getDate()} ${AY[t.getMonth()]} ${t.getFullYear()}`};
+const once=d=>{const g=gun(d);if(g==null)return 'tarih yok';if(g<=0)return 'bugün';if(g<30)return g+' gün önce';if(g<365)return Math.round(g/30)+' ay önce';return Math.round(g/365)+' yıl önce'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ic={
+  check:'<svg viewBox="0 0 24 24" class="i"><path d="M20 6 9 17l-5-5"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" class="i"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" class="i"><path d="m15 18-6-6 6-6"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" class="i" style="width:14px;height:14px;margin-top:1px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" class="i" style="color:var(--ac)"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" class="i" style="color:var(--ac)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  star:'<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" class="i"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" class="i"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" class="i"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+  calm:'<svg viewBox="0 0 24 24" class="i"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>',
+};
+const yIc={elle:'✍',karisik:'⇄',makine:'⚙',bilinmiyor:'?'};
+const ucretB=u=>u==='ucretsiz'?`<span class="badge b-free">${ic.check}Ücretsiz</span>`:`<span class="badge b-paid">₺ Ücretli</span>`;
+const ozet=id=>{const l=YAMALAR(id);return{n:l.length,free:l.filter(y=>y.ucret==='ucretsiz').length,son:l.map(y=>y.guncelleme_tarihi).filter(Boolean).sort().pop()}};
+function img(o,file){return `<div class="fb" style="--h:${hue(o.id)}">${esc(o.ad)}</div><img class="img" loading="lazy" alt="" src="${CDN(o.steam_appid,file)}" onload="this.classList.add('ok');this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">`}
+
+/* ---------- 1) Dinamik tema ---------- */
+const temaCache={};
+function hexToHsl(h){let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let H=0,S=0,L=(mx+mn)/2;if(mx!==mn){const d=mx-mn;S=L>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,L]}
+const hsl=(h,s,l)=>`hsl(${h.toFixed(0)} ${(s*100).toFixed(0)}% ${(l*100).toFixed(0)}%)`;
+function renklerdenTema(a,b){ // okunabilirlik için vurgu rengini normalize et
+  const [h,s]=hexToHsl(a),[h2,s2]=hexToHsl(b);
+  const L=h>40&&h<190?.6:.66; // sarı-yeşil tonlar daha parlak algılanır
+  return {ac:hsl(h,Math.max(s,.6),L),g1:hsl(h,Math.min(Math.max(s,.5),.8),.22),g2:hsl(h2,Math.min(Math.max(s2,.4),.7),.16),ink:(h>40&&h<190)?'#0A0C10':'#fff'};
+}
+function canvasRenk(o){ // kapaktan baskın canlı renkleri çıkar (CORS izin verirse)
+  return new Promise(res=>{
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.drawImage(im,0,0,36,36);
+      const d=x.getImageData(0,0,36,36).data;const bins=Array.from({length:12},()=>({w:0,r:0,g:0,b:0}));
+      for(let i=0;i<d.length;i+=4){const hx='#'+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('');const[h,s,l]=hexToHsl(hx);if(l<.12||l>.92||s<.18)continue;const B=bins[Math.floor(h/30)%12],w=s*(1-Math.abs(l-.5));B.w+=w;B.r+=d[i]*w;B.g+=d[i+1]*w;B.b+=d[i+2]*w}
+      const top=bins.map((b,i)=>({...b,i})).filter(b=>b.w>0).sort((a,b)=>b.w-a.w);if(!top.length)return res(null);
+      const toHex=b=>'#'+[b.r,b.g,b.b].map(v=>Math.round(v/b.w).toString(16).padStart(2,'0')).join('');
+      const second=top.find(b=>Math.abs(b.i-top[0].i)>=2)||top[1]||top[0];res([toHex(top[0]),toHex(second)])}catch(e){res(null)}};
+    im.onerror=()=>res(null);im.src=CDN(o.steam_appid,'header.jpg');setTimeout(()=>res(null),2500);
+  });
+}
+async function tema(o){
+  const root=document.documentElement;
+  let t;
+  if(!o){t={ac:'#FF4757',g1:'#4a1220',g2:'#141d33',ink:'#fff'}} // varsayılan: lale kırmızısı
+  else if(temaCache[o.id])t=temaCache[o.id];
+  else{const c=(PALET[o.id])||await canvasRenk(o)||null; // önce hazır palet (hızlı), yoksa canvas, o da yoksa addan türet
+    t=c?renklerdenTema(c[0],c[1]):(()=>{const h=hue(o.id);return{ac:hsl(h,.7,.64),g1:hsl(h,.55,.2),g2:hsl((h+40)%360,.45,.14),ink:'#fff'}})();temaCache[o.id]=t}
+  root.style.setProperty('--ac',t.ac);root.style.setProperty('--g1',t.g1);root.style.setProperty('--g2',t.g2);root.style.setProperty('--ac-ink',t.ink);
+}
+
+/* ---------- 4) Kapak duvarı kartı ---------- */
+function kapak(o,extra=''){
+  const s=ozet(o.id),yamali=s.n>0;
+  return `<a class="tilt ${yamali?'':'nopatch'} ${extra}" href="${yamali?'#/oyun/'+o.id:'javascript:void 0'}" data-id="${o.id}" aria-label="${esc(o.ad)}">
+    <div class="c3d">
+      ${yamali?`<span class="trtab num">TR <b>${s.n}</b> yama</span>`:''}
+      <div class="art">${img(o,'library_600x900.jpg')}</div>
+      <div class="glare"></div><div class="shine"></div>
+      <div class="info"><div class="name">${esc(o.ad)}</div>
+        <div class="stat num">${yamali?`<span>${s.n} yama</span><span>·</span>${s.free?`<span class="pip"></span>${s.free} ücretsiz`:'hepsi ücretli'}`:'Türkçe yama bulunamadı'}</div></div>
+    </div></a>`;
+}
+// Tilt + ışık efekti (hareketi azalt açıksa çalışmaz)
+let tiltRaf;
+document.addEventListener('pointermove',e=>{
+  const t=e.target.closest?.('.tilt');if(!t||RM())return;
+  cancelAnimationFrame(tiltRaf);tiltRaf=requestAnimationFrame(()=>{
+    const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    t.classList.add('hot');t.querySelector('.c3d').style.transform=`rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*18}deg) scale(1.04)`;
+    t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%');
+  });
+});
+document.addEventListener('pointerout',e=>{const t=e.target.closest?.('.tilt');if(t&&!t.contains(e.relatedTarget)){t.classList.remove('hot');t.querySelector('.c3d').style.transform=''}});
+// Kapağın üstüne gelince arka plan ışıması o oyunun rengine kayar
+let hovT;document.addEventListener('pointerover',e=>{const t=e.target.closest?.('.tilt[data-id]');if(!t)return;clearTimeout(hovT);hovT=setTimeout(()=>{if(OYUN[t.dataset.id]&&ozet(t.dataset.id).n)tema(OYUN[t.dataset.id])},160)});
+
+/* FLIP: konum değişimini yumuşak kaydır */
+function flip(container,mutate){
+  const els=[...container.children],first=new Map(els.map(el=>[el,el.getBoundingClientRect()]));
+  mutate();if(RM())return;
+  [...container.children].forEach(el=>{const a=first.get(el);if(!a)return;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+    if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})});
+}
+
+/* ---------- Ekran 1: Oyunlarım (kapak duvarı + 2) tarama şovu) ---------- */
+let taramaYapildi=Q.get('tarama')==='0';
+try{if(sessionStorage.getItem('tarandi'))taramaYapildi=true}catch{}
+function home(){
+  tema(null);
+  return `<div class="view">
+    <section class="head"><div>
+      <div class="h-eyebrow" id="hEy">Kütüphanen</div>
+      <h1 class="h-title">Oyunlarım</h1>
+      <div class="h-line num" id="hLine"></div>
+      <div id="scanUi"></div>
+    </div>
+    <div class="legend"><span style="--c:var(--ac)"><i></i>Arkadaki sekme: Türkçe yama sayısı</span></div></section>
+    <div class="wall" id="wall"></div><div id="hiddenRow"></div></div>`;
+}
+const sonucCumle=(n,y)=>`<b class="num" data-n="${n}">${n}</b> oyun bulundu · <b class="ac num" data-n="${y}">${y}</b>'${ek(y)} Türkçe yama var`;
+function ek(n){const s=n%10,t=n%100;if(n===0)return 'ında';if(t>=10&&t<20&&s===0)return 'unda'; // basit Türkçe ünlü uyumu (taslak)
+  return ({0:'ında',1:'inde',2:'sinde',3:'ünde',4:'ünde',5:'inde',6:'sında',7:'sinde',8:'inde',9:'unda'})[s];}
+function sayac(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(RM()){el.textContent=to;return}let t0=null;
+  const step=t=>{if(t0==null)t0=t;const k=Math.max(0,Math.min(1,(t-t0)/380));el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function duvarSon(){
+  const wall=document.getElementById('wall');const list=YUKLU.map(id=>OYUN[id]);
+  wall.innerHTML=list.map(o=>kapak(o)).join('');
+  document.getElementById('hLine').innerHTML=sonucCumle(YUKLU.length+YAMASIZ.length,YUKLU.length);
+  document.getElementById('hiddenRow').innerHTML=yamasizSatir();
+  if(Q.get('vitrin')){const c=wall.children[1];c.classList.add('demo');c.querySelector('.c3d').style.transform='rotateX(6deg) rotateY(-12deg) scale(1.04)';c.style.setProperty('--mx','25%');c.style.setProperty('--my','20%');tema(OYUN[c.dataset.id])}
+}
+const yamasizSatir=()=>`<div class="hidden-row"><div class="minis">${YAMASIZ.map(o=>`<span>${img(o,'library_600x900.jpg')}</span>`).join('')}</div><span><b style="color:var(--text)">${YAMASIZ.length} oyunun</b> henüz Türkçe yaması yok. Katalog güncellenince haber veririz.</span><div class="spacer"></div><button class="btn btn-ghost" style="height:34px">Göster</button></div>`;
+async function taramaSovu(){
+  const stopAt=Q.get('tarama')==='an'?9:Infinity;
+  const wall=document.getElementById('wall'),line=document.getElementById('hLine'),ui=document.getElementById('scanUi');
+  document.getElementById('hiddenRow').innerHTML='';
+  document.getElementById('hEy').innerHTML='<span class="pulse"></span>Taranıyor';
+  ui.innerHTML=`<div class="progress"><i id="prog"></i></div><div class="scan-src"><span class="badge b-n">Steam</span><span class="badge b-n">Epic Games</span><span class="badge b-n">C:\\Oyunlar</span></div>`;
+  line.innerHTML=`<b class="num" id="cA">0</b> oyun bulundu · <b class="ac num" id="cB">0</b> tanesinde Türkçe yama var`;
+  wall.innerHTML='';
+  // bulunma sırası: yamalı ve yamasız karışık
+  const sira=[];YUKLU.forEach((id,i)=>{sira.push(OYUN[id]);if(YAMASIZ[i])sira.push(YAMASIZ[i])});
+  let a=0,b=0;const gap=RM()?0:260;
+  for(const o of sira){
+    if(a>=stopAt)return;
+    const yamali=ozet(o.id).n>0;
+    wall.insertAdjacentHTML('beforeend',kapak(o,'fly'));const el=wall.lastElementChild;
+    el.style.setProperty('--fx',((a%3)-1)*40+'px');el.style.setProperty('--fr',((a%2)?7:-7)+'deg');
+    a++;sayac(document.getElementById('cA'),a);
+    document.getElementById('prog').parentElement.style.setProperty('--p',a/sira.length);
+    if(yamali){b++;setTimeout(()=>el.classList.add('lit'),RM()?0:380);sayac(document.getElementById('cB'),b)}
+    await sleep(gap);
+  }
+  await sleep(RM()?0:900);
+  document.getElementById('hEy').textContent='Tarama bitti';
+  line.innerHTML=sonucCumle(a,b);ui.innerHTML='';
+  // yaması olmayanlar duvardan çekilir, kalanlar FLIP ile yerine kayar
+  const yamasizEl=[...wall.children].filter(el=>el.classList.contains('nopatch'));
+  yamasizEl.forEach(el=>el.classList.add('out'));await sleep(RM()?0:360);
+  wall.querySelectorAll('.fly,.lit').forEach(el=>el.classList.remove('fly','lit'));
+  flip(wall,()=>yamasizEl.forEach(el=>el.remove()));
+  document.getElementById('hiddenRow').innerHTML=yamasizSatir();
+  taramaYapildi=true;try{sessionStorage.setItem('tarandi','1')}catch{}
+}
+
+/* ---------- Ekran 2: Oyun detayı ---------- */
+function uyum(y,oid){const g=OYUN_GUNC[oid]||'2026-09-03';if(!y.guncelleme_tarihi)return 'bilinmiyor';const d=(new Date(y.guncelleme_tarihi)-new Date(g))/864e5;return d>=0?'uyumlu':d>=-60?'belki':'eski'}
+const UYUM={uyumlu:['Uyumlu','var(--free)','b-free'],belki:['Belki uyumlu','var(--paid)','b-paid'],eski:['Eski','var(--old)','b-old'],bilinmiyor:['Tarih yok','var(--text-3)','b-n']};
+const KRIT={ucretsiz:{ad:'Ücretsiz',f:(y)=>y.ucret==='ucretsiz'},elle:{ad:'Elle çeviri',f:y=>y.yontem==='elle'},guncel:{ad:'Güncel',f:y=>{const g=gun(y.guncelleme_tarihi);return g!=null&&g<=90}},uyumlu:{ad:'Sürüm uyumlu',f:(y,o)=>uyum(y,o)==='uyumlu'}};
+let SECIM=new Set((Q.get('p')||'ucretsiz,guncel').split(',').filter(k=>KRIT[k]));
+let AKTIF=null;
+
+function zamanCizgisi(o,list){
+  const og=OYUN_GUNC[o.id]||'2026-09-03';
+  const gs=[gun(og),...list.map(y=>gun(y.guncelleme_tarihi)).filter(g=>g!=null)];const max=Math.max(...gs,60)*1.08;
+  // logaritmik ölçek: yakın tarihler daha geniş yer kaplar (çoğu yama son aylarda)
+  const X=g=>(1-Math.log1p(g)/Math.log1p(max))*96+2;
+  const ticks=[[0,'Bugün'],[30,'1 ay'],[90,'3 ay'],[180,'6 ay'],[365,'1 yıl'],[730,'2 yıl'],[1095,'3 yıl']].filter(t=>t[0]<=max);
+  const pts=list.map(y=>({y,g:gun(y.guncelleme_tarihi)})).filter(p=>p.g!=null).sort((a,b)=>X(a.g)-X(b.g));
+  const lanes=[];pts.forEach(p=>{p.x=X(p.g);let l=lanes.findIndex(v=>p.x-v>13);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=p.x;p.l=l});
+  const yok=list.filter(y=>!y.guncelleme_tarihi);
+  return `<div class="panel">
+    <div class="p-head"><div><div class="p-title">${ic.clock}Uyumluluk zaman çizgisi</div><div class="p-sub">Oyun ${tarih(og)} tarihinde güncellendi. Bu tarihten sonra güncellenen yamalar büyük olasılıkla uyumludur.</div></div>
+      <div class="legend">${['uyumlu','belki','eski'].map(k=>`<span style="--c:${UYUM[k][1]}"><i></i>${UYUM[k][0]}</span>`).join('')}</div></div>
+    <div class="tl" style="height:${118+lanes.length*34}px">
+      <div class="tl-axis"></div>
+      <div class="tl-zone" style="left:${X(gun(og))}%;right:${100-X(0)}%"></div>
+      ${ticks.map(t=>`<span class="tl-tick" style="left:${X(t[0])}%">${t[1]}</span>`).join('')}
+      <div class="tl-game" style="left:${X(gun(og))}%"><span>Oyun güncellemesi · ${tarih(og)}</span><i></i></div>
+      ${pts.map((p,i)=>{const u=UYUM[uyum(p.y,o.id)];const e=EKIP[p.y.ekip_id];return `<div class="tl-pt" data-y="${p.y.id}" style="--i:${i};--c:${u[1]};left:${p.x}%;top:57px">
+        <span class="dot"></span><span class="stem" style="height:${26+p.l*34}px"></span><span class="lbl">${esc(e.ad.replace(/ (Çeviri|Türkçe Yama|Yama)$/,''))}<small>${tarih(p.y.guncelleme_tarihi)}</small></span></div>`}).join('')}
+    </div>
+    ${yok.length?`<div class="hint">${ic.warn}Tarihi bilinmeyen: ${yok.map(y=>esc(EKIP[y.ekip_id].ad)).join(', ')}</div>`:''}
+  </div>`;
+}
+function pusulaKart(y,o){
+  const e=EKIP[y.ekip_id],u=UYUM[uyum(y,o.id)],sec=[...SECIM];const tut=sec.filter(k=>KRIT[k].f(y,o.id));
+  const isaret=k=>!SECIM.size||KRIT[k].f(y,o.id)?'':'fact-miss';
+  return `<article class="pcard" data-y="${y.id}">
+    <span class="firstlbl">${ic.star}Senin önceliklerine göre ilk sırada</span>
+    <span class="rank num"></span>
+    <div class="team"><span class="avatar" style="--h:${hue(e.id)}">${esc(e.ad.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><div><div class="tname">${esc(e.ad)}</div><div class="tsite">${esc(new URL(e.site).hostname.replace('www.',''))}</div></div></div>
+    <div class="meter">${sec.length?`<div class="bar">${sec.map(k=>`<i class="${KRIT[k].f(y,o.id)?'y':''}" title="${KRIT[k].ad}"></i>`).join('')}</div><div class="txt"><b class="num">${tut.length}/${sec.length}</b> önceliğine uyuyor${tut.length?': '+tut.map(k=>KRIT[k].ad.toLowerCase()).join(', '):''}</div>`:'<div class="txt">Öncelik seçilmedi</div>'}</div>
+    <dl class="facts">
+      <dt>Ücret</dt><dd class="${SECIM.has('ucretsiz')?isaret('ucretsiz'):''}">${ucretB(y.ucret)}</dd>
+      <dt>Yöntem</dt><dd class="${SECIM.has('elle')?isaret('elle'):''}"><span class="badge b-n">${yIc[y.yontem]||'?'} ${YONTEM[y.yontem]||y.yontem}</span></dd>
+      <dt>Tarih</dt><dd class="num ${SECIM.has('guncel')?isaret('guncel'):''}">${tarih(y.guncelleme_tarihi)} <span style="color:var(--text-3);font-size:12px">${once(y.guncelleme_tarihi)}</span></dd>
+      <dt>Sürüm</dt><dd class="${SECIM.has('uyumlu')?isaret('uyumlu'):''}"><span class="badge ${u[2]}">${u[0]}</span>${y.yama_surumu?`<span class="num" style="font-size:12px;color:var(--text-2)">v${esc(String(y.yama_surumu).replace(/^v/i,''))}</span>`:''}</dd>
+    </dl>
+    <div class="pnote">${y.uyarilar?.length?`<span class="warn">${ic.warn}${esc(y.uyarilar[0])}</span>`:esc(y.fiyat_notu||'')}</div>
+    <a class="btn btn-ghost" href="${esc(y.link)}" target="_blank" rel="noopener">Ekibin sayfasına git ${ic.ext}</a>
+  </article>`;
+}
+function sirala(list,o){
+  const p=y=>[...SECIM].reduce((s,k)=>s+(KRIT[k].f(y,o.id)?1:0),0);
+  const tum=y=>Object.keys(KRIT).reduce((s,k)=>s+(KRIT[k].f(y,o.id)?1:0),0);
+  return [...list].sort((a,b)=>p(b)-p(a)||tum(b)-tum(a)||(new Date(b.guncelleme_tarihi||0)-new Date(a.guncelleme_tarihi||0)));
+}
+function pusulaGuncelle(o){
+  const board=document.getElementById('pboard');if(!board)return;
+  const list=YAMALAR(o.id);const sorted=sirala(list,o);
+  // kart içeriklerini yenile, sonra FLIP ile yeni sıraya kaydır
+  const byId=new Map([...board.children].map(el=>[el.dataset.y,el]));
+  sorted.forEach(y=>{const old=byId.get(y.id);const tmp=document.createElement('div');tmp.innerHTML=pusulaKart(y,o).trim();old.innerHTML=tmp.firstElementChild.innerHTML});
+  flip(board,()=>sorted.forEach(y=>board.appendChild(byId.get(y.id))));
+  [...board.children].forEach((el,i)=>{el.classList.toggle('first',i===0&&SECIM.size>0);el.querySelector('.rank').textContent=String(i+1).padStart(2,'0')});
+  document.querySelectorAll('#pchips .chip').forEach(c=>c.setAttribute('aria-pressed',SECIM.has(c.dataset.k)));
+}
+function detail(id){
+  const o=OYUN[id];if(!o||!ozet(id).n)return home();
+  AKTIF=o;tema(o);
+  const list=YAMALAR(id),s=ozet(id),sorted=sirala(list,o);
+  return `<div class="view">
+    <section class="dhero"><div class="bg">${img(o,'library_hero.jpg')}</div>
+      <a class="back" href="#/">${ic.back}Oyunlarım</a>
+      <div class="dh-in"><div class="dh-cover">${img(o,'library_600x900.jpg')}</div>
+        <div><div class="h-eyebrow">${YUKLU.includes(id)?'Bilgisayarında yüklü':'Katalogda'} · Resmî Türkçe ${o.resmi_turkce?'var':'yok'}</div>
+          <div style="margin-top:12px;min-height:50px"><img class="dh-logo" alt="${esc(o.ad)}" src="${CDN(o.steam_appid,'logo.png')}" onerror="this.replaceWith(Object.assign(document.createElement('h1'),{className:'dh-title',textContent:${JSON.stringify(o.ad)}}))"></div>
+          <div class="dh-meta num"><span class="badge b-glass">${s.n} ekip yaması</span><span class="badge b-glass">${s.free} ücretsiz</span><span class="badge b-glass">Son yama ${tarih(s.son)}</span></div></div></div>
+    </section>
+    ${zamanCizgisi(o,list)}
+    <div class="panel">
+      <div class="p-head"><div><div class="p-title">${ic.compass}Yama Pusulası</div><div class="p-sub">Senin için neyin önemli olduğunu seç; kartlar buna göre sıralanır.</div></div>
+        <div class="chips" id="pchips"><span class="lab">Önceliklerim</span>${Object.entries(KRIT).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${SECIM.has(k)}"><span class="ck">${ic.check}</span>${v.ad}</button>`).join('')}</div></div>
+      <div class="pboard" id="pboard">${sorted.map((y,i)=>pusulaKart(y,o).replace('class="pcard"',`class="pcard ${i===0&&SECIM.size?'first':''}" style="animation:viewIn .4s var(--ease) both;animation-delay:${i*70}ms"`).replace('<span class="rank num"></span>',`<span class="rank num">${String(i+1).padStart(2,'0')}</span>`)).join('')}</div>
+      <div class="hint">Program hiçbir ekibi önermez ya da kötülemez; sıra yalnızca senin seçtiğin önceliklere göre oluşur. Bilgiler ${tarih(KATALOG.katalog_tarihi)} tarihli katalogdan.</div>
+    </div></div>`;
+}
+
+/* ---------- Ekran 3: Tüm oyunlar ---------- */
+const F={yuklu:false,free:false,yontem:null,ekip:null,sort:'ad'};
+function allGames(){
+  tema(null);
+  const chip=(k,v,l)=>`<button class="chip fchip" data-k="${k}" data-v="${v}" aria-pressed="${k==='yuklu'||k==='free'?F[k]:F[k]===v}">${l}</button>`;
+  return `<div class="view"><section class="head"><div><div class="h-eyebrow">Katalog · ${tarih(KATALOG.katalog_tarihi)}</div><h1 class="h-title">Tüm Oyunlar</h1></div></section>
+    <div class="filters">${chip('yuklu',1,'Yüklü olanlar')}${chip('free',1,'Ücretsiz yaması var')}<span class="sep"></span>
+    ${['elle','karisik','makine'].map(k=>chip('yontem',k,YONTEM[k])).join('')}<span class="sep"></span>
+    ${KATALOG.ekipler.map(e=>chip('ekip',e.id,esc(e.ad.replace(/ (Çeviri|Türkçe Yama|Yama)$/,'')))).join('')}</div>
+    <div class="wrap" id="allBody">${allBody()}</div></div>`;
+}
+function allBody(){
+  const l=KATALOG.oyunlar.filter(o=>{const y=YAMALAR(o.id);
+    return !(F.yuklu&&!YUKLU.includes(o.id))&&!(F.free&&!y.some(x=>x.ucret==='ucretsiz'))&&!(F.yontem&&!y.some(x=>x.yontem===F.yontem))&&!(F.ekip&&!y.some(x=>x.ekip_id===F.ekip))}).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  return `<div class="result num">${l.length} oyun</div><div class="wall small">${l.map(o=>kapak(o)).join('')}</div>`;
+}
+
+/* ---------- 6) Komut paleti ---------- */
+let palItems=[],palIdx=0;
+const KOMUT=[{t:'Oyunlarım',s:'Ana sayfa',ic:ic.home,act:()=>location.hash='#/'},{t:'Tüm Oyunlar',s:'Katalog ve filtreler',ic:ic.grid,act:()=>location.hash='#/tum'},
+  {t:'Yeniden tara',s:'Bilgisayardaki oyunları bul',ic:ic.scan,act:()=>{location.hash='#/';taramaYapildi=false;setTimeout(route,0)}},
+  {t:'Hareketi azalt',s:'Animasyonları aç / kapat',ic:ic.calm,act:()=>document.documentElement.classList.toggle('calm')}];
+function vurgula(s,q){if(!q)return esc(s);const i=s.toLocaleLowerCase('tr').indexOf(q.toLocaleLowerCase('tr'));return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
+function palRender(){
+  const q=document.getElementById('palQ').value.trim();const ql=q.toLocaleLowerCase('tr');
+  const oyunlar=KATALOG.oyunlar.filter(o=>!q||o.ad.toLocaleLowerCase('tr').includes(ql)).sort((a,b)=>(YUKLU.includes(b.id)-YUKLU.includes(a.id))).slice(0,6);
+  const komut=KOMUT.filter(k=>!q||k.t.toLocaleLowerCase('tr').includes(ql));
+  palItems=[...oyunlar.map(o=>({o,act:()=>location.hash='#/oyun/'+o.id})),...komut];palIdx=Math.min(palIdx,Math.max(0,palItems.length-1));
+  let i=0;const it=x=>{const sel=i++===palIdx;if(x.o){const s=ozet(x.o.id);return `<div class="pal-it" role="option" aria-selected="${sel}" data-i="${i-1}"><span class="pal-th">${img(x.o,'header.jpg')}</span><div><div class="t">${vurgula(x.o.ad,q)}</div><div class="s num">${s.n} yama · ${s.free} ücretsiz${YUKLU.includes(x.o.id)?' · Yüklü':''}</div></div><span class="go">Aç ↵</span></div>`}
+    return `<div class="pal-it" role="option" aria-selected="${sel}" data-i="${i-1}"><span class="pal-ic">${x.ic}</span><div><div class="t">${vurgula(x.t,q)}</div><div class="s">${x.s}</div></div><span class="go">Çalıştır ↵</span></div>`};
+  document.getElementById('palList').innerHTML=(oyunlar.length?`<div class="pal-grp">Oyunlar</div>${oyunlar.map(o=>it({o})).join('')}`:'')+(komut.length?`<div class="pal-grp">Komutlar</div>${komut.map(it).join('')}`:'')+(!palItems.length?'<div class="pal-grp">Sonuç yok</div>':'');
+}
+function palAc(q=''){document.body.classList.add('pal-open');const i=document.getElementById('palQ');i.value=q;palIdx=0;palRender();setTimeout(()=>i.focus(),30)}
+function palKapat(){document.body.classList.remove('pal-open')}
+document.getElementById('palQ').addEventListener('input',()=>{palIdx=0;palRender()});
+document.getElementById('palQ').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();palIdx=(palIdx+1)%palItems.length;palRender()}
+  if(e.key==='ArrowUp'){e.preventDefault();palIdx=(palIdx-1+palItems.length)%palItems.length;palRender()}
+  if(e.key==='Enter'&&palItems[palIdx]){palItems[palIdx].act();palKapat()}});
+document.getElementById('palList').addEventListener('click',e=>{const r=e.target.closest('.pal-it');if(r){palItems[+r.dataset.i].act();palKapat()}});
+document.getElementById('palScrim').addEventListener('click',e=>{if(e.target.id==='palScrim')palKapat()});
+document.getElementById('cmdkBtn').onclick=()=>palAc();
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();palAc()}if(e.key==='Escape')palKapat()});
+
+/* ---------- Yönlendirme ve olaylar ---------- */
+const app=document.getElementById('app');
+function route(){
+  const h=location.hash||'#/';let tab='home';
+  if(h.startsWith('#/oyun/'))app.innerHTML=detail(decodeURIComponent(h.slice(7)));
+  else if(h.startsWith('#/tum')){app.innerHTML=allGames();tab='all'}
+  else{app.innerHTML=home();taramaYapildi?duvarSon():taramaSovu()}
+  if(!h.startsWith('#/oyun/'))AKTIF=null;
+  document.querySelectorAll('.seg a').forEach(a=>a.dataset.tab===tab&&!h.startsWith('#/oyun')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const pc=e.target.closest('#pchips .chip');
+  if(pc&&AKTIF){const k=pc.dataset.k;SECIM.has(k)?SECIM.delete(k):SECIM.add(k);pusulaGuncelle(AKTIF);return}
+  const fc=e.target.closest('.fchip');
+  if(fc){const k=fc.dataset.k,v=fc.dataset.v;if(k==='yuklu'||k==='free')F[k]=!F[k];else F[k]=F[k]===v?null:v;
+    document.querySelectorAll(`.fchip[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',(k==='yuklu'||k==='free')?F[k]:F[k]===x.dataset.v));document.getElementById('allBody').innerHTML=allBody()}
+});
+// zaman çizgisindeki noktanın üstüne gelince ilgili pusula kartı vurgulanır
+document.addEventListener('pointerover',e=>{const p=e.target.closest?.('.tl-pt');document.querySelectorAll('.pcard').forEach(c=>c.style.borderColor=p&&c.dataset.y===p.dataset.y?'var(--ac)':'')});
+document.getElementById('scanBtn').onclick=()=>{taramaYapildi=false;location.hash==='#/'||location.hash===''?route():location.hash='#/'};
+route();
+if(Q.get('palet')!==null)palAc(Q.get('palet'));
+</script>
+</body>
+</html>
