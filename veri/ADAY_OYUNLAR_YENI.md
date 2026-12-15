@@ -30,12 +30,20 @@ Amaç: `veri/ADAY_OYUNLAR.md` (41 aday) ve katalogdaki 76 oyunda OLMAYAN, popül
 | Apex Legends | Resmî TR yok (doğrulandı) AMA güvenilir/güncel bir fan yaması bulunamadı; forumlar "yok" diyor. Eklenmedi. |
 | Baldur's Gate 3, Stardew Valley, Witcher 3 | Daha önce elendi: hepsinde resmî Türkçe var. |
 
-## Doğrulanmamış kaldı (aramaya değer, bu turda bakılmadı)
-- **Dead by Daylight** — resmî TR durumu belirsiz; Steam sayfasından kontrol edilmeli.
-- **Warframe** — aynı şekilde belirsiz.
-- **Rust** — aynı şekilde belirsiz.
-- **PUBG: Battlegrounds** — aynı şekilde belirsiz.
-- **Marvel Rivals** — aynı şekilde belirsiz.
+## 15 Aralık 2026'da doğrulandı — 5 oyunun TAMAMI resmî Türkçeli → ELENENLER
+Steam mağaza sayfalarındaki dil tablolarından kontrol edildi (15 Aralık 2026):
+
+| Oyun | Steam appid | Resmî Türkçe durumu |
+|---|---|---|
+| Dead by Daylight | 381210 | VAR — arayüz + altyazı |
+| Warframe | 230410 | VAR — arayüz + altyazı |
+| Rust | 252490 | VAR — arayüz + seslendirme (dublaj) |
+| PUBG: Battlegrounds | 578080 | VAR — yalnızca arayüz (ses/altyazı yok) |
+| Marvel Rivals | 2767030 | VAR — arayüz + altyazı |
+
+Hepsi resmî Türkçe desteklediği için kataloga eklenmedi (katalog kuralı: `resmi_turkce: false` olan, yani fan yaması gereken oyunlar). **Böylece "doğrulanmamış" listesi tükendi**; yeni aday gelmedikçe bu dosya kapandı.
+
+> Not: PUBG'de yalnızca arayüz çevrilidir (oyun içi altyazı/ses İngilizce); istenirse ileride fan yaması çıkarsa gündeme alınabilir.
 
 ## Kaynaklar
 - PCGamingWiki "List of Turkish fan translations": https://www.pcgamingwiki.com/wiki/List_of_Turkish_fan_translations (en kapsamlı yama listesi)

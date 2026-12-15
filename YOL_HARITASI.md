@@ -37,12 +37,12 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 ## 3) SIRADAKİ İŞLER (öncelik sırasıyla)
 
 ### A. Kısa vade — bu hafta
-- [ ] **Detay sayfalarını gözden geçir** ("detaylara sonra bakarız" demiştik): `uygulama/src/bilesenler/Detay.tsx` — yama kartları, kurulum durumu, uyarılar doğru mu görünüyor?
-- [ ] **Katalog güncelleme akışını test et**: program açılınca katalog internetten yenileniyor mu? (PLAN_V1 maddesi; durum teyit edilecek)
-- [ ] Yeni oyun adayı taraması: `veri/ADAY_OYUNLAR_YENI.md`'deki "doğrulanmamış" listesi (Dead by Daylight, Warframe, Rust, PUBG, Marvel Rivals)
+- [x] **Detay sayfalarını gözden geçir** — 15 Ara: hero + uyumluluk zaman çizgisi + Yama Pusulası + kurulum kartları sağlam; tek eksik "Yama eksik/yanlış mı? Bildirin" düğmesiydi → eklendi (GitHub Issues bağlantısı).
+- [x] **Katalog güncelleme akışı** — 15 Ara: `VARSAYILAN_ADRES` gerçek raw URL'e bağlandı (`raw.githubusercontent.com/upgrade11/turkce-yama-rehberi/main/katalog/katalog.json`, repo public yapıldı); `cargo test --lib katalog` 18/18 geçti.
+- [x] Yeni oyun adayı taraması — 15 Ara: **5 oyunun tamamında resmî Türkçe VAR** (Dead by Daylight, Warframe, Rust, PUBG, Marvel Rivals; Steam sayfalarından doğrulandı) → kataloga eklenmediler, `veri/ADAY_OYUNLAR_YENI.md`'de "elenenler"e taşındı. Aday listesi tükendi.
 
 ### B. Orta vade — 1. sürüm yayın
-- [ ] Hata bildirme formu ("bu yama çalışmadı" linki, hesapsız)
+- [x] Hata bildirme formu — 15 Ara: `uygulama/src/mantik/bildirim.ts` → GitHub Issues "new issue" bağlantısı (başlık/gövde önceden dolu); Detay sayfası footer'ındaki düğme bunu açıyor.
 - [ ] Programın yeni sürümü çıkınca uyarı (güncelleyici)
 - [ ] exe türü yamalar: en azından "ekibin kurulumunu aç" butonu
 - [ ] Yayına hazırlık: GitHub Releases + basit bir güncelleme kanalı
