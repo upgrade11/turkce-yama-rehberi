@@ -43,9 +43,9 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 ### B. Orta vade — 1. sürüm yayın
 - [x] Hata bildirme formu — 15 Ara: `uygulama/src/mantik/bildirim.ts` → GitHub Issues "new issue" bağlantısı (başlık/gövde önceden dolu); Detay sayfası footer'ındaki düğme bunu açıyor.
-- [ ] Programın yeni sürümü çıkınca uyarı (güncelleyici)
+- [x] Programın yeni sürümü çıkınca uyarı — 15 Ara: `surum.rs` varsayılan adreslerle bağlandı (`raw.githubusercontent.com/.../main/surum.txt` + `releases/latest`); ortam değişkeniyle geçersiz kılınabilir. cargo test 164/164.
 - [ ] exe türü yamalar: en azından "ekibin kurulumunu aç" butonu
-- [ ] Yayına hazırlık: GitHub Releases + basit bir güncelleme kanalı
+- [x] Yayına hazırlık — 15 Ara: **GitHub Releases v0.3.0 yayınlandı** (https://github.com/upgrade11/turkce-yama-rehberi/releases/tag/v0.3.0), kurulum paketi asset olarak yüklendi.
 
 ### C. Uzun vade — 2. sürüm
 - [ ] Epic / GOG oyun tarama
@@ -71,3 +71,5 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - GTA V Online: yamalı oyunla Online'a girmek ban riski tartışmalı — uyarı kartlarda.
 - Hangar Premium yamalarında fiyat sayfada yok → "fiyat_notu" alanına yazılıyor.
 - Discord şeması `discord.gg/...` kalıbını kabul eder; özel alanlar (ör. discord.elderscrolls.com.tr) "not"a yazılır.
+- **Yeni sürüm yayınlama iş akışı** (0.4.0+ için): 1) `Cargo.toml` + `tauri.conf.json` sürümünü yükselt, 2) kökteki `surum.txt`'yi yeni sürümle güncelle, 3) `uygulama` içinde `npm run tauri build`, 4) GitHub'da `v0.x.0` release oluştur + setup.exe'i asset olarak yükle. **Not:** GitHub API asset adlarındaki boşluk/Türkçe karakteri noktaya çeviriyor; ASCII ad (`Turkce_Yama_Rehberi_...`) ver, Türkçe olanı `label` alanına yaz (release sayfasında label görünür).
+- Sürüm kontrolü yalnızca bilgi verir: `surum.txt`'deki numara kurulu sürümden büyükse "Yeni sürüm var" yazısı çıkar; indirme bağlantısı `releases/latest`'e gider.
