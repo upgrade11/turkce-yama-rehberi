@@ -4,6 +4,7 @@ import { useFlip } from "../hooklar/hareket";
 import { bas2, bugunNo, gunOnce, kisaEkipAdi, onceYaz, renkTonu, tarihYaz } from "../mantik/metin";
 import { steamGorsel } from "../mantik/gorsel";
 import { baskaKurulu, kayitli, kurulabilirMi } from "../mantik/kurulum";
+import { bildirimBaglantisi } from "../mantik/bildirim";
 import { KartKurulumu, KartsizPanel, type KurulumDenetimi } from "./Kurulum";
 import {
   OLCUTLAR, UYUM_YAZI, VARSAYILAN_SECIM, olcutTutar, pusulaSirala, uyum, zamanCizgisiHesapla,
@@ -150,7 +151,6 @@ interface Props {
 export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kartsiz }: Props) {
   const [secim, setSecim] = useState<Olcut[]>(VARSAYILAN_SECIM);
   const [vurgulu, setVurgulu] = useState<string | null>(null);
-  const [bildirim, setBildirim] = useState(false);
   const pano = useRef<HTMLDivElement>(null);
   useFlip(pano);
   const { oyun, kartlar } = e;
@@ -240,8 +240,12 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
       )}
 
       <footer className="detay-alt">
-        <button className="link" onClick={() => setBildirim(true)}>Yama eksik/yanlış mı? Bildirin</button>
-        {bildirim && <span>Bildirim formu yakında eklenecek.</span>}
+        <button
+          className="link"
+          onClick={() => linkAc(bildirimBaglantisi(oyun.ad, kartlar.map((k) => k.ekip.ad)))}
+        >
+          Yama eksik/yanlış mı? Bildirin
+        </button>
         {oyun.magaza === "elle" && <button className="link" onClick={cikar} disabled={kurulum.aktif?.oyun_kimlik === oyun.kimlik}>Listeden çıkar</button>}
       </footer>
     </div>

@@ -11,9 +11,9 @@ use std::path::Path;
 /// Programla gelen kopya.
 pub const GOMULU: &str = include_str!(concat!(env!("OUT_DIR"), "/katalog_gomulu.json"));
 
-/// Depo açılınca burası gerçek adresle değişir. Geçersiz kılmak için ortam değişkeni.
+/// Gerçek depo adresi (15 Aralık 2026'da bağlandı). Geçersiz kılmak için ortam değişkeni.
 pub const VARSAYILAN_ADRES: &str =
-    "https://raw.githubusercontent.com/DEPO-ADI/turkce-yama/main/katalog.json";
+    "https://raw.githubusercontent.com/upgrade11/turkce-yama-rehberi/main/katalog/katalog.json";
 pub const ADRES_AYARI: &str = "TURKCE_YAMA_KATALOG_URL";
 
 pub fn katalog_adresi() -> String {
@@ -128,6 +128,8 @@ mod testler {
     }
 
     const ADRES: &str = "https://ornek.test/katalog.json";
+    /// Eski yer tutucu adres; `adres_ayarli` bunu reddetmeli.
+    const YER_TUTUCU: &str = "https://raw.githubusercontent.com/DEPO-ADI/turkce-yama/main/katalog.json";
     const A: &str = r#"{"sema_surumu":1,"katalog_tarihi":"2026-11-16","oyunlar":[],"ekipler":[],"yamalar":[]}"#;
     const B: &str = r#"{"sema_surumu":1,"katalog_tarihi":"2026-11-20","oyunlar":[],"ekipler":[],"yamalar":[]}"#;
 
@@ -201,17 +203,18 @@ mod testler {
 
     #[test]
     fn adres_ayarlanmadiysa_internete_gitmez_dogru_uyari() {
-        assert!(!adres_ayarli(VARSAYILAN_ADRES));
+        assert!(!adres_ayarli(YER_TUTUCU));
+        assert!(adres_ayarli(VARSAYILAN_ADRES)); // gerçek adres artık ayarlı sayılır
         assert!(!adres_ayarli("http://ornek.test/k.json"));
         assert!(adres_ayarli(ADRES));
         let d = gecici("adresyok");
         let s = Sahte::yeni(Ok(B));
-        let k = yukle(VARSAYILAN_ADRES, &d, A, &s, true);
+        let k = yukle(YER_TUTUCU, &d, A, &s, true);
         assert_eq!(s.1.get(), 0);
         assert!(matches!(k.kaynak, KatalogKaynagi::Gomulu));
         assert!(matches!(k.uyari, Some(U::KatalogAdresiYok)));
         // guncelle=false iken de aynı bilgi verilir
-        let k = yukle(VARSAYILAN_ADRES, &d, A, &s, false);
+        let k = yukle(YER_TUTUCU, &d, A, &s, false);
         assert!(matches!(k.uyari, Some(U::KatalogAdresiYok)));
     }
 }
