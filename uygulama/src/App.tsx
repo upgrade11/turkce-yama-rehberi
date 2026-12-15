@@ -238,7 +238,7 @@ function Uygulama() {
           <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)}
             kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} />
         ) : sayfa === "kurulu" ? (
-          <KuruluYamalar eslesmeler={eslesmeler} kartsiz={kartsiz} ac={setSecili} d={kurulum} />
+          <KuruluYamalar eslesmeler={eslesmeler} kartsiz={kartsiz} ac={setSecili} d={kurulum} linkAc={linkAc} />
         ) : (
           <>
           <AnaSayfa

@@ -11,10 +11,11 @@ interface Props {
   kartsiz: KartsizKurulum[];
   ac: (kimlik: string) => void;
   d: KurulumDenetimi;
+  linkAc: (u: string) => void;
 }
 
 /** Kurulu yamalar sayfası: bu bilgisayarda kayıtlı tüm Türkçe yamalar, tek listede. */
-export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d }: Props) {
+export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d, linkAc }: Props) {
   const satirlar = useMemo(() => kuruluSatirlar(eslesmeler, kartsiz), [eslesmeler, kartsiz]);
 
   return (
@@ -54,7 +55,7 @@ export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d }: Props) {
                 {benim && d.aktif ? (
                   <IlerlemeCubugu islem={d.aktif} iptal={d.iptal} />
                 ) : kart && e ? (
-                  <KartKurulumu k={kart} e={e} engel={null} d={d} />
+                  <KartKurulumu k={kart} e={e} engel={null} d={d} linkAc={linkAc} />
                 ) : eylem ? (
                   <button
                     className="btn btn-ghost"

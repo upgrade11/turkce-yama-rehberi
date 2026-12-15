@@ -44,7 +44,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 ### B. Orta vade — 1. sürüm yayın
 - [x] Hata bildirme formu — 15 Ara: `uygulama/src/mantik/bildirim.ts` → GitHub Issues "new issue" bağlantısı (başlık/gövde önceden dolu); Detay sayfası footer'ındaki düğme bunu açıyor.
 - [x] Programın yeni sürümü çıkınca uyarı — 15 Ara: `surum.rs` varsayılan adreslerle bağlandı (`raw.githubusercontent.com/.../main/surum.txt` + `releases/latest`); ortam değişkeniyle geçersiz kılınabilir. cargo test 164/164.
-- [ ] exe türü yamalar: en azından "ekibin kurulumunu aç" butonu
+- [x] exe türü yamalar — 15 Ara: `kurulum.tur` exe/mod_yukleyici olan yamalarda kurulum alanında rozet + açıklama + "Ekibin kurulumunu aç" düğmesi (yama.link'i açar). Detay ve Kurulu Yamalar sayfalarında. Katalogda henüz bu türde yama yok; eklenince otomatik görünür.
 - [x] Yayına hazırlık — 15 Ara: **GitHub Releases v0.3.0 yayınlandı** (https://github.com/upgrade11/turkce-yama-rehberi/releases/tag/v0.3.0), kurulum paketi asset olarak yüklendi.
 
 ### C. Uzun vade — 2. sürüm

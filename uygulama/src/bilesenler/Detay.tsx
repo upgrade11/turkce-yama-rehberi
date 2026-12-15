@@ -131,7 +131,10 @@ function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc, kurulumA
       </div>
       <div className="kur-alan">
         {kurulumAlani}
-        <button className="btn btn-ghost" onClick={() => linkAc(yama.link)}>Ekibin sayfasına git <Ikon ad="ext" /></button>
+        {/* exe / mod yükleyici türünde kurulum alanı zaten aynı bağlantıya düğme koyar; yinelenmesin. */}
+        {!(yama.kurulum && yama.kurulum.tur !== "zip") && (
+          <button className="btn btn-ghost" onClick={() => linkAc(yama.link)}>Ekibin sayfasına git <Ikon ad="ext" /></button>
+        )}
       </div>
     </article>
   );
@@ -227,7 +230,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
                   vurgulu={vurgulu === k.yama.id} linkAc={linkAc}
                   kurulumAlani={
                     <KartKurulumu
-                      k={k} e={e} d={kurulum}
+                      k={k} e={e} d={kurulum} linkAc={linkAc}
                       engel={baskaKurulu(e, k.yama.id, kartsiz) ? "Bu oyunda başka bir yama kurulu; önce onu kaldırın." : null}
                     />
                   }

@@ -60,7 +60,7 @@ export function IlerlemeCubugu({ islem, iptal }: { islem: AktifIslem; iptal: () 
 }
 
 /** Rozet/uyarı + düğmeler. `engel`: kuran düğmeleri kapatan sebep. */
-export function KartKurulumu({ k, e, engel, d }: { k: YamaKarti; e: OyunEslesmesi; engel: string | null; d: KurulumDenetimi }) {
+export function KartKurulumu({ k, e, engel, d, linkAc }: { k: YamaKarti; e: OyunEslesmesi; engel: string | null; d: KurulumDenetimi; linkAc?: (u: string) => void }) {
   const { yama, ekip, kurulum_durumu: durum } = k;
   const benim = d.aktif?.oyun_kimlik === e.oyun.kimlik && d.aktif.yama_id === yama.id;
   if (benim && d.aktif) return <IlerlemeCubugu islem={d.aktif} iptal={d.iptal} />;
@@ -78,7 +78,19 @@ export function KartKurulumu({ k, e, engel, d }: { k: YamaKarti; e: OyunEslesmes
   return (
     <>
       {durum === "kurulamaz" && (tur === "exe" || tur === "mod_yukleyici") && (
-        <p className="kur-not">Kurulum programı / mod yükleyici gerekir.</p>
+        <div className="kur-durum">
+          <span className="badge b-old">{tur === "exe" ? "Kurulum programı gerekir" : "Mod yükleyici gerekir"}</span>
+          <p className="kur-not">
+            {tur === "exe"
+              ? "Bu yamayı ekibin kendi kurulum programı kurar; adımlar ekibin sayfasında."
+              : "Önce bir mod yükleyici (BepInEx, MelonLoader vb.) gerekir; ayrıntılar ekibin sayfasında."}
+          </p>
+          {linkAc && (
+            <button className="btn btn-ghost" onClick={() => linkAc(yama.link)}>
+              Ekibin kurulumunu aç <Ikon ad="ext" />
+            </button>
+          )}
+        </div>
       )}
       {(durum === "kurulu" || durum === "kurulu_eski") && (
         <div className="kur-durum">
