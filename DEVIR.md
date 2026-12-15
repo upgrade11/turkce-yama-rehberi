@@ -2,6 +2,8 @@
 
 Projeyi devralan kişi ya da yapay zekâ önce bu dosyayı okusun.
 
+> **Önce `YOL_HARITASI.md` okunmalı:** ne yapıldı, ne yapılacak ve hangi iş hangi dosyada — tek rehber orada.
+
 ## 1) Proje ne
 Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki oyunları bulur, hangi ekibin Türkçe yaması olduğunu gösterir, izinli yamayı tek tıkla kurar ve geri kaldırır. Yalnız resmî Türkçesi olmayan oyunlar hedeflenir.
 
