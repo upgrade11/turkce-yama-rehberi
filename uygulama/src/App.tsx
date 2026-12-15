@@ -10,6 +10,8 @@ import DurumCubugu from "./bilesenler/DurumCubugu";
 import ElleEkle from "./bilesenler/ElleEkle";
 import Filtreler from "./bilesenler/Filtreler";
 import KomutPaleti, { type Komut } from "./bilesenler/KomutPaleti";
+import KuruluYamalar from "./bilesenler/KuruluYamalar";
+import YanMenu, { type Sayfa } from "./bilesenler/YanMenu";
 import {
   IlerlemeCubugu, KartsizPanel, OnayPenceresi, type AktifIslem, type Istek, type KurulumDenetimi,
 } from "./bilesenler/Kurulum";
@@ -36,7 +38,8 @@ function Uygulama() {
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState<string | null>(null);
   const [filtre, setFiltre] = useState<FiltreAyari>(FILTRESIZ);
-  const [secili, setSecili] = useState<string | null>(null); // null = ana sayfa
+  const [secili, setSecili] = useState<string | null>(null); // null = seçili sayfa açık
+  const [sayfa, setSayfa] = useState<Sayfa>("ana");
   const [yeniSurum, setYeniSurum] = useState<YeniSurum | null>(null);
   const [palet, setPalet] = useState(false);
   const [sov, setSov] = useState(ilkSov);
@@ -160,6 +163,7 @@ function Uygulama() {
     await yukle(true);
     setSov((s) => s + 1);
   }, [yukle]);
+  const git = useCallback((s: Sayfa) => { setSecili(null); setSayfa(s); }, []);
 
   // Ctrl+K paleti açar, Esc kapatır
   useEffect(() => {
@@ -172,7 +176,8 @@ function Uygulama() {
   }, []);
 
   const komutlar: Komut[] = [
-    { t: "Oyunlarım", s: "Ana sayfa", ikon: "home", calis: () => setSecili(null) },
+    { t: "Oyunlarım", s: "Ana sayfa", ikon: "home", calis: () => git("ana") },
+    { t: "Kurulu yamalar", s: "Bu bilgisayarda kurulu Türkçe yamalar", ikon: "check", calis: () => git("kurulu") },
     { t: "Yeniden tara", s: "Bilgisayardaki oyunları bul", ikon: "scan", calis: () => void tara() },
     { t: "Hareketi azalt", s: azalt ? "Şu an açık — kapatmak için çalıştır" : "Animasyonları kapat", ikon: "calm", calis: hareketDegistir },
   ];
@@ -183,12 +188,9 @@ function Uygulama() {
     <>
       <div className="aurora" aria-hidden="true"><i /><i /></div>
       <header className="top">
-        <button className="logo" onClick={() => setSecili(null)} aria-label="Türkçe Yama Rehberi, ana sayfa">
+        <button className="logo" onClick={() => git("ana")} aria-label="Türkçe Yama Rehberi, ana sayfa">
           <span className="logo-mark"><Ikon ad="logo" stil={{ strokeWidth: 2.6 }} /></span>Türkçe Yama Rehberi
         </button>
-        <nav className="seg" aria-label="Ana menü">
-          <button aria-current={secili === null ? "page" : undefined} onClick={() => setSecili(null)}>Oyunlarım</button>
-        </nav>
         <div className="spacer" />
         <button className="cmdk" onClick={() => setPalet(true)} aria-label="Komut paleti">
           <Ikon ad="search" /><span>Oyun ara ya da komut yaz…</span><span className="kbd">Ctrl K</span>
@@ -229,10 +231,14 @@ function Uygulama() {
         </div>
       )}
 
+      <YanMenu sayfa={sayfa} git={git} />
+
       <main>
         {aktif ? (
           <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)}
             kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} />
+        ) : sayfa === "kurulu" ? (
+          <KuruluYamalar eslesmeler={eslesmeler} kartsiz={kartsiz} ac={setSecili} d={kurulum} />
         ) : (
           <>
           <AnaSayfa

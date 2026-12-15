@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { KartsizKurulum, OyunEslesmesi } from "../api/tipler";
 import { useFlip, useHareket } from "../hooklar/hareket";
-import { trKurulu } from "../mantik/kurulum";
-import { sayiEki } from "../mantik/metin";
+import { kayitli, trKurulu } from "../mantik/kurulum";
 import Kapak from "./Kapak";
-import { GorselKutu } from "./ortak";
+import Vitrin from "./Vitrin";
+import { GorselKutu, Ikon } from "./ortak";
 
 type Faz = "tarama" | "cikis" | "bitti";
 let tuketilen = 0; // gösterilmiş tarama şovu numarası (ekran değişse de şov yeniden başlamaz)
@@ -96,6 +96,11 @@ export default function AnaSayfa({ kartsiz, eslesmeler, liste, filtreAcik, filtr
   const yamaliGoster = bulunan.filter(yamaliMi).length;
   const yamasizlar = useMemo(() => eslesmeler.filter((e) => !yamaliMi(e)), [eslesmeler]);
   const final = useMemo(() => liste.filter(yamaliMi), [liste]);
+  const yamaliToplam = useMemo(() => eslesmeler.filter(yamaliMi).length, [eslesmeler]);
+  const kuruluToplam = useMemo(
+    () => eslesmeler.reduce((a, e) => a + e.kartlar.filter((k) => kayitli(k.kurulum_durumu) && k.kurulum_durumu !== "yarim").length, 0) + kartsiz.length,
+    [eslesmeler, kartsiz]
+  );
 
   let duvarOyunlari: { e: OyunEslesmesi; sinif: string }[];
   if (faz === "tarama") duvarOyunlari = bulunan.map((e) => ({ e, sinif: yamaliMi(e) ? "fly lit" : "fly" }));
@@ -105,6 +110,7 @@ export default function AnaSayfa({ kartsiz, eslesmeler, liste, filtreAcik, filtr
   const taraniyor = faz !== "bitti";
   return (
     <div className="view">
+      <Vitrin eslesmeler={eslesmeler} kartsiz={kartsiz} ac={ac} />
       <section className="head">
         <div>
           <div className="h-eyebrow">
@@ -112,15 +118,10 @@ export default function AnaSayfa({ kartsiz, eslesmeler, liste, filtreAcik, filtr
             {faz === "tarama" ? "Taranıyor" : "Kütüphanen"}
           </div>
           <h1 className="h-title">Oyunlarım</h1>
-          <div className="h-line num" aria-live="polite">
-            {hazir || taraniyor ? (
-              <>
-                <Sayac deger={toplamGoster} /> oyun bulundu · <span className="ac"><Sayac deger={faz === "bitti" ? eslesmeler.filter(yamaliMi).length : yamaliGoster} /></span>
-                {taraniyor ? " tanesinde" : `'${sayiEki(eslesmeler.filter(yamaliMi).length)}`} Türkçe yama var
-              </>
-            ) : (
-              "Oyunlar aranıyor…"
-            )}
+          <div className="stats num" aria-live="polite">
+            <div className="skart"><span className="s-ikon"><Ikon ad="compass" /></span><div><Sayac deger={toplamGoster} /><span>Tespit edilen oyun</span></div></div>
+            <div className="skart"><span className="s-ikon"><Ikon ad="check" /></span><div><Sayac deger={faz === "bitti" ? yamaliToplam : yamaliGoster} /><span>Türkçe yamalı oyun</span></div></div>
+            <div className="skart"><span className="s-ikon"><Ikon ad="ext" /></span><div><Sayac deger={kuruluToplam} /><span>Kurulmuş TR yaması</span></div></div>
           </div>
           {faz === "tarama" && (
             <>
