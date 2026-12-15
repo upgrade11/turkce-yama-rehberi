@@ -6,18 +6,17 @@ use serde::Serialize;
 pub const SURUM_ADRESI_AYARI: &str = "TURKCE_YAMA_SURUM_URL";
 pub const INDIRME_SAYFASI_AYARI: &str = "TURKCE_YAMA_INDIRME_URL";
 
+/// Gerçek depo adresleri (15 Aralık 2026'da bağlandı). Geçersiz kılmak için ortam değişkeni.
+/// `surum.txt` yalnızca sürüm numarasını içerir (ör. "0.4.0"); her yeni sürümde güncellenir.
+pub const VARSAYILAN_SURUM_URL: &str =
+    "https://raw.githubusercontent.com/upgrade11/turkce-yama-rehberi/main/surum.txt";
+pub const VARSAYILAN_INDIRME_URL: &str =
+    "https://github.com/upgrade11/turkce-yama-rehberi/releases/latest";
+
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct YeniSurum {
     pub surum: String,
     pub indirme_sayfasi: String,
-}
-
-fn ayar(ad: &str, derleme: Option<&str>) -> Option<String> {
-    std::env::var(ad)
-        .ok()
-        .or_else(|| derleme.map(String::from))
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
 }
 
 /// "v1.2.3" / "1.2.3\n" → [1,2,3]; okunamazsa None.
@@ -59,10 +58,18 @@ pub fn kontrol(
     })
 }
 
+fn adres_veya_varsayilan(ad: &str, varsayilan: &str) -> String {
+    std::env::var(ad)
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| varsayilan.to_string())
+}
+
 #[tauri::command]
 pub fn yeni_surum_var() -> Option<YeniSurum> {
-    let adres = ayar(SURUM_ADRESI_AYARI, option_env!("TURKCE_YAMA_SURUM_URL"))?;
-    let sayfa = ayar(INDIRME_SAYFASI_AYARI, option_env!("TURKCE_YAMA_INDIRME_URL"))?;
+    let adres = adres_veya_varsayilan(SURUM_ADRESI_AYARI, VARSAYILAN_SURUM_URL);
+    let sayfa = adres_veya_varsayilan(INDIRME_SAYFASI_AYARI, VARSAYILAN_INDIRME_URL);
     kontrol(Some(&adres), Some(&sayfa), env!("CARGO_PKG_VERSION"), &UreqIndirici)
 }
 
