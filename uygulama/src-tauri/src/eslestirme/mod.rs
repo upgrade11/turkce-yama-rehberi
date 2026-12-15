@@ -59,12 +59,8 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
                 .filter(|y| y.oyun_id == k.id)
                 .filter_map(|y| {
                     let ekip = katalog.ekipler.iter().find(|e| e.id == y.ekip_id)?;
-                    // Yapılmasını istemeyen ekibin yaması gösterilmez.
-                    if matches!(ekip.izin_durumu, IzinDurumu::Istemiyor) {
-                        return None;
-                    }
                     Some(YamaKarti {
-                        kurulum_durumu: baslangic_durumu(ekip, y),
+                        kurulum_durumu: baslangic_durumu(y),
                         kurulu_surum: None,
                         kurulum_tarihi: None,
                         oyun_guncellendi: false,
@@ -87,12 +83,11 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
         .collect()
 }
 
-/// Kurulabilirlik: ekip izin vermiş + zip türü + dosya ve hedef bilgisi tam. Kurulu olup olmadığını `kurulum::kontrol` ekler.
-pub fn baslangic_durumu(ekip: &Ekip, y: &Yama) -> KurulumDurumu {
-    let ok = matches!(ekip.izin_durumu, IzinDurumu::IzinVerdi)
-        && y.kurulum.as_ref().is_some_and(|k| {
-            k.tur == KurulumTuru::Zip && k.dosya.is_some() && k.hedef.is_some()
-        });
+/// Kurulabilirlik: zip türü + dosya ve hedef bilgisi tam. Kurulu olup olmadığını `kurulum::kontrol` ekler.
+pub fn baslangic_durumu(y: &Yama) -> KurulumDurumu {
+    let ok = y.kurulum.as_ref().is_some_and(|k| {
+        k.tur == KurulumTuru::Zip && k.dosya.is_some() && k.hedef.is_some()
+    });
     if ok { KurulumDurumu::Kurulabilir } else { KurulumDurumu::Kurulamaz }
 }
 
@@ -112,8 +107,8 @@ mod testler {
     fn kat_oyun(id: &str) -> Oyun {
         Oyun { id: id.into(), ad: id.into(), steam_appid: None, epic_id: None, gog_id: None, exe_adlari: None, resmi_turkce: false }
     }
-    fn ekip(id: &str, izin: IzinDurumu) -> Ekip {
-        Ekip { id: id.into(), ad: id.into(), site: None, discord: None, iletisim: None, izin_durumu: izin, not: None }
+    fn ekip(id: &str) -> Ekip {
+        Ekip { id: id.into(), ad: id.into(), site: None, discord: None, iletisim: None, not: None }
     }
     fn yama(id: &str, oyun: &str, ekip: &str, build: Option<u64>) -> Yama {
         Yama {
@@ -130,7 +125,7 @@ mod testler {
     #[test]
     fn eslesen_oyun() {
         let mut o = kat_oyun("a"); o.steam_appid = Some(10);
-        let k = katalog(vec![o], vec![ekip("e", IzinDurumu::IzinVerdi)], vec![yama("y", "a", "e", Some(5))]);
+        let k = katalog(vec![o], vec![ekip("e")], vec![yama("y", "a", "e", Some(5))]);
         let s = eslestir(&[steam(10, Some(5))], &k);
         assert_eq!(s[0].katalog_oyun_id.as_deref(), Some("a"));
         assert!(matches!(s[0].durum, EslesmeDurumu::YamaVar));
@@ -148,16 +143,16 @@ mod testler {
     }
 
     #[test]
-    fn birden_cok_yama_ve_istemeyen_ekip() {
+    fn birden_cok_yama() {
         let mut o = kat_oyun("a"); o.epic_id = Some("Ep".into());
         let k = katalog(
             vec![o],
-            vec![ekip("e1", IzinDurumu::IzinVerdi), ekip("e2", IzinDurumu::Bilgilendirilmedi), ekip("e3", IzinDurumu::Istemiyor)],
+            vec![ekip("e1"), ekip("e2"), ekip("e3")],
             vec![yama("y1", "a", "e1", None), yama("y2", "a", "e2", None), yama("y3", "a", "e3", None)],
         );
         let mut g = oyun(Magaza::Epic, "epic:1"); g.epic_id = Some("Ep".into());
         let s = eslestir(&[g], &k);
-        assert_eq!(s[0].kartlar.len(), 2);
+        assert_eq!(s[0].kartlar.len(), 3);
         assert!(s[0].kartlar.iter().all(|c| matches!(c.surum_uyarisi, SurumUyarisi::Desteklenmiyor)));
     }
 
@@ -178,7 +173,7 @@ mod testler {
         let mut o = kat_oyun("a"); o.steam_appid = Some(10);
         let k = katalog(
             vec![o],
-            vec![ekip("e", IzinDurumu::IzinVerdi)],
+            vec![ekip("e")],
             vec![yama("y1", "a", "e", Some(5)), yama("y2", "a", "e", None)],
         );
         let s = eslestir(&[steam(10, Some(7))], &k);
@@ -205,7 +200,7 @@ mod testler {
     #[test]
     fn resmi_turkcede_kart_gosterilmez() {
         let mut o = kat_oyun("a"); o.steam_appid = Some(10); o.resmi_turkce = true;
-        let k = katalog(vec![o], vec![ekip("e", IzinDurumu::IzinVerdi)], vec![yama("y", "a", "e", None)]);
+        let k = katalog(vec![o], vec![ekip("e")], vec![yama("y", "a", "e", None)]);
         let s = eslestir(&[steam(10, None)], &k);
         assert!(matches!(s[0].durum, EslesmeDurumu::ResmiTurkce));
         assert!(s[0].kartlar.is_empty());
@@ -219,7 +214,7 @@ mod testler {
         let mut tarihsiz = yama("tarihsiz", "a", "e", None); tarihsiz.guncelleme_tarihi = None;
         let mut ucretli = yama("ucretli", "a", "e", None); ucretli.ucret = Ucret::Ucretli;
         ucretli.guncelleme_tarihi = Some("2026-11-15".into());
-        let k = katalog(vec![o], vec![ekip("e", IzinDurumu::IzinVerdi)], vec![ucretli, tarihsiz, eski, yeni]);
+        let k = katalog(vec![o], vec![ekip("e")], vec![ucretli, tarihsiz, eski, yeni]);
         let s = eslestir(&[steam(10, None)], &k);
         let sira: Vec<&str> = s[0].kartlar.iter().map(|c| c.yama.id.as_str()).collect();
         assert_eq!(sira, ["yeni", "eski", "tarihsiz", "ucretli"]);

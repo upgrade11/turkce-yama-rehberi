@@ -2,7 +2,6 @@
 // Önce MIMARI.md, sonra tipler.rs + tipler.ts birlikte değişir.
 
 // ---- Katalog (katalog/katalog.schema.json'a göre) ----
-export type IzinDurumu = "bilgilendirilmedi" | "bilgilendirildi" | "izin_verdi" | "istemiyor";
 export type Ucret = "ucretsiz" | "ucretli" | "erken_erisim_ucretli";
 export type Yontem = "makine" | "elle" | "karisik" | "bilinmiyor";
 
@@ -29,7 +28,6 @@ export interface Ekip {
   site: string | null;
   discord: string | null;
   iletisim: string | null;
-  izin_durumu: IzinDurumu;
   not: string | null; // iç not, gösterilmez
 }
 export interface Yama {

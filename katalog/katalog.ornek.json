@@ -32,21 +32,18 @@
       "ad": "ÖRNEK Ekip A",
       "site": "https://ornek-ekip-a.example.com",
       "discord": "https://discord.gg/ornekA",
-      "izin_durumu": "izin_verdi",
       "not": "Uydurma ekip, yalnızca deneme için."
     },
     {
       "id": "ornek-ekip-b",
       "ad": "ÖRNEK Ekip B",
       "site": "https://ornek-ekip-b.example.com",
-      "iletisim": "iletisim@ornek-ekip-b.example.com",
-      "izin_durumu": "bilgilendirildi"
+      "iletisim": "iletisim@ornek-ekip-b.example.com"
     },
     {
       "id": "ornek-ekip-c",
       "ad": "ÖRNEK Ekip C",
-      "discord": "https://discord.com/invite/ornekC",
-      "izin_durumu": "bilgilendirilmedi"
+      "discord": "https://discord.com/invite/ornekC"
     }
   ],
   "yamalar": [

@@ -143,7 +143,7 @@ pub async fn yama_kur(
         let getirici = crate::kurulum::indir::UreqGetirici;
         #[cfg(debug_assertions)]
         let getirici = crate::deneme::getirici();
-        kur_akisi(&veri, oyun, &kart.ekip, &kart.yama, &getirici, iptal, &mut |i| {
+        kur_akisi(&veri, oyun, &kart.yama, &getirici, iptal, &mut |i| {
             let _ = app.emit("kurulum_ilerleme", i);
         })
     })

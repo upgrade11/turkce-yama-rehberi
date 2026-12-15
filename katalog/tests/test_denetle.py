@@ -47,10 +47,6 @@ def yanlis_id(v):
     v["yamalar"][0]["id"] = "baska--yama"
 
 
-def istemiyor(v):
-    v["ekipler"][0]["izin_durumu"] = "istemiyor"
-
-
 def tarih_ters(v):
     v["yamalar"][0]["son_kontrol_tarihi"] = "2026-01-01"
 
@@ -103,8 +99,6 @@ GECERLI_KURULUM = {
 
 def v2(v):
     v["sema_surumu"] = 2
-    ekip = next(e for e in v["ekipler"] if e["id"] == v["yamalar"][0]["ekip_id"])
-    ekip["izin_durumu"] = "izin_verdi"
     v["yamalar"][0]["kurulum"] = copy.deepcopy(GECERLI_KURULUM)
 
 
@@ -122,7 +116,6 @@ def exe_bilgi(v):  # GEÇERLİ: exe türü yalnızca bilgi
 
 V2_VAKALAR = [
     ("kurulum ama sema_surumu 1", k(lambda ku, v: v.update(sema_surumu=1)), "KURULUM"),
-    ("kurulum ama ekip izin vermemiş", k(lambda ku, v: [e.update(izin_durumu="bilgilendirildi") for e in v["ekipler"]]), "KURULUM"),
     ("izinsiz alan adı (şema)", k(lambda ku, v: ku["dosya"].update(url="https://kotu.com/a.zip")), "ŞEMA"),
     ("http adres (şema)", k(lambda ku, v: ku["dosya"].update(url="http://dosya.turkceyama.invalid/a.zip")), "ŞEMA"),
     ("adreste sorgu (şema)", k(lambda ku, v: ku["dosya"].update(url="https://dosya.turkceyama.invalid/a.zip?x=1")), "ŞEMA"),
@@ -156,7 +149,6 @@ VAKALAR = [
     ("olmayan oyun_id", yok_oyun, "BAĞ"),
     ("olmayan ekip_id", yok_ekip, "BAĞ"),
     ("yama id oyun--ekip değil", yanlis_id, "KİMLİK"),
-    ("ekip istemiyor ama yama var", istemiyor, "İZİN"),
     ("son_kontrol < güncelleme", tarih_ters, "TARİH"),
     ("tarih gelecekte", gelecek, "TARİH"),
     ("steam_build_id var, appid yok", build, "STEAM"),

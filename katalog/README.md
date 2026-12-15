@@ -8,7 +8,7 @@ Programın her açılışta indirdiği tek dosya: `katalog.json` (oyunlar, ekipl
 3. Kaydedince GitHub denetimi otomatik çalışır; hata varsa kırmızı olur.
 
 ## Dosyalar
-- `denetle.py` — şema + kayıtlar arası kurallar (tekrar, olmayan id, ekip-oyun tek yama, tarih, izin...).
+- `denetle.py` — şema + kayıtlar arası kurallar (tekrar, olmayan id, ekip-oyun tek yama, tarih...).
 - `linkkontrol.py` — tüm linkleri dener (ayda bir otomatik; kırık varsa Issue açılır).
 - `katalog.ornek.json` — uydurma deneme verisi (`python denetle.py katalog.ornek.json --ornek-izin`). Gerçek katalogda `"ornek": true` olamaz.
 - `tests/test_denetle.py` — bilerek bozulmuş örneklerle denetim testi.

@@ -127,14 +127,13 @@ pub fn kaldir_akisi(
 pub fn kur_akisi(
     veri: &Path,
     oyun: &YukluOyun,
-    ekip: &Ekip,
     yama: &Yama,
     getirici: &dyn Getirici,
     iptal: &AtomicBool,
     olay: &mut dyn FnMut(KurulumIlerleme),
 ) -> Result<(), UygulamaHatasi> {
     let kurulamaz = || hata("kurulamaz", "Bu yama programın içinden kurulamıyor. Ekibin sayfasından indirebilirsiniz.");
-    if baslangic_durumu(ekip, yama) != KurulumDurumu::Kurulabilir {
+    if baslangic_durumu(yama) != KurulumDurumu::Kurulabilir {
         return Err(kurulamaz());
     }
     let k = yama.kurulum.as_ref().ok_or_else(kurulamaz)?;
@@ -284,7 +283,6 @@ mod testler {
         t: tempfile::TempDir,
         veri: PathBuf,
         oyun: YukluOyun,
-        ekip: Ekip,
     }
     impl Ortam {
         fn yeni() -> Self {
@@ -299,11 +297,7 @@ mod testler {
                 klasor: klasor.to_string_lossy().into(), steam_appid: Some(1), build_id: Some(7),
                 epic_id: None, gog_id: None, exe_adlari: vec![],
             };
-            let ekip = Ekip {
-                id: "e".into(), ad: "Ekip".into(), site: None, discord: None, iletisim: None,
-                izin_durumu: IzinDurumu::IzinVerdi, not: None,
-            };
-            Self { t, veri, oyun, ekip }
+            Self { t, veri, oyun }
         }
         fn oku(&self, yol: &str) -> String {
             fs::read_to_string(Path::new(&self.oyun.klasor).join(yol)).unwrap_or_default()
@@ -312,7 +306,7 @@ mod testler {
             fs::write(Path::new(&self.oyun.klasor).join(yol), icerik).unwrap();
         }
         fn kur(&self, yama: &Yama, g: &Sahte) -> Result<(), UygulamaHatasi> {
-            kur_akisi(&self.veri, &self.oyun, &self.ekip, yama, g, &AtomicBool::new(false), &mut |_| {})
+            kur_akisi(&self.veri, &self.oyun, yama, g, &AtomicBool::new(false), &mut |_| {})
         }
         fn kayit_var(&self) -> bool {
             !oyun_kayitlari(&self.veri, "steam:1").is_empty()
@@ -351,7 +345,7 @@ mod testler {
         let o = Ortam::yeni();
         let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce"), ("yeni.txt", "y")]));
         let mut asamalar = vec![];
-        kur_akisi(&o.veri, &o.oyun, &o.ekip, &y, &g, &AtomicBool::new(false), &mut |i| {
+        kur_akisi(&o.veri, &o.oyun, &y, &g, &AtomicBool::new(false), &mut |i| {
             assert_eq!(i.yama_id, "y");
             asamalar.push(i.asama);
         })
@@ -368,19 +362,10 @@ mod testler {
     }
 
     #[test]
-    fn izinsiz_ekipte_indirme_bile_yok() {
-        let mut o = Ortam::yeni();
-        o.ekip.izin_durumu = IzinDurumu::Bilgilendirildi;
-        let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
-        assert_eq!(o.kur(&y, &g).unwrap_err().kod, "kurulamaz");
-        assert_eq!(g.cagri.get(), 0);
-    }
-
-    #[test]
     fn indirirken_iptal_oyuna_dokunmaz_ve_gunluge_yazilir() {
         let o = Ortam::yeni();
         let (y, g) = yama(&o, "1.0", &zip_yap(&[("metin.txt", "turkce")]));
-        let e = kur_akisi(&o.veri, &o.oyun, &o.ekip, &y, &g, &AtomicBool::new(true), &mut |_| {}).unwrap_err();
+        let e = kur_akisi(&o.veri, &o.oyun, &y, &g, &AtomicBool::new(true), &mut |_| {}).unwrap_err();
         assert_eq!(e.kod, "iptal");
         assert_eq!(o.oku("metin.txt"), "english");
         assert!(!o.kayit_var());

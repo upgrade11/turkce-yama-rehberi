@@ -54,7 +54,6 @@ fn ekle(katalog: &mut Katalog, d: &Deneme) {
         site: Some("https://example.com".into()),
         discord: None,
         iletisim: None,
-        izin_durumu: IzinDurumu::IzinVerdi,
         not: None,
     });
     katalog.yamalar.push(Yama {
@@ -166,9 +165,9 @@ mod testler {
         };
         let e = eslestir(std::slice::from_ref(&yuklu), &katalog);
         let kart = e[0].kartlar.iter().find(|k| k.ekip.id == EKIP_ID).expect("deneme kartı yok");
-        assert_eq!(baslangic_durumu(&kart.ekip, &kart.yama), KurulumDurumu::Kurulabilir);
+        assert_eq!(baslangic_durumu(&kart.yama), KurulumDurumu::Kurulabilir);
         let g = DenemeGetirici(Some(d.clone()));
-        kur_akisi(&o.veri, &yuklu, &kart.ekip, &kart.yama, &g, &AtomicBool::new(false), &mut |_| {})
+        kur_akisi(&o.veri, &yuklu, &kart.yama, &g, &AtomicBool::new(false), &mut |_| {})
     }
 
     fn oku(o: &Ortam, ad: &str) -> Option<String> {

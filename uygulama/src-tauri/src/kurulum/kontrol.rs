@@ -205,7 +205,7 @@ fn yer_kontrol(veri: &Path, oyun: &Path, boyut: u64, disk: &Disk) -> Result<(), 
 
 // ---- ön kontrol (KURMA_PLANI 3.1 adım 1) ----
 
-/// Tüm alanlar Rust'taki katalog ve tarayıcıdan gelir. İzin denetimi `eslestirme::baslangic_durumu`'dadır.
+/// Tüm alanlar Rust'taki katalog ve tarayıcıdan gelir. Kurulabilirlik denetimi `eslestirme::baslangic_durumu`'dadır.
 pub struct OnKontrol<'a> {
     pub veri: &'a Path,
     pub oyun_kimlik: &'a str,
@@ -285,7 +285,7 @@ pub fn olc(k: &KurulumKaydi) -> Olcum {
     o
 }
 
-/// Katalogdaki yama kurulu olandan farklı mı. Katalogda kurulum bilgisi yoksa (izin geri çekilmiş) hayır.
+/// Katalogdaki yama kurulu olandan farklı mı. Katalogda kurulum bilgisi yoksa (katalogdan kaldırılmış) hayır.
 fn katalog_daha_yeni(k: &KurulumKaydi, yama: &Yama, kurulabilir: bool) -> bool {
     let Some(dosya) = yama.kurulum.as_ref().and_then(|x| x.dosya.as_ref()) else { return false };
     kurulabilir
@@ -597,7 +597,7 @@ mod testler {
         assert_eq!(kayit_durumu(&k, &yama("1.1", &"a".repeat(64)), true), KurulumDurumu::KuruluEski);
         let yeni_zip = yama("1.0", &"b".repeat(64));
         assert_eq!(kayit_durumu(&k, &yeni_zip, true), KurulumDurumu::KuruluEski);
-        assert_eq!(kayit_durumu(&k, &yeni_zip, false), KurulumDurumu::Kurulu, "izin geri çekildiyse güncelleme yok");
+        assert_eq!(kayit_durumu(&k, &yeni_zip, false), KurulumDurumu::Kurulu, "kurulabilir değilse güncelleme yok");
         // Oyun güncellemesi dosyanın üstüne yazdı.
         fs::write(o.oyun.path().join("a.txt"), "oyun güncellendi").unwrap();
         assert_eq!(kayit_durumu(&k, &yeni_zip, true), KurulumDurumu::KuruluBozulmus);
@@ -617,8 +617,7 @@ mod testler {
             oyun_guncellendi: false,
             yama: Yama { id: id.into(), ..yama("1.0", &"a".repeat(64)) },
             ekip: Ekip {
-                id: "e".into(), ad: "e".into(), site: None, discord: None, iletisim: None,
-                izin_durumu: IzinDurumu::IzinVerdi, not: None,
+                id: "e".into(), ad: "e".into(), site: None, discord: None, iletisim: None, not: None,
             },
             surum_uyarisi: SurumUyarisi::Bilinmiyor,
             beklenen_build: None,
@@ -657,8 +656,7 @@ mod testler {
         let mut katalog = Katalog {
             sema_surumu: 2, katalog_tarihi: "2026-11-28".into(), ornek: None, oyunlar: vec![],
             ekipler: vec![Ekip {
-                id: "e".into(), ad: "Ekip E".into(), site: None, discord: None, iletisim: None,
-                izin_durumu: IzinDurumu::Istemiyor, not: None,
+                id: "e".into(), ad: "Ekip E".into(), site: None, discord: None, iletisim: None, not: None,
             }],
             yamalar: vec![yama("1.0", &"a".repeat(64))],
         };

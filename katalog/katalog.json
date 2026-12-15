@@ -465,57 +465,49 @@
    "id": "anonymous-ceviri",
    "ad": "Anonymous Çeviri",
    "site": "https://anonymousceviri.com",
-   "discord": "https://discord.gg/anonymous-ceviri",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.gg/anonymous-ceviri"
   },
   {
    "id": "apex-turkce-yama",
    "ad": "Apex Türkçe Yama",
    "site": "https://apexyama.com/",
-   "izin_durumu": "bilgilendirilmedi",
    "not": "Discord adresi (https://discord.apexyama.com) şemanın kalıbına uymadığı için yazılmadı."
   },
   {
    "id": "makine-ceviri",
    "ad": "Makine Çeviri",
    "site": "https://makineceviri.org/",
-   "discord": "https://discord.com/invite/makine-ceviri-885595211806441482",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.com/invite/makine-ceviri-885595211806441482"
   },
   {
    "id": "calypso-ceviri",
    "ad": "Calypso Çeviri",
    "site": "https://www.calypsoceviri.com",
-   "discord": "https://discord.com/invite/9zJe7ttAjS",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.com/invite/9zJe7ttAjS"
   },
   {
    "id": "hangar-ceviri",
    "ad": "Hangar Çeviri",
    "site": "https://hangarceviri.com",
-   "discord": "https://discord.com/invite/aRk893bFkN",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.com/invite/aRk893bFkN"
   },
   {
    "id": "patriots-ceviri",
    "ad": "PATRIOTS Çeviri",
    "site": "https://www.patriotsceviri.com.tr/",
-   "discord": "https://discord.gg/5ZyFCvBzKy",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.gg/5ZyFCvBzKy"
   },
   {
    "id": "tg-yama",
    "ad": "TG Yama",
    "site": "https://tgyama.com/",
-   "discord": "https://discord.gg/hM2MtQR",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.gg/hM2MtQR"
   },
   {
    "id": "sinnerclown-ceviri",
    "ad": "Sinnerclown Çeviri Ekibi",
    "site": "https://sinnerclownceviri.net",
-   "discord": "https://discord.gg/nApvcT6Tt6",
-   "izin_durumu": "bilgilendirilmedi"
+   "discord": "https://discord.gg/nApvcT6Tt6"
   }
  ],
  "yamalar": [

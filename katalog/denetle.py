@@ -17,13 +17,11 @@ KLASOR = Path(__file__).resolve().parent
 AYRILMIS = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 
 
-def kurulum_denetle(y, ekip, sema_surumu, bugun, hatalar):
+def kurulum_denetle(y, sema_surumu, bugun, hatalar):
     """Şema 2 'kurulum' alanının kayıtlar arası kuralları."""
     k, yid = y["kurulum"], y["id"]
     if sema_surumu < 2:
         hatalar.append(f"KURULUM yama '{yid}': kurulum alanı için sema_surumu 2 olmalı")
-    if ekip and ekip["izin_durumu"] != "izin_verdi":
-        hatalar.append(f"KURULUM yama '{yid}': ekip '{ekip['id']}' izin vermemiş (izin_durumu={ekip['izin_durumu']})")
     if date.fromisoformat(k["izin_tarihi"]) > bugun:
         hatalar.append(f"TARİH yama '{yid}': izin_tarihi gelecekte")
     for alan, yol in (k.get("hedef") or {}).items():
@@ -91,8 +89,6 @@ def denetle(veri, sema, ornek_izin=False, bugun=None):
         if yid != beklenen:
             hatalar.append(f"KİMLİK yama '{yid}': '{beklenen}' olmalı")
         ciftler.setdefault((y["oyun_id"], y["ekip_id"]), []).append(yid)
-        if ekip and ekip["izin_durumu"] == "istemiyor":
-            hatalar.append(f"İZİN yama '{yid}': ekip '{ekip['id']}' istemiyor, yama katalogda olmamalı")
         s = date.fromisoformat(y["son_kontrol_tarihi"])
         g = date.fromisoformat(y["guncelleme_tarihi"]) if "guncelleme_tarihi" in y else None
         if g is not None and s < g:
@@ -101,7 +97,7 @@ def denetle(veri, sema, ornek_izin=False, bugun=None):
             if t is not None and t > bugun:
                 hatalar.append(f"TARİH yama '{yid}': {ad} ({t}) gelecekte")
         if "kurulum" in y:
-            kurulum_denetle(y, ekip, veri["sema_surumu"], bugun, hatalar)
+            kurulum_denetle(y, veri["sema_surumu"], bugun, hatalar)
             if "dosya" in y["kurulum"]:
                 u = y["kurulum"]["dosya"]["url"]
                 if u in adresler:

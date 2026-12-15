@@ -8,6 +8,8 @@ Tarih: 2026-11-16 · Dayanak: `PLAN_V1.md` (adım 3) · Okuyucu: 8–12. adımla
 
 > **Not — şema 2 (K1, 2026-11-17):** `sema_surumu` 1 veya 2. Şema 2 yamaya isteğe bağlı `kurulum` alanı ekler (tek tıkla kur/kaldır). Sözleşme ve akışlar `KURMA_PLANI.md`'de; kurallar `katalog\SEMA_NOTLARI.md`'de. Uygulama tarafı (tipler, `dogrulama.rs`, `kurulum/` modülü) K2–K7 adımlarında yapılır; aşağıdaki bölüm 3 ve 7'deki şema 2 satırları o adımların hedefidir.
 
+> **Not — ekip izni kaldırıldı (2026-12-14):** `Ekip.izin_durumu` alanı katalogdan, şemadan ve tiplerden silindi; kurulabilirlik artık yalnızca yamadaki `kurulum` alanına bağlı.
+
 ---
 
 ## 1) Klasör yapısı
@@ -98,7 +100,6 @@ Katalog      { sema_surumu: u32, katalog_tarihi: String, ornek: Option<bool>,
 Oyun         { id, ad, steam_appid: Option<u32>, epic_id: Option<String>, gog_id: Option<String>,
                exe_adlari: Option<Vec<String>>, resmi_turkce: bool }
 Ekip         { id, ad, site: Option, discord: Option, iletisim: Option,
-               izin_durumu: "bilgilendirilmedi" | "bilgilendirildi" | "izin_verdi" | "istemiyor",
                not: Option }
 Yama         { id, oyun_id, ekip_id, ucret: "ucretsiz" | "ucretli" | "erken_erisim_ucretli",
                fiyat_notu: Option, yontem: "makine" | "elle" | "karisik" | "bilinmiyor",
@@ -112,8 +113,7 @@ KurulumDosyasi { url: String, sha256: String, boyut: u64 }
 KurulumHedefi  { kok: "oyun_klasoru", alt_klasor: Option<String>, kontrol_dosyasi: String,
                  zip_ic_kok: Option<String> }
 ```
-Kurulabilirlik: `kurulum.tur == "zip"` **ve** `Ekip.izin_durumu == "izin_verdi"`; değilse kart yalnızca link gösterir.
-`izin_durumu = "istemiyor"` olan ekibin yamaları eşleştirmede **atlanır**.
+Kurulabilirlik: `kurulum.tur == "zip"` ve dosya/hedef bilgisi tam; değilse kart yalnızca link gösterir.
 
 **Uygulama tipleri:**
 

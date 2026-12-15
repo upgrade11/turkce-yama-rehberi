@@ -12,8 +12,7 @@ export function ornekOyun(ad: string, kimlik: string, build: number | null = 100
 
 export function ornekEkip(id: string, ad: string): Ekip {
   return {
-    id, ad, site: "https://example.com/" + id, discord: null, iletisim: null,
-    izin_durumu: "izin_verdi", not: null,
+    id, ad, site: "https://example.com/" + id, discord: null, iletisim: null, not: null,
   };
 }
 

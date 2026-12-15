@@ -8,7 +8,7 @@ export const kayitli = (d: KurulumDurumu) => KURULU.includes(d);
 /** Katalog bu yamayı şu an programdan kurdurabiliyor mu (kurulu olsa da). Asıl denetim Rust'ta. */
 export function kurulabilirMi(k: YamaKarti): boolean {
   const i = k.yama.kurulum;
-  return k.ekip.izin_durumu === "izin_verdi" && i?.tur === "zip" && !!i.dosya && !!i.hedef;
+  return i?.tur === "zip" && !!i.dosya && !!i.hedef;
 }
 
 export type Eylem = "kur" | "guncelle" | "yeniden_kur" | "kaldir" | "temizle" | "geri_al";

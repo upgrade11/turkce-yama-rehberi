@@ -22,12 +22,12 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 | Gerçek oyunda deneme (RDR2) | Kur → oyun → kaldır sorunsuz; 3 dosya orijinaline döndü |
 | Yayın | Yapılmadı |
 
-14 Aralık 2026'da yeniden kontrol edildi: `cargo test` 165 geçti (1 test kapalı), `npm test` 26 geçti, `denetle.py` 0 hata. Katalog: 76 oyun, 8 ekip, 217 yama.
+14 Aralık 2026'da yeniden kontrol edildi: `cargo test` 164 geçti, `npm test` 26 geçti, `denetle.py` 0 hata. Katalog: 76 oyun, 8 ekip, 217 yama.
 
 ## 4) Yayından önce yapılacaklar (sırayla)
 1. **Katalog adresi yer tutucu.** `uygulama/src-tauri/src/katalog/mod.rs` → `VARSAYILAN_ADRES` içinde `DEPO-ADI` yazıyor; program internetten liste güncellemiyor, içine gömülü kopyayı kullanıyor. Depo gizli olduğu için katalog herkese açık bir yerde durmalı.
 2. **Dosya sunucusu ve alan adı yok.** `kurulum/indir.rs` → `IZINLI_ALANLAR` = `dosya.turkceyama.invalid`. Katalog şemasındaki desen aynı tutulmalı. Öneri Cloudflare R2 + kendi alan adı.
-3. **İzinler kayıtlı değil.** Ramazan "izin işi tamam" dedi, ama katalogda 8 ekibin hepsi `bilgilendirilmedi` ve hiçbir yamada `kurulum` alanı yok. Hangi ekip, hangi yama, hangi tarihte izin verdi: Ramazan'a sorulup `izin_durumu` ve `izin_tarihi` yazılmalı. Yazılı izin olmadan dosya barındırılmaz.
+3. **İzinler kayıtlı değil.** Ramazan "izin işi tamam" dedi, ama katalogda hiçbir yamada `kurulum` alanı yok. Hangi ekip, hangi yama, hangi tarihte izin verdi: Ramazan'a sorulup `kurulum.izin_tarihi` (ve dosya bilgileri) yazılmalı. Yazılı izin olmadan dosya barındırılmaz.
 4. Denemede kullanılan RDR2 yamasının ekibi (0xDeftones) katalogda yok; dağıtılacaksa ayrıca izin gerekir.
 5. Gerçek sunucudan indirme hiç denenmedi; Program Files altındaki oyunda deneme de yapılmadı.
 6. 0.3.0 `setup.exe` üretilmedi. Üretilip VirusTotal'a yüklenecek (`uygulama/VIRUSTOTAL.md`; içindeki dosya adı hâlâ 0.1.0).
@@ -40,6 +40,7 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 - Kurulum sürerken pencere kapatılırsa uyarı yok; sonraki açılışta "Geri al" çıkar.
 - Güncellemede yeni yama kurulamazsa oyun yamasız kalır.
 - GitHub'daki otomatik denetim kurulu değil; taslaklar `katalog/ci-taslak/` içinde.
+- Ekip düzeyinde izin takibi (`Ekip.izin_durumu`) 14 Aralık'ta katalogdan kaldırıldı; kurulabilirlik yalnızca yamadaki `kurulum` alanına bağlı.
 
 ## 6) Komutlar (PowerShell, proje kökünden)
 ```powershell

@@ -69,7 +69,7 @@ mod testler {
     pub const GECERLI: &str = r#"{
       "sema_surumu": 1, "katalog_tarihi": "2026-11-16",
       "oyunlar": [{"id":"oyun-a","ad":"Oyun A","steam_appid":1,"resmi_turkce":false}],
-      "ekipler": [{"id":"ekip-a","ad":"Ekip A","site":"https://a.example","izin_durumu":"izin_verdi"}],
+      "ekipler": [{"id":"ekip-a","ad":"Ekip A","site":"https://a.example"}],
       "yamalar": [{"id":"oyun-a--ekip-a","oyun_id":"oyun-a","ekip_id":"ekip-a","ucret":"ucretsiz",
         "yontem":"elle","link":"https://a.example/y","guncelleme_tarihi":"2026-11-01","son_kontrol_tarihi":"2026-11-16"}]
     }"#;

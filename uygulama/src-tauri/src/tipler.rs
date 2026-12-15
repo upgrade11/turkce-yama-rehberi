@@ -5,10 +5,6 @@ use serde::{Deserialize, Serialize};
 // ---- Katalog (katalog/katalog.schema.json'a göre) ----
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum IzinDurumu { Bilgilendirilmedi, Bilgilendirildi, IzinVerdi, Istemiyor }
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
 pub enum Ucret { Ucretsiz, Ucretli, ErkenErisimUcretli }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -43,7 +39,6 @@ pub struct Ekip {
     pub site: Option<String>,
     pub discord: Option<String>,
     pub iletisim: Option<String>,
-    pub izin_durumu: IzinDurumu,
     pub not: Option<String>,
 }
 

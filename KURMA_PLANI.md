@@ -57,7 +57,7 @@ Kural: Bu belge kurma modülünün sözleşmesidir. `MIMARI.md` bölüm 3–4–
 ```
 
 ### 2.2 Kurallar
-- **İzin iki yerden kontrol edilir:** `Ekip.izin_durumu == "izin_verdi"` **ve** yamada `kurulum` var. Biri eksikse kart yalnızca "Ekip sayfasına git" gösterir. Ekip izni geri çekerse `kurulum` alanı silinir; daha önce kurulmuş yama kullanıcıda kalır, kaldırma her zaman çalışır.
+- **Kurulabilirlik `kurulum` alanına bağlı:** Yamada `kurulum` yoksa kart yalnızca "Ekip sayfasına git" gösterir. Katalogdan `kurulum` geri alınırsa daha önce kurulmuş yama kullanıcıda kalır, kaldırma her zaman çalışır.
 - `tur` `exe` / `mod_yukleyici` ise `dosya` yazılmaz (yalnızca türü bilgi olarak taşır).
 - `url` yalnızca `https`, ve izinli alan adlarından biri (bölüm 4.1). Şema `pattern` ile, program ayrıca kendi listesiyle denetler.
 - `sha256` deseni `^[0-9a-f]{64}$`; `boyut` 1 bayt – 2 GB.
@@ -78,7 +78,7 @@ KurulumIlerleme { yama_id, asama: "indiriliyor" | "dogrulaniyor" | "yedekleniyor
 ## 3) Akışlar
 
 ### 3.1 Kurulum (`yama_kur(yama_id, oyun_kimlik)`)
-1. **Ön kontrol:** izin var mı, oyun klasörü var mı, `kontrol_dosyasi` var mı, oyun çalışıyor mu (exe kilitliyse "Önce oyunu kapatın"), diskte boyut × 3 boş yer var mı, bu oyunda başka yama kurulu mu (varsa önce kaldırılması istenir; aynı oyuna iki yama üst üste kurulmaz).
+1. **Ön kontrol:** oyun klasörü var mı, `kontrol_dosyasi` var mı, oyun çalışıyor mu (exe kilitliyse "Önce oyunu kapatın"), diskte boyut × 3 boş yer var mı, bu oyunda başka yama kurulu mu (varsa önce kaldırılması istenir; aynı oyuna iki yama üst üste kurulmaz).
 2. **İndir:** `veri\indirilenler\<sha256>.zip.part` dosyasına, akış halinde (stream). `boyut`u aşan veri gelirse kesilir. **Kaldığı yerden sürer:** `.part` varsa `Range` ile devam edilir; sunucu `Range`'i yok sayarsa baştan başlanır. 60 sn hiç veri gelmezse zaman aşımı, yeniden deneme 1 kez. Aynı sha256 zaten varsa indirme atlanır.
 3. **Doğrula:** SHA-256 tutmazsa dosya silinir, kurulum durur ("Dosya bozuk indi, tekrar deneyin"). Tutarsa `.part` → `.zip`.
 4. **Plan çıkar:** zip'teki her girdi için hedef yol hesaplanır ve denetlenir (bölüm 4.2). Bir tanesi bile geçersizse **hiçbir şey yazılmadan** durur.

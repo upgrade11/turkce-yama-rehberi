@@ -19,14 +19,14 @@ Neden `sema_surumu` 2 (ekleme olduğu hâlde): eski program (v0.2) v2 dosyayı o
 
 ## Neden bu yapı
 
-- **Üç düz liste (`oyunlar`, `ekipler`, `yamalar`), yamalar id ile bağlanır.** Ekip bilgisi (site, Discord, izin durumu) tek yerde durur; ekip sitesini değiştirince 20 yamayı tek tek düzeltmek gerekmez. Program dosyayı açınca listeleri kendisi birleştirir.
+- **Üç düz liste (`oyunlar`, `ekipler`, `yamalar`), yamalar id ile bağlanır.** Ekip bilgisi (site, Discord) tek yerde durur; ekip sitesini değiştirince 20 yamayı tek tek düzeltmek gerekmez. Program dosyayı açınca listeleri kendisi birleştirir.
 - **Kimlikler (`id`) okunur yazı:** `baldurs-gate-3`, `ekip-a`. Yama kimliği `<oyun_id>--<ekip_id>` (iki tire). Böylece aynı ekibin aynı oyuna ikinci yaması aynı kimliği alır ve tekrar kontrolünde hemen yakalanır. Bir kez verilen kimlik değiştirilmez (program kullanıcının seçtiği oyunu bununla hatırlar).
 - **Olmayan bilgi alanı hiç yazılmaz** (`null` kullanılmaz). Örneğin Epic'te olmayan oyunda `epic_id` satırı yoktur.
 - **Oyunda en az bir tanıtıcı zorunlu:** `steam_appid`, `epic_id`, `gog_id` veya `exe_adlari`ndan biri. Yoksa program o oyunu hiçbir zaman eşleştiremez.
 - **Ekipte en az `site` veya `discord` zorunlu.** Kullanıcıyı yönlendirecek bir yer olmalı.
 - **Ücretli/erken erişim yamada `fiyat_notu` zorunlu.** Fiyat yazı olarak durur ("249,9 TL", "Patreon aylık 50 TL") çünkü ekiplerin fiyat modelleri sayıya sığmıyor.
 - **Linkler yalnızca `https://`.** Tarihler `YYYY-AA-GG`. Bilinmeyen alan adı (yazım hatası, örn. `ucert`) reddedilir.
-- **`izin_durumu`'na `bilgilendirilmedi` eklendi.** Plandaki üç değer (bilgilendirildi / izin verdi / istemiyor) mesaj atılmadan önceki durumu karşılamıyordu; veri toplama mesajdan önce yapılıyor. Değerler: `bilgilendirilmedi`, `bilgilendirildi`, `izin_verdi`, `istemiyor`.
+- **`izin_durumu`'na `bilgilendirilmedi` eklendi.** Plandaki üç değer (bilgilendirildi / izin verdi / istemiyor) mesaj atılmadan önceki durumu karşılamıyordu; veri toplama mesajdan önce yapılıyor. Değerler: `bilgilendirilmedi`, `bilgilendirildi`, `izin_verdi`, `istemiyor`. Bu alan **14 Aralık 2026'da şemadan tamamen kaldırıldı**; kurulabilirlik yalnızca yamadaki `kurulum` alanına bağlı.
 
 İzin verilen değerler: `ucret`: `ucretsiz`, `ucretli`, `erken_erisim_ucretli` · `yontem`: `makine`, `elle`, `karisik`, `bilinmiyor`.
 
@@ -52,13 +52,12 @@ JSON Schema tek tek kayıtlara bakar; kayıtlar arası ilişkiyi göremez. Bunla
 1. Aynı listede **tekrar eden `id`** olmamalı.
 2. `yamalar[].oyun_id` ve `ekip_id` gerçekten var olan bir oyun/ekibe işaret etmeli.
 3. **Aynı ekip aynı oyuna tek yama.** (Yama id kuralı bunu kolaylaştırır ama tek başına garanti etmez; ayrıca `id` gerçekten `oyun_id--ekip_id`'ye eşit olmalı.)
-4. `izin_durumu: istemiyor` olan ekibin yaması katalogda olmamalı.
-5. `son_kontrol_tarihi` ≥ `guncelleme_tarihi`; ikisi de bugünden ileri olmamalı.
-6. `steam_build_id` yalnızca oyunun `steam_appid`'si varsa anlamlı.
-7. `resmi_turkce: true` olan oyun listeye girmemeli (plan kararı) — uyarı olarak.
-8. Aynı `steam_appid` / `epic_id` / `gog_id` iki farklı oyunda olmamalı.
-9. Linklerin gerçekten açılması — aylık link kontrolünün işi.
-10. Gerçek katalogda `"ornek": true` olmamalı.
+4. `son_kontrol_tarihi` ≥ `guncelleme_tarihi`; ikisi de bugünden ileri olmamalı.
+5. `steam_build_id` yalnızca oyunun `steam_appid`'si varsa anlamlı.
+6. `resmi_turkce: true` olan oyun listeye girmemeli (plan kararı) — uyarı olarak.
+7. Aynı `steam_appid` / `epic_id` / `gog_id` iki farklı oyunda olmamalı.
+8. Linklerin gerçekten açılması — aylık link kontrolünün işi.
+9. Gerçek katalogda `"ornek": true` olmamalı.
 
 **Dikkat:** Tarih ve link "biçim" kontrolü (`format`) çoğu araçta varsayılan kapalıdır. Denetim aracında açılmalı (Python `jsonschema`: `FormatChecker()`, ajv: `ajv-formats`). Açılmazsa `2026-02-30` gibi olmayan bir gün geçer; yanlış biçim (`16.11.2026`) ve `http://` ise yine de desen kuralıyla yakalanır.
 
@@ -66,6 +65,6 @@ JSON Schema tek tek kayıtlara bakar; kayıtlar arası ilişkiyi göremez. Bunla
 
 Araç: Python 3.12 + `jsonschema` 4.26 (Draft 2020-12, `FormatChecker` açık).
 
-- `katalog.ornek.json` → **geçti** (0 hata). Yukarıdaki 1–5. kurallar da ek betikle denendi → geçti.
+- `katalog.ornek.json` → **geçti** (0 hata). Yukarıdaki 1–4. kurallar da ek betikle denendi → geçti.
 - Bilerek bozulmuş 13 kopyanın **hepsi reddedildi**: yanlış `ucret`/`yontem`/`izin_durumu` değeri, `2026-02-30`, `16.11.2026`, `http://` link, link olmayan yazı, fiyatsız ücretli yama, eksik link, tanıtıcısız oyun, yazım hatalı alan adı, `sema_surumu: 2`, büyük harfli id.
 - Aynı ekip–oyun çiftine ikinci yama: şema **yakalamadı** (beklenen), ek betik yakaladı.

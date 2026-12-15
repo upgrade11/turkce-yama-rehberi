@@ -153,8 +153,7 @@
       "additionalProperties": false,
       "required": [
         "id",
-        "ad",
-        "izin_durumu"
+        "ad"
       ],
       "anyOf": [
         {
@@ -194,15 +193,6 @@
           "description": "E-posta, sosyal medya hesabı vb. serbest yazı.",
           "$ref": "#/$defs/dolu_yazi",
           "maxLength": 200
-        },
-        "izin_durumu": {
-          "description": "bilgilendirilmedi: henüz mesaj atılmadı. bilgilendirildi: mesaj atıldı, cevap yok. izin_verdi: açıkça onayladı. istemiyor: gösterilmek istemiyor (yamaları katalogdan çıkarılmalı).",
-          "enum": [
-            "bilgilendirilmedi",
-            "bilgilendirildi",
-            "izin_verdi",
-            "istemiyor"
-          ]
         },
         "not": {
           "description": "İç not, programda gösterilmez.",
