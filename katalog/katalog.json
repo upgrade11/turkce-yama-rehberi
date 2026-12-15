@@ -1,7 +1,7 @@
 {
  "$schema": "./katalog.schema.json",
  "sema_surumu": 1,
- "katalog_tarihi": "2026-11-17",
+ "katalog_tarihi": "2026-12-15",
  "oyunlar": [
   {
    "id": "call-of-duty-modern-warfare-4",
@@ -458,6 +458,48 @@
    "ad": "Red Dead Redemption 2",
    "steam_appid": 1174180,
    "resmi_turkce": false
+  },
+  {
+   "id": "skyrim-special-edition",
+   "ad": "The Elder Scrolls V: Skyrim Special Edition",
+   "steam_appid": 489830,
+   "resmi_turkce": false
+  },
+  {
+   "id": "terraria",
+   "ad": "Terraria",
+   "steam_appid": 105600,
+   "resmi_turkce": false
+  },
+  {
+   "id": "lethal-company",
+   "ad": "Lethal Company",
+   "steam_appid": 1966720,
+   "resmi_turkce": false
+  },
+  {
+   "id": "helldivers-2",
+   "ad": "Helldivers 2",
+   "steam_appid": 553850,
+   "resmi_turkce": false
+  },
+  {
+   "id": "gta-v-legacy",
+   "ad": "Grand Theft Auto V Legacy",
+   "steam_appid": 271590,
+   "resmi_turkce": false
+  },
+  {
+   "id": "gta-v-enhanced",
+   "ad": "Grand Theft Auto V Enhanced",
+   "steam_appid": 3240220,
+   "resmi_turkce": false
+  },
+  {
+   "id": "minecraft-dungeons",
+   "ad": "Minecraft Dungeons",
+   "steam_appid": 1672970,
+   "resmi_turkce": false
   }
  ],
  "ekipler": [
@@ -508,6 +550,22 @@
    "ad": "Sinnerclown Çeviri Ekibi",
    "site": "https://sinnerclownceviri.net",
    "discord": "https://discord.gg/nApvcT6Tt6"
+  },
+  {
+   "id": "elderscrolls-turk",
+   "ad": "Elder Scrolls Türkiye",
+   "site": "https://elderscrolls.com.tr",
+   "not": "Discord adresi (https://discord.elderscrolls.com.tr) şemanın kalıbına uymadığı için yazılmadı."
+  },
+  {
+   "id": "turkcedivers",
+   "ad": "TURKCEDIVERS",
+   "site": "https://www.nexusmods.com/helldivers-2/mods/11669"
+  },
+  {
+   "id": "gta-tr",
+   "ad": "GTA TR (Universal Türkçe Yama)",
+   "site": "https://gtatr.com"
   }
  ],
  "yamalar": [
@@ -3279,6 +3337,101 @@
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir",
     "Sayfada güncelleme tarihi geçersiz"
    ]
+  },
+  {
+   "id": "skyrim-special-edition--elderscrolls-turk",
+   "oyun_id": "skyrim-special-edition",
+   "ekip_id": "elderscrolls-turk",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "yama_surumu": "2.6.1",
+   "link": "https://www.nexusmods.com/skyrimspecialedition/mods/70113",
+   "guncelleme_tarihi": "2026-08-25",
+   "son_kontrol_tarihi": "2026-12-15",
+   "uyarilar": [
+    "Special Edition ve Anniversary Edition ile uyumlu; VR sürümü desteklenmiyor",
+    "Bethesda.net'teki eski Türkçe yama güncellenmiyor; Nexus'taki sürümü kurun"
+   ]
+  },
+  {
+   "id": "terraria--hangar-ceviri",
+   "oyun_id": "terraria",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/terraria-turkce-yama/211",
+   "son_kontrol_tarihi": "2026-12-15"
+  },
+  {
+   "id": "lethal-company--hangar-ceviri",
+   "oyun_id": "lethal-company",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "elle",
+   "yama_surumu": "V1.0",
+   "link": "https://hangarceviri.com/turkce-yama/lethal-company-turkce-yama/257",
+   "guncelleme_tarihi": "2026-11-13",
+   "son_kontrol_tarihi": "2026-12-15",
+   "uyarilar": [
+    "Yalnızca Steam sürümünü destekler; kurulum Hangar istemcisiyle yapılır",
+    "turkyama.net'te ayrıca ücretsiz bir yama test aşamasında"
+   ]
+  },
+  {
+   "id": "helldivers-2--turkcedivers",
+   "oyun_id": "helldivers-2",
+   "ekip_id": "turkcedivers",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "yama_surumu": "7.1.1",
+   "link": "https://www.nexusmods.com/helldivers-2/mods/11669",
+   "guncelleme_tarihi": "2026-09-30",
+   "son_kontrol_tarihi": "2026-12-15",
+   "uyarilar": [
+    "Oyun güncellemelerinde yama geçici olarak bozulabilir; ekip her güncellemeyle tutmaya çalışıyor"
+   ]
+  },
+  {
+   "id": "gta-v-legacy--gta-tr",
+   "oyun_id": "gta-v-legacy",
+   "ekip_id": "gta-tr",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "yama_surumu": "1.05",
+   "link": "https://gtatr.com/gta-5/turkce-yama",
+   "guncelleme_tarihi": "2026-09-02",
+   "son_kontrol_tarihi": "2026-12-15",
+   "uyarilar": [
+    "Kurulum internet bağlantısı gerektirir",
+    "GTA Online: yamalı oyunla Online'a girmek ban riski oluşturabilir; Online için orijinal dosyalarla oynamak gerekir"
+   ]
+  },
+  {
+   "id": "gta-v-enhanced--gta-tr",
+   "oyun_id": "gta-v-enhanced",
+   "ekip_id": "gta-tr",
+   "ucret": "ucretsiz",
+   "yontem": "elle",
+   "yama_surumu": "1.05",
+   "link": "https://gtatr.com/gta-5/turkce-yama",
+   "guncelleme_tarihi": "2026-09-02",
+   "son_kontrol_tarihi": "2026-12-15",
+   "uyarilar": [
+    "Kurulum internet bağlantısı gerektirir",
+    "GTA Online: yamalı oyunla Online'a girmek ban riski oluşturabilir; Enhanced'da BattlEye'ı kapatan args.txt yamaya dâhil"
+   ]
+  },
+  {
+   "id": "minecraft-dungeons--hangar-ceviri",
+   "oyun_id": "minecraft-dungeons",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "fiyat_notu": "Hangar Premium üyeliği gerekli; fiyat sayfada belirtilmemiş",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/minecraft-dungeons-turkce-yama/197",
+   "son_kontrol_tarihi": "2026-12-15"
   }
  ]
 }

@@ -9,14 +9,16 @@ Amaç: `veri/ADAY_OYUNLAR.md` (41 aday) ve katalogdaki 76 oyunda OLMAYAN, popül
 
 ## Listeye eklenecek adaylar
 
+> **DURUM (15 Aralık 2026): 6 oyunun tamamı kataloğa EKLENDİ** ✅ — Skyrim SE, Terraria, Lethal Company, Helldivers 2, GTA V Legacy + Enhanced, Minecraft Dungeons. Aşağıdaki tablo araştırma anındaki hâliyle korunmuştur.
+
 | # | Oyun | Steam appid | Resmî Türkçe | Yama | Ücretsiz mi | Kısa not |
 |---|---|---|---|---|---|---|
-| 1 | The Elder Scrolls V: Skyrim Special/Anniversary Edition | 489830 (SE) / 1170620 (AE) | Yok | elderscrolls.com.tr + NexusMods (mod 70113); kurulum rehberi mevcut | Evet | Çok popüler; yama SE/AE sürümünü hedefliyor, VR ayrı. |
-| 2 | Terraria | 105600 | Yok | hangartr.com listesi #146 (Steam · GOG) | Evet | Hem Steam hem GOG sürümü var. |
-| 3 | Lethal Company | 1966720 | Yok | turkyama.net + hangarceviri.com (Hangar Premium); %100 çevrildi ama henüz indirmeye kapalı ("test ediliyor") | Evet | Yama bitmiş ama yayınlanmamış; eklenmeden son durumu tekrar kontrol edilmeli. |
-| 4 | Helldivers 2 | 553850 | Yok (Steam'de 14 dil, TR yok — 9 Aralık 2026 doğrulandı) | Topluluk yamaları mevcut; güncel/aktif olduğu tam doğrulanmadı | Evet | Çok popüler. Yamanın hangi sürümde çalıştığı kurulumda test edilmeli. |
-| 5 | GTA V (Legacy / Enhanced) | 271590 (Legacy) / 3240220 (Enhanced) | Yok (Steam'de 13 dil, TR yok — 2 Ekim 2026 doğrulandı) | Gönüllü çeviri ekiplerinin yamaları var; oyuneks.com/blog + gamer.com.tr | Evet | Çok popüler. Enhanced sürümünde Legacy yamasının çalışacağı garanti değil; GTA Online'da ban riski tartışmalı (yama dosyasına dokunmuyorsa sorun yok). İki appid ayrı kalem olarak eklenebilir. |
-| 6 | Minecraft Dungeons | 1672970 | Yok (Steam: "Türkçe desteklenmemektedir" — 15 dil listesinde TR YOK) | turkceyamalik.com + technopat.net rehberi; hangartr listesinde de var | Evet | NOT: Minecraft'ın kendisi (Java/Bedrock) resmî Türkçeli; Dungeons ayrı oyun. |
+| 1 | ✅ EKLENDİ — The Elder Scrolls V: Skyrim Special/Anniversary Edition | 489830 (SE) / 1170620 (AE) | Yok | elderscrolls.com.tr + NexusMods (mod 70113); kurulum rehberi mevcut | Evet | Çok popüler; yama SE/AE sürümünü hedefliyor, VR ayrı. |
+| 2 | ✅ EKLENDİ — Terraria | 105600 | Yok | hangartr.com listesi #146 (Steam · GOG) | Evet | Hem Steam hem GOG sürümü var. |
+| 3 | ✅ EKLENDİ — Lethal Company | 1966720 | Yok | turkyama.net + hangarceviri.com (Hangar Premium); %100 çevrildi ama henüz indirmeye kapalı ("test ediliyor") | Evet | Yama bitmiş ama yayınlanmamış; eklenmeden son durumu tekrar kontrol edilmeli. |
+| 4 | ✅ EKLENDİ — Helldivers 2 | 553850 | Yok (Steam'de 14 dil, TR yok — 9 Aralık 2026 doğrulandı) | Topluluk yamaları mevcut; güncel/aktif olduğu tam doğrulanmadı | Evet | Çok popüler. Yamanın hangi sürümde çalıştığı kurulumda test edilmeli. |
+| 5 | ✅ EKLENDİ — GTA V (Legacy / Enhanced, iki ayrı kalem) | 271590 (Legacy) / 3240220 (Enhanced) | Yok (Steam'de 13 dil, TR yok — 2 Ekim 2026 doğrulandı) | Gönüllü çeviri ekiplerinin yamaları var; oyuneks.com/blog + gamer.com.tr | Evet | Çok popüler. Enhanced sürümünde Legacy yamasının çalışacağı garanti değil; GTA Online'da ban riski tartışmalı (yama dosyasına dokunmuyorsa sorun yok). İki appid ayrı kalem olarak eklenebilir. |
+| 6 | ✅ EKLENDİ — Minecraft Dungeons | 1672970 | Yok (Steam: "Türkçe desteklenmemektedir" — 15 dil listesinde TR YOK) | turkceyamalik.com + technopat.net rehberi; hangartr listesinde de var | Evet | NOT: Minecraft'ın kendisi (Java/Bedrock) resmî Türkçeli; Dungeons ayrı oyun. |
 
 ## Bu turda ELENENLER (sebep: yama yok veya resmî Türkçe var)
 
