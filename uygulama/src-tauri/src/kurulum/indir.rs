@@ -9,7 +9,16 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 /// Programa gömülü izinli alan adları. Katalog bu listeyi genişletemez (şema deseniyle AYNI tutulmalı).
-pub const IZINLI_ALANLAR: &[&str] = &["dosya.turkceyama.invalid"];
+/// `github.com` + `*.githubusercontent.com`: GitHub Releases üzerinden dağıtım için GEÇİCİ;
+/// Cloudflare R2'ye geçilince geri alınacak (bkz. SEMA_NOTLARI.md, veri/DAGITIM_ARASTIRMA.md).
+/// Not: release varlıkları artık `release-assets.githubusercontent.com`'a 302 veriyor
+/// (eski adrese de yedek olarak korundu).
+pub const IZINLI_ALANLAR: &[&str] = &[
+    "dosya.turkceyama.invalid",
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+];
 pub const EN_COK_YONLENDIRME: u32 = 3;
 pub const VERI_ZAMAN_ASIMI_SN: u64 = 60;
 pub const MUTLAK_BOYUT_SINIRI: u64 = 2 * 1024 * 1024 * 1024;
@@ -61,6 +70,29 @@ pub fn adres_izinli(url: &str) -> Result<(), IndirHata> {
     if url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '\\' || c == '?' || c == '#') {
         return Err(IndirHata::AdresGecersiz);
     }
+    let (sunucu, yol) = govde.split_once('/').unwrap_or((govde, ""));
+    if sunucu.is_empty() || sunucu.contains('@') || sunucu.contains(':') {
+        return Err(IndirHata::AdresGecersiz);
+    }
+    if !IZINLI_ALANLAR.iter().any(|a| a.eq_ignore_ascii_case(sunucu)) {
+        return Err(IndirHata::AlanAdiIzinsiz);
+    }
+    if yol.is_empty() || yol.split('/').any(|p| p.is_empty() || p == "." || p == "..") {
+        return Err(IndirHata::AdresGecersiz);
+    }
+    Ok(())
+}
+
+/// Yönlendirme HEDEFİ denetimi (gevşek): `?` ve `#` serbest — GitHub release varlıkları imzalı
+/// adrese 302 ile yönlenir (X-Amz-Signature vb. sorgu parametreleri taşır). Diğer kurallar
+/// `adres_izinli` ile aynı: https, izinli alan adı, kullanıcı adı/port yok, boşluk/kontrol/`\ yasak.
+fn yonlendirme_izinli(url: &str) -> Result<(), IndirHata> {
+    let Some(govde) = url.strip_prefix("https://") else { return Err(IndirHata::AdresGecersiz) };
+    if url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '\\') {
+        return Err(IndirHata::AdresGecersiz);
+    }
+    // Sorgu/parça denetimi yapılmaz; yalnızca https + alan adı + yol gövdesi denetlenir.
+    let govde = govde.split(['?', '#']).next().unwrap_or("");
     let (sunucu, yol) = govde.split_once('/').unwrap_or((govde, ""));
     if sunucu.is_empty() || sunucu.contains('@') || sunucu.contains(':') {
         return Err(IndirHata::AdresGecersiz);
@@ -134,8 +166,13 @@ type Icerik = (u16, Option<u64>, Box<dyn Read>);
 /// Yönlendirmeleri izleyerek (her adımda alan adı denetimiyle) içeriğe ulaşır.
 fn getir(g: &dyn Getirici, url: &str, baslangic: u64) -> Result<Icerik, IndirHata> {
     let mut adres = url.to_string();
-    for _ in 0..=EN_COK_YONLENDIRME {
-        adres_izinli(&adres)?;
+    for adim in 0..=EN_COK_YONLENDIRME {
+        // İlk adres katalogdan gelir: katı denetim. Sonrakiler yönlendirme hedefi: gevşek denetim.
+        if adim == 0 {
+            adres_izinli(&adres)?;
+        } else {
+            yonlendirme_izinli(&adres)?;
+        }
         match g.al(&adres, baslangic)? {
             Yanit::Icerik { durum, uzunluk, okuyucu } => return Ok((durum, uzunluk, okuyucu)),
             Yanit::Yonlendir(k) => adres = yonlendirme_coz(&adres, &k),
@@ -470,6 +507,21 @@ mod testler {
         g.yonlendir.push((A.into(), "/ekip/yeni.zip".into()));
         assert!(calistir(&g, d.path(), &sha(&v), 1000).is_ok());
         assert_eq!(g.istekler.borrow()[1].0, "https://dosya.turkceyama.invalid/ekip/yeni.zip");
+    }
+
+    /// GitHub Releases: github.com adresi imzalı objects.githubusercontent.com adresine 302 verir.
+    /// Yönlendirme hedefinde `?` serbest olmalı; ilk adres ise katı kurala tabi (`?` reddedilir).
+    #[test]
+    fn imzali_github_yonlendirmesi_kabul_edilir() {
+        let d = tempfile::tempdir().unwrap();
+        let v = veri(1000);
+        let mut g = Sahte::yeni(v.clone());
+        let hedef = "https://release-assets.githubusercontent.com/github-production-release-asset/123/abc?sp=r&sig=aeptywBxSdVIu8JT3JGZYbZW9ZHhcKpioNNpuUjPKAg%3D";
+        g.yonlendir.push((A.into(), hedef.into()));
+        assert!(calistir(&g, d.path(), &sha(&v), 1000).is_ok());
+        let istek = g.istekler.borrow();
+        assert_eq!(istek[0].0, A);
+        assert_eq!(istek[1].0, hedef, "istek imzalı adrese gitmeli");
     }
 
     #[test]
