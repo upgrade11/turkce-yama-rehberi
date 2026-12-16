@@ -74,7 +74,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] "Türkçesi beklenenler" listesi — 16 Ara: katalog şemasına `beklenenler` alanı eklendi (id/ad zorunlu, steam_appid/kaynak_link/not opsiyonel; yama çıkınca kayıttan silinir). Denetleyici id tekiliğini kontrol ediyor. Uygulamada "Öne Çıkanlar" sayfasında kompakt bölüm olarak görünüyor. İlk 4 kayıt: Undertale (çevriliyor %4), R.E.P.O. (testte, %100), Slime Rancher 2 (testte, %100), Welcome to the Game III (dublaj hazırlanıyor). QC: denetle.py 0 hata, vitest 41/41, tsc temiz, cargo test 165/165.
 
 #### Faz 3 — Özellik tamamlama
-- [ ] Yama karşılaştırma görünümü: aynı oyuna çok yama varsa yan yana (sürüm, yöntem, ücret, ekip güncelliği) + "önerilen" işareti
+- [x] Yama karşılaştırma görünümü — ✅ 16 Ara: detay sayfasında 2+ yamalı oyunlarda Zaman Çizgisi ile Pusula arasında "Hızlı karşılaştırma" tablosu (ücret, yöntem+dublaj, sürüm, son güncelleme, kurulum). ⭐ Önerilen sütunu Pusulası sıralamasının birincisiyle aynı; öncelik seçiliyken vurgulanıyor. QC: tsc temiz, vitest 41/41, headless ekran görüntüsüyle doğrulandı.
 - [ ] Yama güncelleme uyarılarını bitir: Kurulu Yamalar sayfasında "güncelleme var" rozeti + tek tıkla yeniden kurma (`yeni_surum_var` altyapısı hazır)
 - [ ] Programdan oyunu başlat (Steam `steam://run/APPID`; Steam dışı için klasör aç)
 - [ ] Kurulu yama listesini dışa aktarma / paylaşılabilir metin
