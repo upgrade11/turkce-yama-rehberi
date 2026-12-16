@@ -19,6 +19,24 @@ pub struct Katalog {
     pub oyunlar: Vec<Oyun>,
     pub ekipler: Vec<Ekip>,
     pub yamalar: Vec<Yama>,
+    /// Duyurulmuş ama henüz yaması çıkmamış oyunlar (katalogda isteğe bağlı).
+    #[serde(default)]
+    pub beklenenler: Vec<Beklenen>,
+}
+
+/// Türkçesi beklenen oyun: duyurulmuş, katalogda yaması yok.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Beklenen {
+    pub id: String,
+    pub ad: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub steam_appid: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duyuru_tarihi: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kaynak_link: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub not: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -127,6 +145,9 @@ pub struct KatalogOzet {
     pub oyunlar: Vec<KisaOyun>,
     pub yamalar: Vec<KisaYama>,
     pub ekipler: Vec<KisaEkip>,
+    /// Türkçesi beklenenler; boşsa UI'da bölüm hiç görünmez.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub beklenenler: Vec<Beklenen>,
 }
 
 // ---- Uygulama tipleri ----

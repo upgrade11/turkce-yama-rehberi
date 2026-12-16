@@ -119,7 +119,7 @@ mod testler {
         }
     }
     fn katalog(oyunlar: Vec<Oyun>, ekipler: Vec<Ekip>, yamalar: Vec<Yama>) -> Katalog {
-        Katalog { sema_surumu: 1, katalog_tarihi: "2026-11-16".into(), ornek: None, oyunlar, ekipler, yamalar }
+        Katalog { sema_surumu: 1, katalog_tarihi: "2026-11-16".into(), ornek: None, oyunlar, ekipler, yamalar, beklenenler: vec![] }
     }
 
     #[test]

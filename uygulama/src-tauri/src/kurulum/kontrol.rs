@@ -638,7 +638,7 @@ mod testler {
         s[0].oyun.build_id = Some(9);
         let bos = Katalog {
             sema_surumu: 2, katalog_tarihi: "2026-11-28".into(), ornek: None,
-            oyunlar: vec![], ekipler: vec![], yamalar: vec![],
+            oyunlar: vec![], ekipler: vec![], yamalar: vec![], beklenenler: vec![],
         };
         assert!(durumlari_uygula(&mut s, &bos, o.veri.path()).is_empty());
         assert_eq!(s[0].kartlar[0].kurulum_durumu, KurulumDurumu::Kurulu);
@@ -660,6 +660,7 @@ mod testler {
                 id: "e".into(), ad: "Ekip E".into(), site: None, discord: None, iletisim: None, not: None,
             }],
             yamalar: vec![yama("1.0", &"a".repeat(64))],
+            beklenenler: vec![],
         };
         let mut s = vec![OyunEslesmesi {
             oyun: YukluOyun {

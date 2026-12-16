@@ -89,6 +89,7 @@ pub fn ozet_hesapla(k: &Katalog) -> KatalogOzet {
             .iter()
             .map(|e| KisaEkip { id: e.id.clone(), ad: e.ad.clone() })
             .collect(),
+        beklenenler: k.beklenenler.clone(),
     }
 }
 
