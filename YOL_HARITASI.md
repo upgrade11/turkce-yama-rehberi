@@ -91,6 +91,23 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] 📦 **Paketleme aracı (`paketle.py`)** — ✅ 16 Ara: yama klasöründen deterministik zip + sha256 üretir; `--haric DESEN` ile dosya dışlama. İlk çıktı: Mafia II DE paketi (14 dosya, 2,5 MB).
 - [x] 🚀 **Pilot yama uçtan uca test** — ✅ 16 Ara: Pilot **Mafia II DE / Oyun Çeviri** olarak belirlendi (diğer adaylar elendi: Lethal Company istemci ister, AC Unity/Apex JS ara sayfa, Anonymous üyelik ister, rockerdem şifreli RAR, Calypso exe kurulumcu içerir). Adımlar tamam: `paketle.py` ile paketlendi → GitHub Releases'a yüklendi (tag `yama-mafia-ii-de-v1.0`, asset 2,5 MB) → katalog girdisi eklendi (`katalog.json` şema **2**'ye çıkarıldı; `kurulum` bloğu: zip, hedef `pc/Mafia II Definitive Edition.exe`, `.exe` izni). Program tarafı: `IZINLI_ALANLAR`'a GitHub release alanları geçici olarak eklendi + imzalı 302 yönlendirmeleri için gevşek denetim (`yonlendirme_izinli`). Uçtan uca test yazıldı ve geçti (`akis.rs`, `#[ignore = "ağ gerekir"]`): gerçek katalogdan yama bulundu, gerçek ağdan indirildi (14 dosya birebir doğrulandı), kurulum + kaldırma test edildi (orijinal içerik geri geldi). QC: cargo 166/166 + E2E, tsc temiz, vitest 42/42, denetle.py 0 hata.
 
+#### Faz 6 — Makine Çeviri entegrasyonu (199 yama) — planlandı 17 Ara
+
+**Karar (kullanıcı onayıyla):** Yamaların tümü kendi PC'mize indirilecek (inceleme/düzenleme için) · program kurulumda yamaları **doğrudan onların CDN'inden** çekecek · GitHub'daki açık kaynak launcher'ları (özellikle `.makine` çözümü) okunup **kendi araçlarımız** yazılacak.
+
+**Ölçüm (17 Ara):** 199 paket, toplam ~6,2 GB indirme (~13 GB açılmış). Adresler herkese açık: `cdn.makineceviri.org/data/{steamAppId}.makine`. Paketler "MKPK" imzalı özel kaplama + şifreli (AES-GCM); içerideki adılar düz okunmuyor. Kaynak kod: github.com/MakineCeviri/Makine-Launcher (AGPL-3.0, C++).
+
+- [ ] **6a — `.makine` formatını çöz:** GitHub kaynak kodundan kaplama yapısı, şifreleme ve adım türlerini (copy/copyDir/run/delete/installFont/setSteamLanguage/rename) çıkar; `veri/MAKINE_FORMAT.md` yaz.
+- [ ] **6b — Toplu indirme aracı:** CDN kataloğunu çekip 199 paketi yerel klasöre indiren script (`katalog/makine_indir.py`); boyut+sha256 doğrulamalı, kesintiye dayanıklı (var olanları atla). Hedef klasör `.gitignore`'a eklenir (~6,2 GB; diskte yer kontrol edilecek).
+- [ ] **6c — Açma aracı:** Önce Python prototipi (bir paketi aç, içeriği oyun klasörüyle karşılaştır), sonra Rust'a taşı (`kurulum/makine.rs`).
+- [ ] **6d — Katalog entegrasyonu:** Şemaya `tur: makine` kurulum tipi + CDN adres alanı; katalogdaki mevcut makine-ceviri kayıtları tek tıkla kurulabilir hale getir. `denetle.py` güncellenir, 0 hata.
+- [ ] **6e — Kurulum akışı:** İndir (CDN) → çöz → adım listasını çalıştır (exe/font/dil adımları dahil) → yedek al / geri kaldır. `IZINLI_ALANLAR`'a `cdn.makineceviri.org` eklenir.
+- [ ] **6f — Uçtan uca test:** Farklı türden 3 oyunla kur+kaldır (dosya kopyalama, exe çalıştırma, font kurulumu).
+
+(Kullanıcı kararı 17 Ara: ekiple iletişim adımı kaldırıldı; lisans sorusu gerekirse kendi paketleme aşamasında gündeme gelir.)
+
+**Notlar:** Onların kataloğu 30 dakikada bir güncellenir; yerel kopyalarımız inceleme/düzenleme içindir, program kurulumda CDN'den çeker. URL değişirse veya engellerse yedek plan: paketleri açıp kendi formatımıza (R2/Releases) paketlemek — 6c bunu zaten mümkün kılacak.
+
 ---
 
 ## 4) Çalışma kuralları (her oturum için)
