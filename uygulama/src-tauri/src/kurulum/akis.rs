@@ -485,4 +485,66 @@ mod testler {
         drop(tutulan);
         assert!(surec_kilidi_al(t.path()).is_ok());
     }
+
+    /// Uçtan uca: gerçek katalog + gerçek GitHub release üzerinden Mafia II DE yamasını indir, kur, kaldır.
+    #[test]
+    #[ignore = "ağ gerekir"]
+    fn gercek_mafia_ii_yamasi_indir_kur_kaldir() {
+        use crate::katalog::dogrulama::dogrula;
+        use super::super::indir::UreqGetirici;
+        use std::io::Read as _;
+
+        // Gerçek katalogdan yamayı bul.
+        let katalog_yolu = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../katalog/katalog.json");
+        let metin = fs::read_to_string(&katalog_yolu).unwrap();
+        let dogrulanmis = dogrula(&metin).expect("katalog doğrulanamadı");
+        let yama = dogrulanmis
+            .katalog
+            .yamalar
+            .iter()
+            .find(|y| y.id == "mafia-ii-definitive-edition--oyun-ceviri")
+            .expect("Mafia II DE yaması katalogda yok");
+
+        // Sahte oyun klasörü: kontrol dosyası + orijinal text_default.sds.
+        let t = tempfile::tempdir().unwrap();
+        let veri = t.path().join("veri");
+        let oyun_klasoru = t.path().join("oyun");
+        fs::create_dir_all(oyun_klasoru.join("pc/sds/text")).unwrap();
+        fs::write(oyun_klasoru.join("pc/Mafia II Definitive Edition.exe"), b"sahte-exe").unwrap();
+        let orijinal = "orijinal icerik".to_string();
+        fs::write(oyun_klasoru.join("pc/sds/text/text_default.sds"), &orijinal).unwrap();
+
+        let oyun = YukluOyun {
+            kimlik: "steam:1030830".into(), magaza: Magaza::Steam, ad: "Mafia II DE".into(),
+            klasor: oyun_klasoru.to_string_lossy().into(), steam_appid: Some(1030830),
+            build_id: None, epic_id: None, gog_id: None, exe_adlari: vec![],
+        };
+
+        // Kur: gerçek ağdan indir (GitHub release → imzalı yönlendirme zinciri dahil).
+        kur_akisi(&veri, &oyun, yama, &UreqGetirici, &AtomicBool::new(false), &mut |_| {}).unwrap();
+
+        // Yerel paketle kopyasıyla karşılaştır: her dosya birebir gelmiş olmalı.
+        let yerel_zip = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../paketler/mafia-ii-definitive-edition-turkce-yama-v1.0.zip");
+        let mut arsiv = zip::ZipArchive::new(fs::File::open(&yerel_zip).unwrap()).unwrap();
+        assert_eq!(arsiv.len(), 14);
+        for i in 0..arsiv.len() {
+            let mut girdi = arsiv.by_index(i).unwrap();
+            let ad = girdi.name().to_string();
+            let mut beklenen = Vec::new();
+            girdi.read_to_end(&mut beklenen).unwrap();
+            let gelen = fs::read(oyun_klasoru.join(&ad)).unwrap_or_else(|e| panic!("{ad} kurulmadı: {e}"));
+            assert_eq!(gelen, beklenen, "{ad} içeriği yerel paketle aynı değil");
+        }
+
+        // Kaldır: orijinal içerik geri gelmeli, yamanın ekledikleri silinmeli.
+        kaldir_akisi(&veri, "steam:1030830", &yama.id, None).unwrap();
+        assert_eq!(
+            fs::read_to_string(oyun_klasoru.join("pc/sds/text/text_default.sds")).unwrap(),
+            orijinal
+        );
+        assert!(!oyun_klasoru.join("EDIT/maps/loading/start.dds").exists());
+        assert!(!oyun_klasoru.join("pc/Mafia2Launcher/Launcher.exe").exists());
+        assert_eq!(fs::read(oyun_klasoru.join("pc/Mafia II Definitive Edition.exe")).unwrap(), b"sahte-exe");
+    }
 }

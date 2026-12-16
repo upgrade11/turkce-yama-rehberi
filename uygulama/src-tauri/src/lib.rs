@@ -49,7 +49,7 @@ mod testler {
     fn gomulu_katalog_okunuyor() {
         let m = crate::katalog::GOMULU;
         let k: crate::tipler::Katalog = serde_json::from_str(m).expect("gömülü katalog okunamadı");
-        assert_eq!(k.sema_surumu, 1);
+        assert_eq!(k.sema_surumu, crate::katalog::dogrulama::TANINAN_SEMA as u32);
     }
 
     #[test]
