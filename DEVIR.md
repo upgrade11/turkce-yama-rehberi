@@ -16,7 +16,7 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 - Gerçek oyun klasörüne kurulum denemesini kendisi yapar.
 - Test geçmeden ve sonuç kontrol edilmeden "bitti" denmez.
 
-## 3) Nerede kaldık (son güncelleme: 16 Ara gece — Faz 1–3 TAMAM, Faz 4a prototip hazır)
+## 3) Nerede kaldık (son güncelleme: 16 Ara gece — Faz 1–3 TAMAM, Faz 4a prototip hazır, Faz 5 pilot yama TAMAM)
 | Bölüm | Durum |
 |---|---|
 | v1 + tek tıkla kurma (K1–K10) | Bitti. Yayın: **v0.3.0 ve v0.4.0** (GitHub Releases) |
@@ -24,12 +24,13 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 | Katalog genişletme (Faz 2): dublaj rozeti, beklenenler listesi, tarama hattı | Bitti. Katalog: **104 oyun, 16 ekip, 246 yama** |
 | Özellik tamamlama (Faz 3): karşılaştırma tablosu, güncelleme rozeti, oyunu başlat, liste kopyalama | **TAMAM ve push edildi** |
 | Açılış perdesi prototipi (Faz 4a) | Kod bitti: "Oyunu başlat" → logo + yükleme barı perdesi (`AcilisPerdesi.tsx`). Faz 4b/c ancak kullanıcı prototipi beğenirse |
+| Pilot yama uçtan uca (Faz 5) | **TAMAM:** Mafia II DE / Oyun Çeviri paketi `paketle.py` ile üretildi, GitHub Releases'a yüklendi (tag `yama-mafia-ii-de-v1.0`), katalog girdisi eklendi (`katalog.json` şema 2). Program gerçek ağdan indirip kurup kaldırdı; E2E test yeşil. R2'ye geçiş ve alan adı bekliyor |
 
-16 Aralık'ta yeniden kontrol edildi: `cargo test --lib` 165 geçti, `npm test` 42 geçti, `denetle.py` 0 hata, `npm run build` başarılı. Sıradaki aday: v0.5.0 sürüm paketi (Spotlight + vitrin + Faz 3/4a özellikleriyle) — kullanıcı onayıyla.
+16 Aralık'ta yeniden kontrol edildi: `cargo test --lib` 166 geçti (+2 ağ testi ayrı çalıştırıldı, ikisi de yeşil), `npm test` 42 geçti, `denetle.py` 0 hata. Sıradaki aday: v0.5.0 sürüm paketi (Spotlight + vitrin + Faz 3/4a özellikleriyle) — kullanıcı onayıyla.
 
 ## 4) Yayından önce yapılacaklar (sırayla)
 1. ~~**Katalog adresi yer tutucu.**~~ **Tamam (15 Ara):** `VARSAYILAN_ADRES` gerçek raw URL'e bağlandı; repo public yapıldı, program internetten listeyi güncelliyor.
-2. **Dosya sunucusu ve alan adı yok.** `kurulum/indir.rs` → `IZINLI_ALANLAR` = `dosya.turkceyama.invalid`. Katalog şemasındaki desen aynı tutulmalı. **Karar verildi (16 Ara):** Cloudflare R2 + kendi alan adı; zip+SHA-256 modeli korunacak — detay ve rakip incelemesi `veri/DAGITIM_ARASTIRMA.md`.
+2. **Dosya sunucusu ve alan adı yok.** **Karar verildi (16 Ara):** Cloudflare R2 + kendi alan adı; zip+SHA-256 modeli korunacak — detay ve rakip incelemesi `veri/DAGITIM_ARASTIRMA.md`. **Ara yol tamam (16 Ara):** pilot yama GitHub Releases üzerinden dağıtılıyor; `IZINLI_ALANLAR`'a GitHub release alanları geçici olarak eklendi (R2'ye geçince alınacaklar, bkz. `katalog/SEMA_NOTLARI.md`).
 3. Gerçek sunucudan indirme hiç denenmedi; Program Files altındaki oyunda deneme de yapılmadı.
 4. ~~0.3.0 `setup.exe` üretilmedi.~~ **Kısmen tamam:** v0.3.0 ve v0.4.0 paketleri üretildi, GitHub Releases'a yüklendi. VirusTotal'a yükleme yapılmadı (`uygulama/VIRUSTOTAL.md`; içindeki dosya adı hâlâ 0.1.0).
 5. Açık karar: kod imzalama sertifikası (ücretli).
