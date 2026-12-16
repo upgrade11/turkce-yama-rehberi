@@ -3273,20 +3273,6 @@
    ]
   },
   {
-   "id": "battlefield-6--makine-ceviri",
-   "oyun_id": "battlefield-6",
-   "ekip_id": "makine-ceviri",
-   "ucret": "ucretsiz",
-   "yontem": "karisik",
-   "link": "https://makineceviri.org/oyunlar/battlefield-6",
-   "guncelleme_tarihi": "2026-04-29",
-   "son_kontrol_tarihi": "2026-11-17",
-   "uyarilar": [
-    "Kurulum yalnızca Makine Launcher ile",
-    "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
-  },
-  {
    "id": "mafia-definitive-edition--apex-turkce-yama",
    "oyun_id": "mafia-definitive-edition",
    "ekip_id": "apex-turkce-yama",

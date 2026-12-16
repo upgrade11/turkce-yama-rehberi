@@ -23,7 +23,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 ## 2) Şu ana kadar TAMAMLANDI ✅
 
-- [x] Katalog: **104 oyun, 16 ekip, 247 yama** (son ekleme: 16 Ara — Epic/GOG + Xbox/EA/Ubisoft taramaları)
+- [x] Katalog: **104 oyun, 16 ekip, 246 yama** (son değişiklik: 16 Ara — makineceviri BF6 sayfası siteden kaldırıldığı için o kayıt çıkarıldı)
 - [x] Oyun bulma (Steam klasörleri) + elle oyun ekleme
 - [x] Yama kartları: ücretsiz/ücretli, makine/elle, sürüm uyarısı, ekip linki
 - [x] Tek tıkla kur/kaldır (zip yamaları): yedekleme, geri alma, iptal, kilitler, güvenlik denetimi (.asi/.js/.jar izin ister)
@@ -48,6 +48,8 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Yayına hazırlık — 15 Ara: **GitHub Releases v0.3.0 yayınlandı** (https://github.com/upgrade11/turkce-yama-rehberi/releases/tag/v0.3.0), kurulum paketi asset olarak yüklendi.
 - [x] Katalog editörü görsel testi — 16 Ara: sahte veri modunda (`VITE_SAHTE_VERI=1`) headless Edge ile ekran görüntüsü alındı; form açılışı, oyun arama/seçimi (Skyrim SE), yama seçimi, "Mevcut → Önerilen" alanları ve canlı önizleme sorunsuz.
 - [x] **v0.4.0 yayınlandı** — 16 Ara: sürüm 0.3.0→0.4.0 (package.json, tauri.conf.json, Cargo.toml, surum.txt); `npm run tauri build` → 3,7 MB NSIS paketi; GitHub Releases v0.4.0 + asset `Turkce_Yama_Rehberi_0.4.0_x64-setup.exe` (etiket: "Türkçe Yama Rehberi 0.4.0 (Kurulum)"). Sürüm notları: katalog düzeltme formu + Epic/GOG ve Xbox/EA/Ubisoft taramaları.
+- [x] **BF6 link düzeltmesi** — 16 Ara: `makineceviri.org/oyunlar/battlefield-6` 404 veriyor; sayfa siteden kaldırılmış (sitemap'te de yok, launcher repo'sunda iz yok). Kaynak kayıt (`battlefield-6--makine-ceviri`) katalogdan çıkarıldı; BF6 Apex ekibiyle kapalı. Denetim: 0 hata.
+- [x] **GitHub Actions otomatik denetimi kuruldu** — 16 Ara: `.github/workflows/denetim.yml` (her push/PR'da `denetle.py` + testler) ve `.github/workflows/link-kontrolu.yml` (aylık link kontrolü; kırık link varsa Issue açar, rapor artifact olarak yüklenir). Taslak klasörü `katalog/ci-taslak/` silindi (tek kaynak kuralı).
 
 ### C. Uzun vade — 2. sürüm
 - [x] Epic / GOG oyun tarama — 16 Ara: **9 oyun doğrulandı ve kataloğa eklendi** (SOMA, Edith Finch, Enter the Gungeon, ULTRAKILL, Oxygen Not Included, Don't Starve, Bendy, BioShock Infinite, Mafia II DE) + "Oyun Çeviri" ekibi. Hepsi resmî Türkçesiz (Steam API ile teyit), yama sayfaları tek tek doğrulandı. Detay: `veri/ADAY_EPIC_GOG.md`. Not: gog_id/epic_id alanları bilinçli boş bırakıldı (GOG API erişilemezdi).
