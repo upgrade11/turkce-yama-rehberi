@@ -5,10 +5,11 @@ Dosyalar: `katalog.schema.json` (kurallar), `katalog.ornek.json` (3 oyunluk uydu
 
 ## Şema 2: `kurulum` alanı (2026-11-17)
 
-Yamaya isteğe bağlı `kurulum` nesnesi eklendi (tek tıkla kur; ayrıntı `KURMA_PLANI.md`). **Yalnızca ekleme:** her v1 dosyası aynen geçerli; `katalog.json` hâlâ 1 (henüz kurulumlu yama yok).
+Yamaya isteğe bağlı `kurulum` nesnesi eklendi (tek tıkla kur; ayrıntı `KURMA_PLANI.md`). **Yalnızca ekleme:** her v1 dosyası aynen geçerli. İlk kurulumlu yama 16 Aralık'ta yayımlandı (Mafia II DE / Oyun Çeviri); `katalog.json` şema 2'ye çıkarıldı.
 - `tur`: `zip` (program kurar) | `exe` | `mod_yukleyici` (yalnızca bilgi, link verilir). `izin_tarihi` zorunlu (ekibin izin kanıtı).
 - `zip` ise `dosya` + `hedef` zorunlu; diğer türlerde `dosya`, `hedef`, `izinli_uzantilar` yazılamaz.
-- `dosya.url`: yalnızca `https`, **izinli alan adı** (şemada `izinli_dosya_adresi`; şu an yer tutucu `dosya.turkceyama.invalid`). Port, kullanıcı adı, `?`, `#`, `..` yok. Bu liste programdaki sabit listeyle aynı tutulur; katalog listeyi genişletemez.
+- `dosya.url`: yalnızca `https`, **izinli alan adı** (şemada `izinli_dosya_adresi`). Port, kullanıcı adı, `?`, `#`, `..` yok. Bu liste programdaki sabit listeyle aynı tutulur; katalog listeyi genişletemez.
+  - **Geçici durum (16 Ara):** Alan adları `dosya.turkceyama.invalid` + GitHub release alanları (`github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`). GitHub alanları yalnızca R2'ye geçene kadar duracak; R2'ye geçince alınacaklar. GitHub'a imzalı yönlendirmeler (302 zinciri) programda gevşek denetimle karşılanıyor (`indir.rs` → `yonlendirme_izinli`).
 - `dosya.sha256`: 64 küçük onaltılık karakter. `dosya.boyut`: 1 bayt – 2 GB.
 - `hedef`: `kok` = `oyun_klasoru`; `kontrol_dosyasi` zorunlu; `alt_klasor`, `zip_ic_kok` isteğe bağlı. Hepsi `goreli_yol`: `/` ile ayrılır; mutlak yol, `C:`, `\`, `.`/`..` parçası, sonu nokta/boşluk yasak.
 - `izinli_uzantilar`: normalde reddedilen `.exe .dll .asi .bat .cmd .ps1 .vbs .scr .js .jar`'dan bilinçli izin verilenler. `.msi .msp .com .lnk .hta .reg .wsf .wsh .pif .cpl .jse .vbe .sys .drv .ocx` izinle bile kurulmaz (liste programda: `zip_plan.rs`).

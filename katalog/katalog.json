@@ -1,6 +1,6 @@
 {
  "$schema": "./katalog.schema.json",
- "sema_surumu": 1,
+ "sema_surumu": 2,
  "katalog_tarihi": "2026-12-16",
  "oyunlar": [
   {
@@ -3700,6 +3700,20 @@
    "link": "https://turkceyama.com/mafia-ii-definitive-edition-turkce-yama",
    "guncelleme_tarihi": "2026-05-06",
    "son_kontrol_tarihi": "2026-12-16",
+   "kurulum": {
+    "tur": "zip",
+    "izin_tarihi": "2026-12-16",
+    "dosya": {
+     "url": "https://github.com/upgrade11/turkce-yama-rehberi/releases/download/yama-mafia-ii-de-v1.0/mafia-ii-definitive-edition-turkce-yama-v1.0.zip",
+     "sha256": "a549ff2e5798fbb29ef7ca1e91135304e68b91ca5ea96774b290e01b9f5f296c",
+     "boyut": 2516204
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": "pc/Mafia II Definitive Edition.exe"
+    },
+    "izinli_uzantilar": [".exe"]
+   },
    "uyarilar": [
     "Steam ve Epic Games sürümleriyle uyumlu",
     "3 hikâye DLC'sinin çevirisi yamaya dahil"
