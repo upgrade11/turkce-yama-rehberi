@@ -80,7 +80,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Kurulu yama listesi dışa aktarma — ✅ 16 Ara: Kurulu Yamalar sayfasına "Listeyi kopyala" düğmesi eklendi; numaralı, paylaşılabilir düz metin üretir (oyun — ekip · sürüm · kurulum tarihi). Pano kullanılamazsa .txt olarak indirir. QC: tsc temiz, vitest 42/42.
 
 #### Faz 4 — Deneysel imza özellik: açılış perdesi (logomuz + yükleme barı)
-- [ ] 🎬 **Faz 4a — Açılış perdesi prototipi:** "Oyunu başlat" düğmesi programın kendi logosu + animasyonlu yükleme barı olan tam ekran perdesini gösterir; ~6 sn sonra veya tıklayınca kapanır. Evrensel, oyun başına iş gerektirmez.
+- [x] 🎬 **Faz 4a — Açılış perdesi prototipi** — ✅ 16 Ara: "Oyunu başlat" düğmesi artık tam ekran açılış perdesini gösteriyor: bulanık arka plan üzerinde logo halkası (dönen ışık), oyun adı, animasyonlu yükleme barı. ~6 sn sonra veya tıklayınca/Esc ile kapanır; "hareketi azalt" açıkken animasyonlar devre dışı. Evrensel: oyun başına dosya değişimi gerektirmez. Yeni bileşen `AcilisPerdesi.tsx` + `.acilis-*` CSS. QC: tsc temiz, vitest 42/42, headless ekran görüntüsüyle doğrulandı.
 - [ ] Eşlikçi başlatıcı modu (deneysel): Rust oyun sürecini doğrudan başlatıp oyun penceresi belirlenince perdenin kapandığı mod; ek bağımlılık gerektirebilir. Prototip tutarsa.
 - [ ] Oyun başına dosya değişimi fikirleri (uzun vade): Unity/Unreal gibi motor bazlı enjeksiyon; yalnızca prototip tutarsa genişletilir.
 
