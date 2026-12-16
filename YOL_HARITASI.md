@@ -23,7 +23,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 ## 2) Şu ana kadar TAMAMLANDI ✅
 
-- [x] Katalog: **83 oyun, 11 ekip, 224 yama** (son ekleme: 15 Ara — Skyrim SE, Terraria, Lethal Company, Helldivers 2, GTA V Legacy+Enhanced, Minecraft Dungeons)
+- [x] Katalog: **104 oyun, 16 ekip, 247 yama** (son ekleme: 16 Ara — Epic/GOG + Xbox/EA/Ubisoft taramaları)
 - [x] Oyun bulma (Steam klasörleri) + elle oyun ekleme
 - [x] Yama kartları: ücretsiz/ücretli, makine/elle, sürüm uyarısı, ekip linki
 - [x] Tek tıkla kur/kaldır (zip yamaları): yedekleme, geri alma, iptal, kilitler, güvenlik denetimi (.asi/.js/.jar izin ister)
@@ -46,6 +46,8 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Programın yeni sürümü çıkınca uyarı — 15 Ara: `surum.rs` varsayılan adreslerle bağlandı (`raw.githubusercontent.com/.../main/surum.txt` + `releases/latest`); ortam değişkeniyle geçersiz kılınabilir. cargo test 164/164.
 - [x] exe türü yamalar — 15 Ara: `kurulum.tur` exe/mod_yukleyici olan yamalarda kurulum alanında rozet + açıklama + "Ekibin kurulumunu aç" düğmesi (yama.link'i açar). Detay ve Kurulu Yamalar sayfalarında. Katalogda henüz bu türde yama yok; eklenince otomatik görünür.
 - [x] Yayına hazırlık — 15 Ara: **GitHub Releases v0.3.0 yayınlandı** (https://github.com/upgrade11/turkce-yama-rehberi/releases/tag/v0.3.0), kurulum paketi asset olarak yüklendi.
+- [x] Katalog editörü görsel testi — 16 Ara: sahte veri modunda (`VITE_SAHTE_VERI=1`) headless Edge ile ekran görüntüsü alındı; form açılışı, oyun arama/seçimi (Skyrim SE), yama seçimi, "Mevcut → Önerilen" alanları ve canlı önizleme sorunsuz.
+- [x] **v0.4.0 yayınlandı** — 16 Ara: sürüm 0.3.0→0.4.0 (package.json, tauri.conf.json, Cargo.toml, surum.txt); `npm run tauri build` → 3,7 MB NSIS paketi; GitHub Releases v0.4.0 + asset `Turkce_Yama_Rehberi_0.4.0_x64-setup.exe` (etiket: "Türkçe Yama Rehberi 0.4.0 (Kurulum)"). Sürüm notları: katalog düzeltme formu + Epic/GOG ve Xbox/EA/Ubisoft taramaları.
 
 ### C. Uzun vade — 2. sürüm
 - [x] Epic / GOG oyun tarama — 16 Ara: **9 oyun doğrulandı ve kataloğa eklendi** (SOMA, Edith Finch, Enter the Gungeon, ULTRAKILL, Oxygen Not Included, Don't Starve, Bendy, BioShock Infinite, Mafia II DE) + "Oyun Çeviri" ekibi. Hepsi resmî Türkçesiz (Steam API ile teyit), yama sayfaları tek tek doğrulandı. Detay: `veri/ADAY_EPIC_GOG.md`. Not: gog_id/epic_id alanları bilinçli boş bırakıldı (GOG API erişilemezdi).

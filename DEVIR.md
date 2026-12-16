@@ -8,7 +8,7 @@ Projeyi devralan kişi ya da yapay zekâ önce bu dosyayı okusun.
 Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki oyunları bulur, hangi ekibin Türkçe yaması olduğunu gösterir, izinli yamayı tek tıkla kurar ve geri kaldırır. Yalnız resmî Türkçesi olmayan oyunlar hedeflenir.
 
 - Klasör: `C:\AG_Local\turkce-yama`
-- Depo: `github.com/upgrade11/turkce-yama-rehberi` (gizli), dal `main`, kod için son commit `4cd1caa`
+- Depo: `github.com/upgrade11/turkce-yama-rehberi` (**public**, 16 Ara'da açıldı), dal `main`
 
 ## 2) Proje sahibiyle çalışma kuralları
 - Proje sahibi Ramazan yazılımcı değil. Türkçe, sade, kısa ve dürüst anlatım; önce sonuç, tek öneri.
@@ -22,17 +22,17 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 | v1 (tarama, katalog, arayüz, kurulum dosyası) | Bitti. 0.1.0 kurulup denendi |
 | Tek tıkla kurma, K1–K10 (`KURMA_PLANI.md`) | Bitti, sürüm 0.3.0 |
 | Gerçek oyunda deneme (RDR2) | Kur → oyun → kaldır sorunsuz; 3 dosya orijinaline döndü |
-| Yayın | Yapılmadı |
+| Yayın | **v0.3.0 ve v0.4.0 yayınlandı** (GitHub Releases; son: 16 Ara — katalog düzeltme formu ile) |
 
 14 Aralık 2026'da yeniden kontrol edildi: `cargo test` 164 geçti, `npm test` 26 geçti, `denetle.py` 0 hata. Katalog: 76 oyun, 8 ekip, 217 yama.
 
 ## 4) Yayından önce yapılacaklar (sırayla)
-1. **Katalog adresi yer tutucu.** `uygulama/src-tauri/src/katalog/mod.rs` → `VARSAYILAN_ADRES` içinde `DEPO-ADI` yazıyor; program internetten liste güncellemiyor, içine gömülü kopyayı kullanıyor. Depo gizli olduğu için katalog herkese açık bir yerde durmalı.
+1. ~~**Katalog adresi yer tutucu.**~~ **Tamam (15 Ara):** `VARSAYILAN_ADRES` gerçek raw URL'e bağlandı; repo public yapıldı, program internetten listeyi güncelliyor.
 2. **Dosya sunucusu ve alan adı yok.** `kurulum/indir.rs` → `IZINLI_ALANLAR` = `dosya.turkceyama.invalid`. Katalog şemasındaki desen aynı tutulmalı. Öneri Cloudflare R2 + kendi alan adı.
 3. **İzinler kayıtlı değil.** Ramazan "izin işi tamam" dedi, ama katalogda hiçbir yamada `kurulum` alanı yok. Hangi ekip, hangi yama, hangi tarihte izin verdi: Ramazan'a sorulup `kurulum.izin_tarihi` (ve dosya bilgileri) yazılmalı. Yazılı izin olmadan dosya barındırılmaz.
 4. Denemede kullanılan RDR2 yamasının ekibi (0xDeftones) katalogda yok; dağıtılacaksa ayrıca izin gerekir.
 5. Gerçek sunucudan indirme hiç denenmedi; Program Files altındaki oyunda deneme de yapılmadı.
-6. 0.3.0 `setup.exe` üretilmedi. Üretilip VirusTotal'a yüklenecek (`uygulama/VIRUSTOTAL.md`; içindeki dosya adı hâlâ 0.1.0).
+6. ~~0.3.0 `setup.exe` üretilmedi.~~ **Kısmen tamam:** v0.3.0 ve v0.4.0 paketleri üretildi, GitHub Releases'a yüklendi. VirusTotal'a yükleme yapılmadı (`uygulama/VIRUSTOTAL.md`; içindeki dosya adı hâlâ 0.1.0).
 7. Açık karar: kod imzalama sertifikası (ücretli).
 
 `veri/EKIP_MESAJI.md` eski bir taslaktır ve "dosya dağıtmıyoruz" der; barındırma isteniyorsa bu metin kullanılmamalı.
