@@ -76,4 +76,5 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - Hangar Premium yamalarında fiyat sayfada yok → "fiyat_notu" alanına yazılıyor.
 - Discord şeması `discord.gg/...` kalıbını kabul eder; özel alanlar (ör. discord.elderscrolls.com.tr) "not"a yazılır.
 - **Yeni sürüm yayınlama iş akışı** (0.4.0+ için): 1) `Cargo.toml` + `tauri.conf.json` sürümünü yükselt, 2) kökteki `surum.txt`'yi yeni sürümle güncelle, 3) `uygulama` içinde `npm run tauri build`, 4) GitHub'da `v0.x.0` release oluştur + setup.exe'i asset olarak yükle. **Not:** GitHub API asset adlarındaki boşluk/Türkçe karakteri noktaya çeviriyor; ASCII ad (`Turkce_Yama_Rehberi_...`) ver, Türkçe olanı `label` alanına yaz (release sayfasında label görünür).
+- **Workflow push için token'da `workflow` yetkisi şart:** kayıtlı PAT bunu vermiyor; `.github/workflows/*` içeren commit (95d9efd) push reddedildi. GitHub → Settings → Developer settings → Personal access tokens → token'ı düzenle → `workflow` kutusunu işaretle, sonra push edilir.
 - Sürüm kontrolü yalnızca bilgi verir: `surum.txt`'deki numara kurulu sürümden büyükse "Yeni sürüm var" yazısı çıkar; indirme bağlantısı `releases/latest`'e gider.
