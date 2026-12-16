@@ -1,7 +1,7 @@
 {
  "$schema": "./katalog.schema.json",
  "sema_surumu": 1,
- "katalog_tarihi": "2026-12-15",
+ "katalog_tarihi": "2026-12-16",
  "oyunlar": [
   {
    "id": "call-of-duty-modern-warfare-4",
@@ -500,6 +500,60 @@
    "ad": "Minecraft Dungeons",
    "steam_appid": 1672970,
    "resmi_turkce": false
+  },
+  {
+   "id": "soma",
+   "ad": "SOMA",
+   "steam_appid": 282140,
+   "resmi_turkce": false
+  },
+  {
+   "id": "what-remains-of-edith-finch",
+   "ad": "What Remains of Edith Finch",
+   "steam_appid": 501300,
+   "resmi_turkce": false
+  },
+  {
+   "id": "enter-the-gungeon",
+   "ad": "Enter the Gungeon",
+   "steam_appid": 311690,
+   "resmi_turkce": false
+  },
+  {
+   "id": "ultrakill",
+   "ad": "ULTRAKILL",
+   "steam_appid": 1229490,
+   "resmi_turkce": false
+  },
+  {
+   "id": "oxygen-not-included",
+   "ad": "Oxygen Not Included",
+   "steam_appid": 457140,
+   "resmi_turkce": false
+  },
+  {
+   "id": "dont-starve",
+   "ad": "Don't Starve",
+   "steam_appid": 219740,
+   "resmi_turkce": false
+  },
+  {
+   "id": "bendy-and-the-ink-machine",
+   "ad": "Bendy and the Ink Machine",
+   "steam_appid": 622650,
+   "resmi_turkce": false
+  },
+  {
+   "id": "bioshock-infinite",
+   "ad": "BioShock Infinite",
+   "steam_appid": 8870,
+   "resmi_turkce": false
+  },
+  {
+   "id": "mafia-ii-definitive-edition",
+   "ad": "Mafia II: Definitive Edition",
+   "steam_appid": 1030830,
+   "resmi_turkce": false
   }
  ],
  "ekipler": [
@@ -566,6 +620,11 @@
    "id": "gta-tr",
    "ad": "GTA TR (Universal Türkçe Yama)",
    "site": "https://gtatr.com"
+  },
+  {
+   "id": "oyun-ceviri",
+   "ad": "Oyun Çeviri",
+   "site": "https://oyunceviri.com"
   }
  ],
  "yamalar": [
@@ -3432,6 +3491,141 @@
    "yontem": "bilinmiyor",
    "link": "https://hangarceviri.com/turkce-yama/minecraft-dungeons-turkce-yama/197",
    "son_kontrol_tarihi": "2026-12-15"
+  },
+  {
+   "id": "soma--hangar-ceviri",
+   "oyun_id": "soma",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/soma-turkce-yama/210",
+   "guncelleme_tarihi": "2026-10-15",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "what-remains-of-edith-finch--hangar-ceviri",
+   "oyun_id": "what-remains-of-edith-finch",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/what-remains-of-edith-finch-turkce-yama/309",
+   "guncelleme_tarihi": "2026-12-05",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "enter-the-gungeon--hangar-ceviri",
+   "oyun_id": "enter-the-gungeon",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/enter-the-gungeon-turkce-yama/337",
+   "guncelleme_tarihi": "2026-09-21",
+   "son_kontrol_tarihi": "2026-12-16",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "ultrakill--hangar-ceviri",
+   "oyun_id": "ultrakill",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/ultrakill-turkce-yama/108",
+   "guncelleme_tarihi": "2026-08-01",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur",
+    "Yamanın uyumlu olduğu sürüm: erken erişim (Steam)"
+   ]
+  },
+  {
+   "id": "oxygen-not-included--hangar-ceviri",
+   "oyun_id": "oxygen-not-included",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/oxygen-not-included-turkce-yama/239",
+   "guncelleme_tarihi": "2026-11-11",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "dont-starve--hangar-ceviri",
+   "oyun_id": "dont-starve",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/don-t-starve-turkce-yama/178",
+   "guncelleme_tarihi": "2026-10-29",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "bendy-and-the-ink-machine--hangar-ceviri",
+   "oyun_id": "bendy-and-the-ink-machine",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/bendy-and-the-ink-machine-turkce-yama/10",
+   "guncelleme_tarihi": "2023-05-17",
+   "son_kontrol_tarihi": "2026-12-16",
+   "uyarilar": [
+    "Eski sayfa biçimi; kurulum kendi aracı (.exe) ile yapılıyor",
+    "Durum: güncel değil (sayfa 2023 tarihli)"
+   ]
+  },
+  {
+   "id": "bioshock-infinite--hangar-ceviri",
+   "oyun_id": "bioshock-infinite",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://hangarceviri.com/turkce-yama/bioshock-infinite-turkce-yama/163",
+   "guncelleme_tarihi": "2026-10-12",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisiyle kurulur"
+   ]
+  },
+  {
+   "id": "mafia-ii-definitive-edition--oyun-ceviri",
+   "oyun_id": "mafia-ii-definitive-edition",
+   "ekip_id": "oyun-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "yama_surumu": "v1.0",
+   "link": "https://turkceyama.com/mafia-ii-definitive-edition-turkce-yama",
+   "guncelleme_tarihi": "2026-05-06",
+   "son_kontrol_tarihi": "2026-12-16",
+   "uyarilar": [
+    "Steam ve Epic Games sürümleriyle uyumlu",
+    "3 hikâye DLC'sinin çevirisi yamaya dahil"
+   ]
   }
  ]
 }

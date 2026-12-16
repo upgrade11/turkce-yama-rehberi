@@ -48,7 +48,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Yayına hazırlık — 15 Ara: **GitHub Releases v0.3.0 yayınlandı** (https://github.com/upgrade11/turkce-yama-rehberi/releases/tag/v0.3.0), kurulum paketi asset olarak yüklendi.
 
 ### C. Uzun vade — 2. sürüm
-- [ ] Epic / GOG oyun tarama
+- [x] Epic / GOG oyun tarama — 16 Ara: **9 oyun doğrulandı ve kataloğa eklendi** (SOMA, Edith Finch, Enter the Gungeon, ULTRAKILL, Oxygen Not Included, Don't Starve, Bendy, BioShock Infinite, Mafia II DE) + "Oyun Çeviri" ekibi. Hepsi resmî Türkçesiz (Steam API ile teyit), yama sayfaları tek tek doğrulandı. Detay: `veri/ADAY_EPIC_GOG.md`. Not: gog_id/epic_id alanları bilinçli boş bırakıldı (GOG API erişilemezdi).
 - [ ] Xbox/Game Pass, EA app, Ubisoft Connect (PLAN_V1'de bilinçli dışarıda)
 - [ ] Katalog editörü: kataloğu programın içinden düzeltme önerisi gönderme
 
