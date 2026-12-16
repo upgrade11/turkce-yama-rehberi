@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ornekEkip, ornekKart, ornekOyun } from "../api/ornek_veri";
 import type { KartsizKurulum, OyunEslesmesi } from "../api/tipler";
-import { kuruluSatirlar } from "../mantik/kurulu";
+import { disaAktarMetni, kuruluSatirlar } from "../mantik/kurulu";
 
 const a = ornekEkip("a", "A");
 const oyun = (ad: string, kimlik: string, ...kartlar: OyunEslesmesi["kartlar"]): OyunEslesmesi => ({
@@ -26,5 +26,12 @@ describe("kurulu yamalar listesi", () => {
     const s = kuruluSatirlar([oyun("Beta", "steam:2", ornekKart(a, {}, "uyumlu", "kurulu"))], [kartsiz]);
     expect(s.map((x) => x.oyun_adi)).toEqual(["Alfa", "Beta"]);
     expect(s[0].ekip_adi).toBe("y-x"); // ekip adı yoksa yama kimliği gösterilir
+  });
+  it("dışa aktarma metni başlık + numaralı satırlar üretir; boş listede boş döner", () => {
+    expect(disaAktarMetni([])).toBe("");
+    const s = kuruluSatirlar([oyun("Oyun", "steam:1", ornekKart(a, { yama_surumu: "v1.2" }, "uyumlu", "kurulu"))], []);
+    const m = disaAktarMetni(s);
+    expect(m.startsWith("Türkçe Yama Rehberi — Kurulu yamalar (1)")).toBe(true);
+    expect(m).toContain("1. Oyun — A · v1.2");
   });
 });

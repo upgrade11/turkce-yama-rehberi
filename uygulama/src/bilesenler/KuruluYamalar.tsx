@@ -1,6 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { KartsizKurulum, OyunEslesmesi } from "../api/tipler";
-import { kuruluSatirlar } from "../mantik/kurulu";
+import { disaAktarMetni, kuruluSatirlar } from "../mantik/kurulu";
 import { EYLEM_YAZI, eylemler, surumYaz } from "../mantik/kurulum";
 import { tarihYaz } from "../mantik/metin";
 import { KartKurulumu, IlerlemeCubugu, type KurulumDenetimi } from "./Kurulum";
@@ -17,6 +17,27 @@ interface Props {
 /** Kurulu yamalar sayfası: bu bilgisayarda kayıtlı tüm Türkçe yamalar, tek listede. */
 export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d, linkAc }: Props) {
   const satirlar = useMemo(() => kuruluSatirlar(eslesmeler, kartsiz), [eslesmeler, kartsiz]);
+  const [kopyaNotu, setKopyaNotu] = useState<string | null>(null);
+
+  /** Listeyi panoya kopyalar; pano yoksa .txt indirir. */
+  async function disaAktar() {
+    const metin = disaAktarMetni(satirlar);
+    if (!metin) return;
+    try {
+      await navigator.clipboard.writeText(metin);
+      setKopyaNotu("Kopyalandı!");
+    } catch {
+      const blob = new Blob([metin], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kurulu-yamalar.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      setKopyaNotu("Dosya indirildi!");
+    }
+    setTimeout(() => setKopyaNotu(null), 2500);
+  }
 
   return (
     <div className="view">
@@ -28,6 +49,11 @@ export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d, linkAc }: Pr
             <p className="kur-not" style={{ marginTop: 12 }}>{satirlar.length} kurulu Türkçe yama var.</p>
           )}
         </div>
+        {satirlar.length > 0 && (
+          <button className="btn btn-ghost" onClick={() => void disaAktar()} title="Paylaşılabilir düz metin olarak kopyalar; pano kullanılamazsa .txt indirir">
+            {kopyaNotu ?? "Listeyi kopyala"}
+          </button>
+        )}
       </section>
 
       {satirlar.length === 0 ? (

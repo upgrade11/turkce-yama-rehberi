@@ -1,6 +1,7 @@
 // "Kurulu yamalar" sayfasının saf kararı: bu bilgisayarda kayıtlı tüm kurulumlar.
 import type { KartsizKurulum, KurulumDurumu, OyunEslesmesi } from "../api/tipler";
 import { kayitli } from "./kurulum";
+import { tarihYaz } from "./metin";
 
 export interface KuruluSatir {
   oyun_kimlik: string;
@@ -44,4 +45,16 @@ export function kuruluSatirlar(eslesmeler: OyunEslesmesi[], kartsiz: KartsizKuru
     });
   }
   return satirlar.sort((a, b) => a.oyun_adi.localeCompare(b.oyun_adi, "tr"));
+}
+
+/** Kurulu yamaların paylaşılabilir düz metni (kopyala/dışa aktarma için). Boş listede boş dizi döner. */
+export function disaAktarMetni(satirlar: KuruluSatir[]): string {
+  if (satirlar.length === 0) return "";
+  const govde = satirlar.map((s, i) => {
+    const parcalar = [`${i + 1}. ${s.oyun_adi} — ${s.ekip_adi}`];
+    if (s.surum) parcalar.push(`v${String(s.surum).replace(/^v/i, "")}`);
+    if (s.tarih) parcalar.push(tarihYaz(s.tarih.slice(0, 10)));
+    return parcalar.join(" · ");
+  });
+  return [`Türkçe Yama Rehberi — Kurulu yamalar (${satirlar.length})`, "", ...govde].join("\n");
 }
