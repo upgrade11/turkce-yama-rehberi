@@ -51,6 +51,9 @@ export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d, linkAc }: Pr
                     {[s.ekip_adi, surumYaz(s.surum), s.tarih ? `${tarihYaz(s.tarih.slice(0, 10))} tarihinde kuruldu` : null]
                       .filter(Boolean).join(" · ")}
                   </div>
+                  {s.durum === "kurulu_eski" && (
+                    <span className="badge b-paid" style={{ marginTop: 6 }} title="Bu yamanın yeni bir sürümü var">Güncelleme var</span>
+                  )}
                 </div>
                 {benim && d.aktif ? (
                   <IlerlemeCubugu islem={d.aktif} iptal={d.iptal} />
