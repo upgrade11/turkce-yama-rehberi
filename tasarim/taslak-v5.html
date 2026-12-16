@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkçe Yama Rehberi — v5 Taslak: Spotlight</title>
+<style>
+  :root{
+    --zemin:#0C0E13;
+    --panel:#14171F;
+    --panel-2:#1A1E29;
+    --cizgi:rgba(255,255,255,.08);
+    --metin:#E8EAF0;
+    --soluk:#8B93A7;
+    --pasif:#565D6E;
+    --lale:#FF4757;
+    --mavi:#5B8CFF;
+    --yesil:#4ADE80;
+    --sans:'Segoe UI',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--zemin);color:var(--metin);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+
+  /* arka planda çok sakin ışık halesi */
+  . hale{position:fixed;top:-260px;left:50%;transform:translateX(-50%);width:900px;height:520px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,71,87,.13),transparent 70%)}
+
+  .üst{width:100%;max-width:760px;display:flex;align-items:center;padding:22px 24px;font-size:13px;color:var(--soluk)}
+  .logo{font-weight:700;color:var(--metin);letter-spacing:.2px}
+  .logo b{color:var(--lale)}
+  .üst nav{margin-left:auto;display:flex;gap:18px}
+  .üst a{color:var(--soluk);text-decoration:none}
+  .üst a:hover{color:var(--metin)}
+
+  /* ——— MERKEZ: tek arama ——— */
+  .merkez{width:100%;max-width:760px;padding:9vh 24px 0;text-align:center;position:relative;z-index:1}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,var(--lale),#FF8A65);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .alt-başlık{color:var(--soluk);font-size:14px;margin-top:8px}
+
+  .arama{margin-top:28px;position:relative}
+  .arama input{width:100%;background:var(--panel);border:1px solid var(--cizgi);border-radius:14px;
+    padding:17px 60px 17px 50px;font-size:16px;color:var(--metin);font-family:var(--sans);outline:none;
+    box-shadow:0 8px 40px rgba(0,0,0,.35)}
+  .arama input:focus{border-color:rgba(255,71,87,.55)}
+  .arama input::placeholder{color:var(--pasif)}
+  .arama .ikon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--soluk);font-size:16px}
+  .kmbt{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--panel-2);border:1px solid var(--cizgi);
+    border-radius:7px;padding:4px 9px;font-size:11.5px;color:var(--soluk)}
+
+  .hızlılar{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .chip{background:none;border:1px solid var(--cizgi);color:var(--soluk);font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .chip:hover{color:var(--metin);border-color:rgba(255,255,255,.2)}
+
+  /* ——— SONUÇ ÖNİZLEME (arama yazınca açılır gibi gösterilir) ——— */
+  .sonuç{margin-top:14px;background:var(--panel);border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;text-align:left}
+  .sonuç-satır{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--cizgi)}
+  .sonuç-satır.son{border-bottom:none;background:var(--panel-2)}
+  .kapak{width:38px;height:38px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .k1{background:linear-gradient(135deg,#3E5C8F,#20304F)}
+  .k2{background:linear-gradient(135deg,#8F5C3E,#4F3020)}
+  .k3{background:linear-gradient(135deg,#5C8F6A,#204F30)}
+  .sonuç-adı{flex:1;font-size:14px;font-weight:600}
+  .sonuç-adı small{display:block;color:var(--pasif);font-weight:400;font-size:11.5px;margin-top:2px}
+  .tr-rozet{font-size:10.5px;font-weight:700;color:var(--yesil);border:1px solid rgba(74,222,128,.35);padding:3px 8px;border-radius:999px;flex:none}
+  .kur-küçük{background:var(--lale);color:#fff;border:none;font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:8px;cursor:pointer;flex:none}
+
+  /* ——— ALT ŞERİT: durum bilgisi ——— */
+  .durum{margin-top:auto;width:100%;max-width:760px;display:flex;gap:26px;padding:26px 24px;color:var(--pasif);font-size:12.5px;border-top:1px solid var(--cizgi)}
+  .durum b{color:var(--soluk)}
+</style>
+</head>
+<body>
+<div class="hale"></div>
+
+<div class="üst">
+  <span class="logo">Türkçe Yama <b>Rehberi</b></span>
+  <nav><a href="#">Katalog</a><a href="#">Oyunlarım</a><a href="#">Ayarlar</a></nav>
+</div>
+
+<div class="merkez">
+  <h1>Oyununu ara, <span>Türkçesini kur.</span></h1>
+  <p class="alt-başlık">246 yama · 104 oyun — tek arama kutusu yeter.</p>
+
+  <div class="arama">
+    <span class="ikon">⌕</span>
+    <input placeholder="Skyrim yaz ve Enter'a bas…" autofocus>
+    <span class="kmbt">Ctrl+K</span>
+  </div>
+
+  <div class="hızlılar">
+    <button class="chip">Popüler</button>
+    <button class="chip">Bu hafta güncellenenler</button>
+    <button class="chip">Elle çeviri</button>
+    <button class="chip">Çok oyunculu</button>
+  </div>
+
+  <div class="sonuç">
+    <div class="sonuç-satır son">
+      <div class="kapak k1">🗡</div>
+      <div class="sonuç-adı">The Elder Scrolls V: Skyrim SE<small>Elder Scrolls Türkiye · 12 gün önce güncellendi</small></div>
+      <span class="tr-rozet">%100 TR</span>
+      <button class="kur-küçük">Kur</button>
+    </div>
+    <div class="sonuç-satır">
+      <div class="kapak k2">🐎</div>
+      <div class="sonuç-adı">Red Dead Redemption 2<small>0xDeftones · 3 hafta önce güncellendi</small></div>
+      <span class="tr-rozet">%100 TR</span>
+      <button class="kur-küçük">Kur</button>
+    </div>
+    <div class="sonuç-satır">
+      <div class="kapak k3">🎮</div>
+      <div class="sonuç-adı">Battlefield 6<small>Apex Türkçe Yama · 21 gün önce güncellendi</small></div>
+      <span class="tr-rozet">%95 TR</span>
+      <button class="kur-küçük">Kur</button>
+    </div>
+  </div>
+</div>
+
+<div class="durum">
+  <span><b>Katalog:</b> her gün otomatik denetlenir ✓</span>
+  <span><b>Kurulumlar:</b> 41.208</span>
+  <span>Sürüm 0.5.0</span>
+</div>
+
+</body>
+</html>

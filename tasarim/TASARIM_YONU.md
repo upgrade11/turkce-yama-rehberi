@@ -174,3 +174,55 @@ Başlıklar ve oyun adları serif: Georgia/'Times New Roman' (çevrimdışı gü
 3. Kurulum akışının sonuna mühür animasyonu (mevcut `Kurulum.tsx` state'i kullanılır).
 4. YanMenu kaldırılır → DurumCubugu üst nav'a dönüşür.
 5. "Hareketi azalt" açıkken: flip anında metin değiştirir, mühür animasyonsuz belirir.
+
+---
+
+# v4 — "Editoryal" (16 Ara 2026, özgünlük adayı 2)
+
+## Fikir: program bir gazete/dergi gibi
+Rakiplerin TAMAMI koyu; açık renk bu pazarda başlı başına özgünlük. Kullanım akışı: ara → manşetteki büyük yamayı gör → tek tıkla kur. Görsel kalabalık yok: tek manşet + iki kolon (son güncellenenler, en çok kurulanlar).
+
+## Öğe listesi
+- Açık krem zemin `#F6F0E3`, mürekkep `#201A12`, olgun lale kırmızısı `#C93A2E` (baskı hissi için koyu ton).
+- Gazete başlık şeridi: çift çizgi, italik serif logo, tarih+istatistik satırı.
+- Manşet: haftanın yaması — dev serif başlık + alıntı bloğu (TR replik büyük, EN altta soluk) + "Yamayı Kur" tek düğme. Yanında kütüphane kaydı kutusu (platform/tür/yöntem/sürüm).
+- Arama üstte sade bir şerit; filtreler düz buton çipleri.
+- Alt kolonlar: numaralı satır listesi (fiş değil, dergi satırı) + sayaçlı "en çok kurulanlar".
+
+## Kullanım notu
+Manşet = "vitrin", liste = "keşif". Yeni gelen kullanıcı tek ekranda hem popüler yamayı görür hem arar. Kalabalık riski: manşet+2 kolon dışında içerik yok — bilinçli olarak az tutuldu.
+
+## Canlı örnek
+`tasarim/taslak-v4.html` · ekran görüntüsü scratchpad `v4-editoryal.png`.
+
+---
+
+# v5 — "Spotlight" (16 Ara 2026, özgünlük adayı 3)
+
+## Fikir: tek arama kutusu her şey
+Kullanıcının %90 ihtiyacı şu: oyun adı → yama → kur. Arayüz buna indirgenir: ekranın merkezinde dev arama (Ctrl+K), altında hızlı filtre çipleri, yazınca sonuç satırları açılır. Linear/Raycast modernitesi; koyu ama "gamer" değil, "yazılım ürünü" hissi.
+
+## Öğe listesi
+- Zemin `#0C0E13`, panel `#14171F`; tek vurgu lale `#FF4757` + çok sakin kırmızı ışık halesi (radial-gradient, %13 opaklık).
+- Başlık: "Oyununu ara, Türkçesini kur." — gradyan vurgulu. Tek cümlelik değer önerisi.
+- Arama kutusu: 17px padding, yumuşak gölge, odakta lale kenarlık; sağda Ctrl+K rozeti.
+- Sonuç satırları: mini kapak (emoji+degrade), ad+ekip+tarih, "%100 TR" yeşil rozet, tek "Kur" düğmesi.
+- Alt şerit: katalog güveni ("her gün denetlenir ✓") + kurulum sayacı — Apex'in dev sayı showcaseleri yerine tek satır.
+
+## Kullanım notu
+Sıfır karar yorgunluğu: açılışta tek eylem (yaz). Keşif ikinci planda (çipler + sonuç listesi) — keşif seven kullanıcı Katalog sekmesine geçer. Kalabalık riski en düşük olan tasarım bu.
+
+## Canlı örnek
+`tasarim/taslak-v5.html` · ekran görüntüsü scratchpad `v5-spotlight.png`.
+
+---
+
+# v3/v4/v5 karşılaştırma (karar için)
+| | v3 Kataloğu | v4 Editoryal | v5 Spotlight |
+|---|---|---|---|
+| Özgünlük | Yüksek (fiş metaforu, EN→TR flipi, mühür) | Yüksek (pazarın tek açık teması) | Orta-Yüksek (modern ama Linear benzeri) |
+| Kullanım netliği | İyi (liste+flip) | İyi (manşet+arama) | En iyi (tek arama) |
+| Görsel sadelik | Orta | Orta | En yüksek |
+| Risk | Tipografik, bazılarına soğuk gelebilir | Az içerik gösterir | Rakip modern ürünlere benzeyebilir |
+
+Öneri: **v5 iskelet + v3 imzaları** birleştirilebilir (Spotlight arama merkezi, fişlerde EN→TR flipi ve mühür). Karar kullanıcıda.

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkçe Yama Rehberi — v4 Taslak: Editoryal</title>
+<style>
+  :root{
+    --kagit:#F6F0E3;      /* açık krem */
+    --mürekkep:#201A12;   /* koyu mürekkep */
+    --soluk:#7A6F5D;
+    --cizgi:rgba(32,26,18,.14);
+    --lale:#C93A2E;       /* olgun lale kırmızısı (basılı) */
+    --yesil:#3E7D57;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--kagit);color:var(--mürekkep);font-family:var(--sans)}
+
+  /* ——— MASTHEAD (gazete başlık şeridi) ——— */
+  .masthead{max-width:1080px;margin:0 auto;padding:26px 32px 14px;text-align:center;border-bottom:3px double var(--mürekkep)}
+  .masthead h1{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:.5px}
+  .masthead h1 b{color:var(--lale)}
+  .masthead .tarih-satır{display:flex;justify-content:center;gap:26px;margin-top:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+
+  /* ——— MANŞET: haftanın yaması ——— */
+  .manşet{max-width:1080px;margin:0 auto;padding:36px 32px 8px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;border-bottom:1px solid var(--cizgi)}
+  .manşet-sol .etiket{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lale);font-weight:700}
+  .manşet-sol h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.05;margin-top:10px}
+  .alıntı{margin-top:22px;border-left:3px solid var(--lale);padding:6px 0 6px 18px}
+  .alıntı .tr{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45}
+  .alıntı .en{color:var(--soluk);font-size:13px;margin-top:6px}
+  .manşet-meta{margin-top:20px;display:flex;gap:18px;align-items:center;font-size:13px;color:var(--soluk)}
+  .kur-büyük{background:var(--mürekkep);color:var(--kagit);border:none;font-size:15px;font-weight:600;padding:14px 34px;border-radius:2px;cursor:pointer;letter-spacing:.03em}
+  .kur-büyük:hover{background:var(--lale)}
+
+  /* manşet sağ: fiş bilgisi */
+  .fiş-kutu{border:1px solid var(--cizgi);padding:22px;font-size:13.5px;line-height:2;align-self:start;background:rgba(255,255,255,.35)}
+  .fiş-kutu h3{font-family:var(--serif);font-weight:400;font-size:16px;border-bottom:1px solid var(--cizgi);padding-bottom:8px;margin-bottom:10px;letter-spacing:.02em}
+  .fiş-kutu b{color:var(--mürekkep)}
+  .fiş-kutu span{color:var(--soluk)}
+
+  /* ——— KOLONLAR: son güncellemeler + en çok kurulanlar ——— */
+  .kolonlar{max-width:1080px;margin:26px auto 70px;padding:0 32px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+  .başlık-küçük{font-family:var(--serif);font-weight:400;font-size:19px;border-bottom:3px double var(--mürekkep);padding-bottom:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+  .başlık-küçük small{font-family:var(--sans);font-size:11px;color:var(--soluk);letter-spacing:.1em;text-transform:uppercase}
+
+  .satır{display:flex;gap:16px;padding:15px 2px;border-bottom:1px solid var(--cizgi);align-items:center}
+  .satır-no{font-family:var(--serif);font-style:italic;color:var(--soluk);width:26px;font-size:14px;flex:none}
+  .satır-adı{flex:1;min-width:0}
+  .satır-adı h4{font-weight:600;font-size:15px}
+  .satır-adı p{font-family:var(--serif);font-style:italic;color:var(--soluk);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rozet{font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:2px;flex:none}
+  .ücretsiz{color:var(--yesil);border:1px solid rgba(62,125,87,.45)}
+  .makine{color:var(--soluk);border:1px solid var(--cizgi)}
+
+  .liste-sayı{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--cizgi);font-size:14px}
+  .liste-sayı b{font-family:var(--serif);font-weight:400}
+  .liste-sayı span{color:var(--soluk);font-variant-numeric:tabular-nums}
+
+  /* ——— ARAMA (sade, manşetin üstünde değil ama sayfada) ——— */
+  .ara-satır{max-width:1080px;margin:26px auto 0;padding:0 32px;display:flex;gap:10px}
+  .ara-kutu{flex:1;background:#fff;border:1px solid var(--cizgi);border-radius:2px;padding:13px 16px;font-size:14.5px;color:var(--mürekkep);font-family:var(--sans)}
+  .ara-kutu::placeholder{color:var(--soluk)}
+  .filtre{background:none;border:1px solid var(--cizgi);border-radius:2px;padding:0 16px;font-size:13px;color:var(--mürekkep);cursor:pointer}
+  .filtre.secili{background:var(--mürekkep);color:var(--kagit)}
+
+  footer{max-width:1080px;margin:0 auto;padding:24px 32px 60px;border-top:3px double var(--mürekkep);font-size:12px;color:var(--soluk);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <h1>Türkçe Yama <b>Rehberi</b></h1>
+  <div class="tarih-satır"><span>246 yama · 104 oyun · 16 ekip</span><span>16 Aralık 2026</span><span>Tamamen ücretsiz rehber</span></div>
+</div>
+
+<div class="ara-satır">
+  <input class="ara-kutu" placeholder="Oyun ara — örn. Skyrim, GTA, Disco Elysium…">
+  <button class="filtre secili">Hepsi</button>
+  <button class="filtre">Ücretsiz</button>
+  <button class="filtre">Elle çeviri</button>
+</div>
+
+<div class="manşet">
+  <div class="manşet-sol">
+    <div class="etiket">Haftanın yaması · 12.000+ kurulum</div>
+    <h2>The Elder Scrolls V: Skyrim Special Edition</h2>
+    <div class="alıntı">
+      <div class="tr">„Dragons! (Ejderhalar!)“ — ve bütün diyaloğun Türkçe.</div>
+      <div class="en">Dragonborn! — tam metin çeviri, sesli okuma destekli</div>
+    </div>
+    <div class="manşet-meta">
+      <button class="kur-büyük">Yamayı Kur</button>
+      <span>Elder Scrolls Türkiye · 12 gün önce güncellendi</span>
+    </div>
+  </div>
+  <div class="fiş-kutu">
+    <h3>KÜTÜPHANE KAYDI</h3>
+    <b>Platform:</b> <span>Steam · 2016</span><br>
+    <b>Tür:</b> <span>RPG · açık dünya</span><br>
+    <b>Yöntem:</b> <span>Elle çeviri + makine desteği</span><br>
+    <b>Sürüm:</b> <span>v4.2 (12 Ara 2026)</span><br>
+    <b>Kurulum:</b> <span>Otomatik · tek tık</span>
+  </div>
+</div>
+
+<div class="kolonlar">
+  <div>
+    <div class="başlık-küçük">Son güncellenenler <small>bu hafta</small></div>
+    <div class="satır"><div class="satır-no">01.</div><div class="satır-adı"><h4>Grand Theft Auto V</h4><p>„Los Santos yine aynı: güneş var, trafik var, kaos var.“</p></div><span class="rozet ücretsiz">ÜCRETSİZ</span></div>
+    <div class="satır"><div class="satır-no">02.</div><div class="satır-adı"><h4>Battlefield 6</h4><p>„Takım, hedefi koru!“ — çok oyunculu altyazı yaması</p></div><span class="rozet ücretsiz">ÜCRETSİZ</span><span class="rozet makine">MAKİNE</span></div>
+    <div class="satır"><div class="satır-no">03.</div><div class="satır-adı"><h4>Red Dead Redemption 2</h4><p>„Biz hukukun değil, toprağın adamıyız.“</p></div><span class="rozet ücretsiz">ÜCRETSİZ</span></div>
+    <div class="satır"><div class="satır-no">04.</div><div class="satır-adı"><h4>Disco Elysium — The Final Cut</h4><p>„Sen bir poliçesin. Ve kafandaki sesler konuşuyor.“</p></div><span class="rozet ücretsiz">ÜCRETSİZ</span></div>
+  </div>
+  <div>
+    <div class="başlık-küçük">En çok kurulanlar <small>tüm zamanlar</small></div>
+    <div class="liste-sayı"><b>Skyrim SE — Türkçe Yama</b><span>12.430</span></div>
+    <div class="liste-sayı"><b>GTA V — Türkçe Yapımcı Yamaları</b><span>9.875</span></div>
+    <div class="liste-sayı"><b>RDR2 — 0xDeftones Yaması</b><span>7.102</span></div>
+    <div class="liste-sayı"><b>Disco Elysium — PSYama</b><span>4.566</span></div>
+    <div class="liste-sayı"><b>Battlefield 6 — Apex Türkçe</b><span>3.980</span></div>
+  </div>
+</div>
+
+<footer><span>Türkçe Yama Rehberi — topluluk tarafından, topluluk için.</span><span>Katalog her gün denetlenir ✓</span></footer>
+
+</body>
+</html>
