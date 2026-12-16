@@ -31,6 +31,7 @@ pub fn run() {
             komutlar::elle_oyun_ekle,
             komutlar::elle_oyun_sil,
             komutlar::link_ac,
+            komutlar::oyunu_baslat,
             komutlar::program_surumu,
             komutlar::steam_son_guncelleme,
             komutlar::yama_kur,

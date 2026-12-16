@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { KartsizKurulum, OyunEslesmesi, YamaKarti } from "../api/tipler";
+import { oyunu_baslat } from "../api/komutlar";
 import { useFlip } from "../hooklar/hareket";
 import { bas2, bugunNo, gunOnce, kisaEkipAdi, onceYaz, renkTonu, tarihYaz } from "../mantik/metin";
 import { steamGorsel } from "../mantik/gorsel";
@@ -276,6 +277,15 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
                 {son && <span className="badge b-glass">Son yama {tarihYaz(son)}</span>}
               </div>
             )}
+            <div style={{ marginTop: 16 }}>
+              <button
+                className="btn btn-ac"
+                title={oyun.steam_appid != null ? "Steam üzerinden başlatır" : "Oyun klasörünü açar"}
+                onClick={() => { void oyunu_baslat(oyun.steam_appid, oyun.klasor).catch(() => {}); }}
+              >
+                <Ikon ad="sag" />Oyunu başlat
+              </button>
+            </div>
           </div>
         </div>
       </section>

@@ -51,6 +51,11 @@ export async function ilerleme_dinle(f: (i: KurulumIlerleme) => void): Promise<(
 export function link_ac(url: string): Promise<void> {
   return invoke("link_ac", { url });
 }
+/** Oyunu başlat: Steam appid varsa steam://run, yoksa klasör açılır (Rust'ta). */
+export function oyunu_baslat(steam_appid: number | null, klasor: string): Promise<void> {
+  if (SAHTE_VERI) return Promise.resolve();
+  return invoke("oyunu_baslat", { steamAppid: steam_appid, klasor });
+}
 export function program_surumu(): Promise<ProgramSurumu> {
   return invoke("program_surumu");
 }

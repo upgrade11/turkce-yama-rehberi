@@ -137,6 +137,25 @@ pub fn link_ac(app: tauri::AppHandle, url: String) -> Result<(), UygulamaHatasi>
     app.opener().open_url(url, None::<&str>).map_err(|_| hata())
 }
 
+/// Oyunu başlat: Steam appid varsa steam://run ile Steam üzerinden, değilse klasörü aç.
+#[tauri::command]
+pub fn oyunu_baslat(app: tauri::AppHandle, steam_appid: Option<u32>, klasor: String) -> Result<(), UygulamaHatasi> {
+    use tauri_plugin_opener::OpenerExt;
+    if let Some(id) = steam_appid {
+        if app.opener().open_url(format!("steam://run/{id}"), None::<&str>).is_ok() {
+            return Ok(());
+        }
+    }
+    // Steam açılamadı ya da oyun Steam dışı: klasörü aç.
+    let yol = std::path::PathBuf::from(&klasor);
+    if !yol.exists() {
+        return Err(UygulamaHatasi::yeni("klasor_yok", "Oyun klasörü bulunamadı."));
+    }
+    app.opener()
+        .open_path(klasor, None::<&str>)
+        .map_err(|_| UygulamaHatasi::yeni("baslatilamadi", "Oyun başlatılamadı."))
+}
+
 /// Steam oyununun yerel son güncelleme zamanı (Unix saniyesi); bilinmiyorsa null.
 #[tauri::command]
 pub fn steam_son_guncelleme(klasor: String, steam_appid: u32) -> Option<u64> {
