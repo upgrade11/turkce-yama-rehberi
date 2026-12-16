@@ -41,7 +41,7 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 - Kurulum kaydı (`kurulum.json`) bozulursa ya da oyun klasörü silinirse kaldırma yapılamaz.
 - Kurulum sürerken pencere kapatılırsa uyarı yok; sonraki açılışta "Geri al" çıkar.
 - Güncellemede yeni yama kurulamazsa oyun yamasız kalır.
-- GitHub Actions otomatik denetimi kurulu: `.github/workflows/denetim.yml` (her push'ta) ve `link-kontrolu.yml` (aylık, kırık link varsa Issue açar).
+- GitHub Actions otomatik denetimi kurulu ve çalışıyor: `.github/workflows/denetim.yml` (her push'ta; ilk run 16 Ara'da yeşil), `link-kontrolu.yml` (aylık, kırık link varsa Issue açar). Push için düz `git push origin main` yeterli (credential helper sadeleştirildi, token'a `workflow` yetkisi eklendi).
 - Ekip düzeyinde izin takibi (`Ekip.izin_durumu`) 14 Aralık'ta katalogdan kaldırıldı; kurulabilirlik yalnızca yamadaki `kurulum` alanına bağlı.
 
 ## 6) Komutlar (PowerShell, proje kökünden)
