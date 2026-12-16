@@ -73,11 +73,11 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Katalog şemasına `dublaj_var` alanı + kartlarda/detayda rozet — ✅ 16 Ara: yama düzeyine isteğe bağlı `dublaj_var` (boolean) eklendi; keşfet/spotlight kartlarında 🎙 Dublaj çipi, detay sayfasında rozet. Şema geriye uyumlu (sema_surumu değişmedi), denetle.py 0 hata. QC: tsc temiz, vitest 41/41, cargo test 165/165.
 - [x] "Türkçesi beklenenler" listesi — 16 Ara: katalog şemasına `beklenenler` alanı eklendi (id/ad zorunlu, steam_appid/kaynak_link/not opsiyonel; yama çıkınca kayıttan silinir). Denetleyici id tekiliğini kontrol ediyor. Uygulamada "Öne Çıkanlar" sayfasında kompakt bölüm olarak görünüyor. İlk 4 kayıt: Undertale (çevriliyor %4), R.E.P.O. (testte, %100), Slime Rancher 2 (testte, %100), Welcome to the Game III (dublaj hazırlanıyor). QC: denetle.py 0 hata, vitest 41/41, tsc temiz, cargo test 165/165.
 
-#### Faz 3 — Özellik tamamlama
+#### Faz 3 — Özellik tamamlama (TAMAMLANDI ✅ 16 Ara)
 - [x] Yama karşılaştırma görünümü — ✅ 16 Ara: detay sayfasında 2+ yamalı oyunlarda Zaman Çizgisi ile Pusula arasında "Hızlı karşılaştırma" tablosu (ücret, yöntem+dublaj, sürüm, son güncelleme, kurulum). ⭐ Önerilen sütunu Pusulası sıralamasının birincisiyle aynı; öncelik seçiliyken vurgulanıyor. QC: tsc temiz, vitest 41/41, headless ekran görüntüsüyle doğrulandı.
 - [x] Yama güncelleme uyarıları — ✅ 16 Ara: Kurulu Yamalar sayfasında eski sürüm kuruluysa sarı "Güncelleme var" rozeti; yanındaki "Güncelle" düğmesi tek tıkla yeniden kuruyor (altyapı zaten hazırdı, eksik olan görünür uyarıydı). QC: tsc temiz, vitest 41/41.
 - [x] Programdan oyunu başlat — ✅ 16 Ara: detay sayfasının başlığına "Oyunu başlat" düğmesi eklendi. Steam appid varsa `steam://run/APPID` ile Steam başlatır; Steam dışı/elle eklenen oyunlarda (ya da Steam açılmazsa) oyun klasörünü açar. Rust'ta yeni `oyunu_baslat` komutu. QC: tsc temiz, vitest 41/41, cargo test 165/165.
-- [ ] Kurulu yama listesini dışa aktarma / paylaşılabilir metin
+- [x] Kurulu yama listesi dışa aktarma — ✅ 16 Ara: Kurulu Yamalar sayfasına "Listeyi kopyala" düğmesi eklendi; numaralı, paylaşılabilir düz metin üretir (oyun — ekip · sürüm · kurulum tarihi). Pano kullanılamazsa .txt olarak indirir. QC: tsc temiz, vitest 42/42.
 
 #### Faz 4 — Deneysel imza özellik
 - [ ] 🎬 Oyun açılışında bizim logomuz/yükleme barımız: evrensel çözüm zor (oyun başına dosya değişimi veya "eşlikçi başlatıcı" modu gerekir); önce 2–3 popüler oyunla prototip, tutarsa genişlet. Uzun vade/deneysel.
