@@ -321,3 +321,18 @@ main{padding:0 0 64px 84px}
 .kthumb .fb{font-size:0;padding:0}
 .kinfo{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
 .krow .kur-durum,.krow .kur-dugmeler{margin-top:0}
+
+/* ---------- Katalog öneri formu (OneriFormu) ---------- */
+.oneri{width:560px;max-height:82vh;overflow:auto;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.oneri .p-title{display:flex;align-items:center;gap:8px}
+.oneri-turler{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.oneri-turler input{position:absolute;width:1px;height:1px;opacity:0}
+.oneri-lbl{font-size:12px;font-weight:600;color:var(--text-2)}
+.oneri input:not([type=radio]),.oneri select,.oneri textarea{width:100%;padding:9px 12px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--line-2);color:var(--text)}
+.oneri textarea{resize:vertical}
+.oneri-liste{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--surface-solid)}
+.oneri-liste .pal-it:hover{background:rgba(255,255,255,.07)}
+.oneri-secil{display:flex;align-items:center;gap:10px}
+.oneri-not{font-size:13px;color:var(--text-3)}
+.oneri-onizleme summary{cursor:pointer;font-size:13px;color:var(--text-2)}
+.oneri-onizleme pre{margin-top:8px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:12px;white-space:pre-wrap;color:var(--text-2)}

@@ -50,7 +50,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 ### C. Uzun vade — 2. sürüm
 - [x] Epic / GOG oyun tarama — 16 Ara: **9 oyun doğrulandı ve kataloğa eklendi** (SOMA, Edith Finch, Enter the Gungeon, ULTRAKILL, Oxygen Not Included, Don't Starve, Bendy, BioShock Infinite, Mafia II DE) + "Oyun Çeviri" ekibi. Hepsi resmî Türkçesiz (Steam API ile teyit), yama sayfaları tek tek doğrulandı. Detay: `veri/ADAY_EPIC_GOG.md`. Not: gog_id/epic_id alanları bilinçli boş bırakıldı (GOG API erişilemezdi).
 - [x] Xbox/Game Pass, EA app, Ubisoft Connect taraması — 16 Ara: **12 oyun doğrulandı ve kataloğa eklendi** (Far Cry 5/6, Battlefield V, NFS Heat, AC Unity/Syndicate, Star Wars Outlaws, PoP Lost Crown, MK11, Dishonored 2, Mafia III DE, Avowed) + 4 yeni ekip (Animus Projesi, PSYama, Türkçe Yamalı Ekibi, Rock Erdem). Hepsi resmî Türkçesiz (Steam API ile teyit), yama linkleri tek tek doğrulandı. MSFS 2020 şüpheli olarak bekletildi. Detay: `veri/ADAY_XBOX_EA_UBISOFT.md`.
-- [ ] Katalog editörü: kataloğu programın içinden düzeltme önerisi gönderme
+- [x] Katalog editörü: kataloğu programın içinden düzeltme önerisi gönderme — 16 Ara: Detay sayfasındaki "Bildirin" düğmesi ve Ctrl+K'daki "Katalog düzeltme öner" komutu, yapılandırılmış öneri formunu açıyor (`OneriFormu.tsx`): tür seçimi (oyun bilgisi / yama bilgisi / eksik yama / yeni oyun) + katalogdan oyun/yama seçimi + alan alan karşılaştırma (Mevcut → Önerilen) + canlı GitHub Issues önizleme. Çıktı: önceden dolu issues bağlantısı; hesap gerekmez. Rust'a `katalog_ozet` komutu eklendi (`ozet_hesapla`, ağa gitmez); eski `bildirim.ts` kaldırıldı, kapsamı `mantik/oneri.ts` + testlerine taşındı. QC: tsc 0 hata, vitest 35/35, cargo test 165/165, denetle.py 0 hata, `tauri build` başarılı.
 
 ---
 

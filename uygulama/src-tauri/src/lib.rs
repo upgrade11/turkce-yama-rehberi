@@ -26,6 +26,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             komutlar::oyunlarim,
+            komutlar::katalog_ozet,
             komutlar::katalogu_yenile,
             komutlar::elle_oyun_ekle,
             komutlar::elle_oyun_sil,
@@ -48,5 +49,15 @@ mod testler {
         let m = crate::katalog::GOMULU;
         let k: crate::tipler::Katalog = serde_json::from_str(m).expect("gömülü katalog okunamadı");
         assert_eq!(k.sema_surumu, 1);
+    }
+
+    #[test]
+    fn ozet_hesapla_sayilari_eslestiriyor() {
+        let m = crate::katalog::GOMULU;
+        let k: crate::tipler::Katalog = serde_json::from_str(m).expect("gömülü katalog okunamadı");
+        let o = crate::komutlar::ozet_hesapla(&k);
+        assert_eq!(o.oyunlar.len(), k.oyunlar.len());
+        assert_eq!(o.yamalar.len(), k.yamalar.len());
+        assert_eq!(o.ekipler.len(), k.ekipler.len());
     }
 }

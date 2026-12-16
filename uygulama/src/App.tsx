@@ -11,6 +11,7 @@ import ElleEkle from "./bilesenler/ElleEkle";
 import Filtreler from "./bilesenler/Filtreler";
 import KomutPaleti, { type Komut } from "./bilesenler/KomutPaleti";
 import KuruluYamalar from "./bilesenler/KuruluYamalar";
+import OneriFormu, { type OneriAcilis } from "./bilesenler/OneriFormu";
 import YanMenu, { type Sayfa } from "./bilesenler/YanMenu";
 import {
   IlerlemeCubugu, KartsizPanel, OnayPenceresi, type AktifIslem, type Istek, type KurulumDenetimi,
@@ -42,6 +43,7 @@ function Uygulama() {
   const [sayfa, setSayfa] = useState<Sayfa>("ana");
   const [yeniSurum, setYeniSurum] = useState<YeniSurum | null>(null);
   const [palet, setPalet] = useState(false);
+  const [oneri, setOneri] = useState<OneriAcilis | null>(null);
   const [sov, setSov] = useState(ilkSov);
   const [oyunTarihi, setOyunTarihi] = useState<{ kimlik: string; tarih: string | null } | null>(null);
 
@@ -180,6 +182,7 @@ function Uygulama() {
     { t: "Kurulu yamalar", s: "Bu bilgisayarda kurulu Türkçe yamalar", ikon: "check", calis: () => git("kurulu") },
     { t: "Yeniden tara", s: "Bilgisayardaki oyunları bul", ikon: "scan", calis: () => void tara() },
     { t: "Hareketi azalt", s: azalt ? "Şu an açık — kapatmak için çalıştır" : "Animasyonları kapat", ikon: "calm", calis: hareketDegistir },
+    { t: "Katalog düzeltme öner", s: "Eksik/yanlış katalog bilgisini GitHub üzerinden bildir", ikon: "compass", calis: () => setOneri({}) },
   ];
 
   const oyunTarih = aktif && oyunTarihi?.kimlik === aktif.oyun.kimlik ? oyunTarihi.tarih : null;
@@ -236,7 +239,7 @@ function Uygulama() {
       <main>
         {aktif ? (
           <Detay key={aktif.oyun.kimlik} e={aktif} oyunTarih={oyunTarih} linkAc={linkAc} cikar={() => cikar(aktif.oyun.kimlik)} geri={() => setSecili(null)}
-            kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} />
+            kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} onerAc={(a) => setOneri(a)} />
         ) : sayfa === "kurulu" ? (
           <KuruluYamalar eslesmeler={eslesmeler} kartsiz={kartsiz} ac={setSecili} d={kurulum} linkAc={linkAc} />
         ) : (
@@ -259,6 +262,7 @@ function Uygulama() {
       </main>
 
       {istek && <OnayPenceresi istek={istek} vazgec={vazgec} onayla={() => void calistir(istek)} />}
+      {oneri && <OneriFormu baslangic={oneri} kapat={() => setOneri(null)} />}
       {palet && <KomutPaleti kapat={() => setPalet(false)} eslesmeler={eslesmeler} komutlar={komutlar} ac={setSecili} />}
     </>
   );

@@ -63,6 +63,25 @@ export interface Kurulum {
   notlar: string[] | null;
 }
 
+// Öneri formu için katalog özeti (Rust: KatalogOzet).
+export interface KisaOyun { id: string; ad: string }
+export interface KisaYama {
+  id: string;
+  oyun_id: string;
+  ekip_id: string;
+  ucret: Ucret;
+  yontem: Yontem;
+  link: string;
+  fiyat_notu: string | null;
+  yama_surumu: string | null;
+}
+export interface KisaEkip { id: string; ad: string }
+export interface KatalogOzet {
+  oyunlar: KisaOyun[];
+  yamalar: KisaYama[];
+  ekipler: KisaEkip[];
+}
+
 // ---- Uygulama tipleri ----
 export type Magaza = "steam" | "epic" | "gog" | "elle";
 export interface YukluOyun {

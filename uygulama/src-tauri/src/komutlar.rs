@@ -56,6 +56,43 @@ pub async fn oyunlarim(app: tauri::AppHandle, guncelle: bool) -> Result<Oyunlari
         .map_err(|_| UygulamaHatasi::yeni("beklenmeyen", "Oyun listesi hazırlanamadı."))
 }
 
+/// Saf fonksiyon: katalogdan öneri formu için özet üretir (Tauri'siz de test edilebilir).
+pub fn ozet_hesapla(k: &Katalog) -> KatalogOzet {
+    KatalogOzet {
+        oyunlar: k
+            .oyunlar
+            .iter()
+            .map(|o| KisaOyun { id: o.id.clone(), ad: o.ad.clone() })
+            .collect(),
+        yamalar: k
+            .yamalar
+            .iter()
+            .map(|y| KisaYama {
+                id: y.id.clone(),
+                oyun_id: y.oyun_id.clone(),
+                ekip_id: y.ekip_id.clone(),
+                ucret: y.ucret.clone(),
+                yontem: y.yontem.clone(),
+                link: y.link.clone(),
+                fiyat_notu: y.fiyat_notu.clone(),
+                yama_surumu: y.yama_surumu.clone(),
+            })
+            .collect(),
+        ekipler: k
+            .ekipler
+            .iter()
+            .map(|e| KisaEkip { id: e.id.clone(), ad: e.ad.clone() })
+            .collect(),
+    }
+}
+
+/// Öneri formunun açılışta çağırdığı komut: ağa gitmez, yerel kataloğu kullanır.
+#[tauri::command]
+pub fn katalog_ozet(app: tauri::AppHandle) -> Result<KatalogOzet, UygulamaHatasi> {
+    let veri = veri_klasoru(&app)?;
+    Ok(ozet_hesapla(&katalog_yukle(&veri, false).katalog))
+}
+
 #[tauri::command]
 pub async fn katalogu_yenile(app: tauri::AppHandle) -> Result<KatalogDurumu, UygulamaHatasi> {
     let veri = veri_klasoru(&app)?;

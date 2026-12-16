@@ -91,6 +91,38 @@ pub struct Kurulum {
     pub notlar: Option<Vec<String>>,
 }
 
+/// Öneri formu için katalog özeti: yalnızca gerekli hafif alanlar.
+#[derive(Debug, Clone, Serialize)]
+pub struct KisaOyun {
+    pub id: String,
+    pub ad: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct KisaYama {
+    pub id: String,
+    pub oyun_id: String,
+    pub ekip_id: String,
+    pub ucret: Ucret,
+    pub yontem: Yontem,
+    pub link: String,
+    pub fiyat_notu: Option<String>,
+    pub yama_surumu: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct KisaEkip {
+    pub id: String,
+    pub ad: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct KatalogOzet {
+    pub oyunlar: Vec<KisaOyun>,
+    pub yamalar: Vec<KisaYama>,
+    pub ekipler: Vec<KisaEkip>,
+}
+
 // ---- Uygulama tipleri ----
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]

@@ -4,8 +4,8 @@ import { useFlip } from "../hooklar/hareket";
 import { bas2, bugunNo, gunOnce, kisaEkipAdi, onceYaz, renkTonu, tarihYaz } from "../mantik/metin";
 import { steamGorsel } from "../mantik/gorsel";
 import { baskaKurulu, kayitli, kurulabilirMi } from "../mantik/kurulum";
-import { bildirimBaglantisi } from "../mantik/bildirim";
 import { KartKurulumu, KartsizPanel, type KurulumDenetimi } from "./Kurulum";
+import type { OneriAcilis } from "./OneriFormu";
 import {
   OLCUTLAR, UYUM_YAZI, VARSAYILAN_SECIM, olcutTutar, pusulaSirala, uyum, zamanCizgisiHesapla,
   type Olcut, type Uyum,
@@ -149,9 +149,10 @@ interface Props {
   kurulum: KurulumDenetimi;
   /** Bu oyunun listede kartı olmayan kurulu yamaları. */
   kartsiz: KartsizKurulum[];
+  onerAc: (a: OneriAcilis) => void;
 }
 
-export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kartsiz }: Props) {
+export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kartsiz, onerAc }: Props) {
   const [secim, setSecim] = useState<Olcut[]>(VARSAYILAN_SECIM);
   const [vurgulu, setVurgulu] = useState<string | null>(null);
   const pano = useRef<HTMLDivElement>(null);
@@ -243,10 +244,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
       )}
 
       <footer className="detay-alt">
-        <button
-          className="link"
-          onClick={() => linkAc(bildirimBaglantisi(oyun.ad, kartlar.map((k) => k.ekip.ad)))}
-        >
+        <button className="link" onClick={() => onerAc({ oyun_id: e.katalog_oyun_id })}>
           Yama eksik/yanlış mı? Bildirin
         </button>
         {oyun.magaza === "elle" && <button className="link" onClick={cikar} disabled={kurulum.aktif?.oyun_kimlik === oyun.kimlik}>Listeden çıkar</button>}
