@@ -554,6 +554,78 @@
    "ad": "Mafia II: Definitive Edition",
    "steam_appid": 1030830,
    "resmi_turkce": false
+  },
+  {
+   "id": "far-cry-5",
+   "ad": "Far Cry 5",
+   "steam_appid": 552520,
+   "resmi_turkce": false
+  },
+  {
+   "id": "far-cry-6",
+   "ad": "Far Cry 6",
+   "steam_appid": 2369390,
+   "resmi_turkce": false
+  },
+  {
+   "id": "battlefield-v",
+   "ad": "Battlefield V",
+   "steam_appid": 1238810,
+   "resmi_turkce": false
+  },
+  {
+   "id": "need-for-speed-heat",
+   "ad": "Need for Speed Heat",
+   "steam_appid": 1222680,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-unity",
+   "ad": "Assassin's Creed Unity",
+   "steam_appid": 289650,
+   "resmi_turkce": false
+  },
+  {
+   "id": "assassins-creed-syndicate",
+   "ad": "Assassin's Creed Syndicate",
+   "steam_appid": 368500,
+   "resmi_turkce": false
+  },
+  {
+   "id": "star-wars-outlaws",
+   "ad": "Star Wars Outlaws",
+   "steam_appid": 2842040,
+   "resmi_turkce": false
+  },
+  {
+   "id": "prince-of-persia-the-lost-crown",
+   "ad": "Prince of Persia: The Lost Crown",
+   "steam_appid": 2751000,
+   "resmi_turkce": false
+  },
+  {
+   "id": "mortal-kombat-11",
+   "ad": "Mortal Kombat 11",
+   "steam_appid": 976310,
+   "resmi_turkce": false
+  },
+  {
+   "id": "dishonored-2",
+   "ad": "Dishonored 2",
+   "steam_appid": 403640,
+   "resmi_turkce": false
+  },
+  {
+   "id": "mafia-iii-definitive-edition",
+   "ad": "Mafia III: Definitive Edition",
+   "steam_appid": 360430,
+   "resmi_turkce": false
+  },
+  {
+   "id": "avowed",
+   "ad": "Avowed",
+   "steam_appid": 2457220,
+   "resmi_turkce": false
   }
  ],
  "ekipler": [
@@ -625,6 +697,26 @@
    "id": "oyun-ceviri",
    "ad": "Oyun Çeviri",
    "site": "https://oyunceviri.com"
+  },
+  {
+   "id": "animus-projesi",
+   "ad": "Animus Projesi",
+   "site": "https://animusprojesi.com"
+  },
+  {
+   "id": "psyama",
+   "ad": "PSYama",
+   "site": "https://www.psyama.com"
+  },
+  {
+   "id": "turkce-yamali-ekibi",
+   "ad": "Türkçe Yamalı Ekibi",
+   "site": "https://turkceyamali.com"
+  },
+  {
+   "id": "rockerdem",
+   "ad": "Rock Erdem",
+   "site": "https://rockerdem.net"
   }
  ],
  "yamalar": [
@@ -3625,6 +3717,219 @@
    "uyarilar": [
     "Steam ve Epic Games sürümleriyle uyumlu",
     "3 hikâye DLC'sinin çevirisi yamaya dahil"
+   ]
+  },
+  {
+   "id": "far-cry-5--rockerdem",
+   "oyun_id": "far-cry-5",
+   "ekip_id": "rockerdem",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://rockerdem.net/FarCryTR/",
+   "son_kontrol_tarihi": "2026-12-16",
+   "uyarilar": [
+    "patch.dat ve patch.fat dosyalarını oyun klasörüne kopyalayın",
+    "turkceyama.com'da aynı yamanın v2.0 aynası mevcut (324 MB)"
+   ]
+  },
+  {
+   "id": "far-cry-6--psyama",
+   "oyun_id": "far-cry-6",
+   "ekip_id": "psyama",
+   "ucret": "ucretsiz",
+   "yontem": "karisik",
+   "link": "https://turkceyama.com/far-cry-6-turkce-yama-2025",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-10-23",
+   "uyarilar": [
+    "Yapay zekâ çevirisi üzerine insan düzenlemesi yapılmış",
+    "DODI-Repack, Steam ve Ubisoft Connect sürümleriyle uyumlu",
+    "Tüm DLC'lerin çevirisi yamaya dahil",
+    "common.dat ve common.fat dosyalarını oyun klasörüne kopyalayın"
+   ]
+  },
+  {
+   "id": "battlefield-v--tg-yama",
+   "oyun_id": "battlefield-v",
+   "ekip_id": "tg-yama",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "link": "https://tgyama.com/battlefield-v-turkce-yama/",
+   "son_kontrol_tarihi": "2026-12-16",
+   "fiyat_notu": "129,99 TL (mağaza paketi)",
+   "uyarilar": [
+    "Sadece War Stories modunun tamamı çevrildi; çok oyunculu modlar çevrilmedi",
+    "Sadece çevrimdışı çalışır — EA Anti-Cheat çevrim içi modlarda yamayı devre dışı bırakır",
+    "EA app ve Steam sürümleriyle uyumlu"
+   ]
+  },
+  {
+   "id": "need-for-speed-heat--anonymous-ceviri",
+   "oyun_id": "need-for-speed-heat",
+   "ekip_id": "anonymous-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyama.com/need-for-speed-heat-turkce-yama",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-05-06",
+   "uyarilar": [
+    "Origin ve Steam sürümleriyle uyumlu",
+    "Topluluk onayı %100 (4 oy)"
+   ]
+  },
+  {
+   "id": "need-for-speed-heat--hangar-ceviri",
+   "oyun_id": "need-for-speed-heat",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/need-for-speed-heat-turkce-yama/199",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-10-14",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisi ile kurulur; yedekleme/geri alma otomatik"
+   ]
+  },
+  {
+   "id": "assassins-creed-unity--animus-projesi",
+   "oyun_id": "assassins-creed-unity",
+   "ekip_id": "animus-projesi",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyamali.com/assassins-creed-unity-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "uyarilar": [
+    "Dead Kings DLC'sinin çevirisi yamaya dahil",
+    "Yükleyici (setup) ile kurulur",
+    "Steam 1.4/1.5 sürümleriyle uyumlu"
+   ]
+  },
+  {
+   "id": "assassins-creed-syndicate--animus-projesi",
+   "oyun_id": "assassins-creed-syndicate",
+   "ekip_id": "animus-projesi",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyamali.com/assassins-creed-syndicate-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "uyarilar": [
+    "Jack the Ripper ve Last Maharaja DLC'lerinin çevirisi yamaya dahil",
+    "Steam 1.50 sürümüyle uyumlu"
+   ]
+  },
+  {
+   "id": "star-wars-outlaws--turkce-yamali-ekibi",
+   "oyun_id": "star-wars-outlaws",
+   "ekip_id": "turkce-yamali-ekibi",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyamali.com/star-wars-outlaws-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2024-12-18",
+   "uyarilar": [
+    "Yamayı Sinners Crown çeviri grubu hazırladı",
+    "%100 Türkçe (altyazı + menü)",
+    "Klasör kopyala-yapıştır yöntemiyle kurulur (25 MB)",
+    "Steam ve Epic Games sürümleriyle uyumlu"
+   ]
+  },
+  {
+   "id": "prince-of-persia-the-lost-crown--sinnerclown-ceviri",
+   "oyun_id": "prince-of-persia-the-lost-crown",
+   "ekip_id": "sinnerclown-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyama.com/prince-of-persia-the-lost-crown-turkce-yama",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-05-06",
+   "uyarilar": [
+    "Tüm DLC'lerin çevirisi yamaya dahil",
+    "UPLAY, Switch ve emülatör sürümleriyle uyumlu",
+    "Oyun ayarlarından 'Alternatif Yazı Tipi' seçeneğini kapatın",
+    "Dosya değiştirme yöntemi — kurulumdan önce yedek alın"
+   ]
+  },
+  {
+   "id": "mortal-kombat-11--hangar-ceviri",
+   "oyun_id": "mortal-kombat-11",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/mortal-kombat-11-turkce-yama/198",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-10-28",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisi ile kurulur; yedekleme/geri alma otomatik",
+    "Steam sürümüyle uyumlu (Build 22112346)"
+   ]
+  },
+  {
+   "id": "dishonored-2--hangar-ceviri",
+   "oyun_id": "dishonored-2",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/dishonored-2-turkce-yama/247",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-11-12",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisi ile kurulur; yedekleme/geri alma otomatik",
+    "Steam, Epic Games Store ve GOG sürümleriyle uyumlu"
+   ]
+  },
+  {
+   "id": "mafia-iii-definitive-edition--hangar-ceviri",
+   "oyun_id": "mafia-iii-definitive-edition",
+   "ekip_id": "hangar-ceviri",
+   "ucret": "ucretli",
+   "yontem": "bilinmiyor",
+   "link": "https://hangarceviri.com/turkce-yama/mafia-iii-definitive-edition-turkce-yama/194",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-10-18",
+   "fiyat_notu": "Hangar Premium üyeliği: 1 ay 149,99 TL, 3 ay 349,99 TL",
+   "uyarilar": [
+    "Hangar istemcisi ile kurulur; yedekleme/geri alma otomatik",
+    "Steam sürümüyle uyumlu (Build 25957813)",
+    "Tüm hikâye DLC'lerinin çevirisi yamaya dahil"
+   ]
+  },
+  {
+   "id": "mafia-iii-definitive-edition--turkce-yamali-ekibi",
+   "oyun_id": "mafia-iii-definitive-edition",
+   "ekip_id": "turkce-yamali-ekibi",
+   "ucret": "ucretsiz",
+   "yontem": "bilinmiyor",
+   "link": "https://turkceyamali.com/mafia-iii-definitive-edition-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "v1.0",
+   "guncelleme_tarihi": "2026-06-08"
+  },
+  {
+   "id": "avowed--calypso-ceviri",
+   "oyun_id": "avowed",
+   "ekip_id": "calypso-ceviri",
+   "ucret": "ucretsiz",
+   "yontem": "makine",
+   "link": "https://www.calypsoceviri.com/turkce-yamalar/avowed-turkce-yama-indir",
+   "son_kontrol_tarihi": "2026-12-16",
+   "yama_surumu": "V8",
+   "uyarilar": [
+    "Düzenlenmiş DeepL makine çevirisi; V8 ile yeni metinler de eklendi",
+    "exe yükleyici ile kurulur, kaldırma aracı da var",
+    "Tüm platform sürümleriyle (Steam/Xbox) çalışır"
    ]
   }
  ]
