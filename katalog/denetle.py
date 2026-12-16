@@ -59,6 +59,16 @@ def denetle(veri, sema, ornek_izin=False, bugun=None):
     oyun_by = {o["id"]: o for o in oyunlar}
     ekip_by = {e["id"]: e for e in ekipler}
 
+    # beklenenler: id tekiliği + oyunlarla çakışma (yama çıkınca silinir, iki yerde birden duramaz)
+    gorulen_beklenen = set()
+    for b in veri.get("beklenenler") or []:
+        bid = b["id"]
+        if bid in gorulen_beklenen:
+            hatalar.append(f"TEKRAR beklenenler: '{bid}' kimliği birden fazla kez var")
+        gorulen_beklenen.add(bid)
+        if bid in oyun_by:
+            hatalar.append(f"BEKLENEN '{bid}': hem 'beklenenler'de hem 'oyunlar'da var (yama çıkınca beklenenlerden silinmeli)")
+
     # Aynı mağaza kimliği iki farklı oyunda
     for alan in ("steam_appid", "epic_id", "gog_id"):
         sahip = {}

@@ -24,6 +24,13 @@ Yamaya isteğe bağlı `dublaj_var: boolean` eklendi: yama Türkçe seslendirme 
 - Alan **yama** düzeyindedir, oyun değil: dublajı yama ekler (resmî Türkçe + seslendirme desteği oyunun kendi özelliğidir, `resmi_turkce` zaten var).
 - `denetle.py`'de ek kural yok; JSON Schema yeterli.
 
+## `beklenenler` alanı (2026-12-16)
+
+Top-level isteğe bağlı `beklenenler` dizisi eklendi: duyurulmuş/ beklenip henüz yaması çıkmamış oyunlar. Kullanıcı programda takip edebilsin diye; YOL_HARITASI.md Faz 2 madde 3.
+- **Geriye uyumlu ekleme** — `sema_surumu` değişmedi (hâlâ 2); eski programlar alanı yok sayar.
+- Zorunlu alanlar yalnızca `id` ve `ad`. `steam_appid`, `duyuru_tarihi`, `kaynak_link`, `not` biliniyorsa yazılır, bilinmiyorsa hiç yazılmaz (katalog kuralı: olmayan bilgi alanı hiç yazılmaz).
+- Yaşam döngüsü: yama çıkınca kayıt `beklenenler`den silinir ve oyun normal şekilde `oyunlar`+`yamalar`a eklenir. Aynı oyun iki yerde birden bulunamaz (`denetle.py` kontrol eder).
+
 ## Neden bu yapı
 
 - **Üç düz liste (`oyunlar`, `ekipler`, `yamalar`), yamalar id ile bağlanır.** Ekip bilgisi (site, Discord) tek yerde durur; ekip sitesini değiştirince 20 yamayı tek tek düzeltmek gerekmez. Program dosyayı açınca listeleri kendisi birleştirir.

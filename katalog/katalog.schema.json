@@ -48,9 +48,50 @@
       "items": {
         "$ref": "#/$defs/yama"
       }
+    },
+    "beklenenler": {
+      "description": "Duyurulmuş/ beklenen ama henüz yaması çıkmamış oyunlar (YOL_HARITASI.md Faz 2). İsteğe bağlı; yoksa alan hiç yazılmaz. Yama çıkınca kayıt silinir ve oyun 'oyunlar'a eklenir.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beklenen"
+      }
     }
   },
   "$defs": {
+    "beklenen": {
+      "description": "Türkçesi beklenen oyun: duyurulmuş ama katalogda yaması yok.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ad"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/kimlik"
+        },
+        "ad": {
+          "$ref": "#/$defs/dolu_yazi",
+          "maxLength": 150
+        },
+        "steam_appid": {
+          "description": "Steam oyun numarası; biliniyorsa yazılır (yama çıkınca eşleştirme kolaylaşır).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "duyuru_tarihi": {
+          "$ref": "#/$defs/tarih"
+        },
+        "kaynak_link": {
+          "description": "Duyurun/ beklenmenin kaynağı (ekip duyurusu, mağaza sayfası vb.).",
+          "$ref": "#/$defs/link"
+        },
+        "not": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
     "kimlik": {
       "description": "Küçük harf, rakam ve tire. Örn. 'baldurs-gate-3'. Bir kez verildikten sonra değiştirilmez.",
       "type": "string",
