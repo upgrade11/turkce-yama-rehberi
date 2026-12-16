@@ -2,7 +2,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import type { KaldirmaSonucu, KatalogDurumu, KatalogOzet, KurulumIlerleme, OyunlarimSonucu, ProgramSurumu, YukluOyun } from "./tipler";
-import { ornekIptal, ornekKaldir, ornekKur, ornekSonuc } from "./ornek_veri";
+import { ornekIptal, ornekKaldir, ornekKatalog, ornekKur, ornekSonuc } from "./ornek_veri";
 
 /** Rust yerine sahte veri: `VITE_SAHTE_VERI=1 npm run dev`. Normal derlemede kapalı. */
 export const SAHTE_VERI = import.meta.env?.VITE_SAHTE_VERI === "1";
@@ -11,19 +11,11 @@ export async function oyunlarim(guncelle: boolean): Promise<OyunlarimSonucu> {
   if (SAHTE_VERI) return structuredClone(ornekSonuc);
   return invoke("oyunlarim", { guncelle });
 }
-/** Öneri formunun açılışta kullandığı hafif katalog özeti; ağa gitmez. */
+/** Öneri formunun ve Spotlight'ın açılışta kullandığı hafif katalog özeti; ağa gitmez. */
 export async function katalog_ozet(): Promise<KatalogOzet> {
-  if (SAHTE_VERI) return ornekOzet;
+  if (SAHTE_VERI) return structuredClone(ornekKatalog);
   return invoke("katalog_ozet");
 }
-
-const ornekOzet: KatalogOzet = {
-  oyunlar: [{ id: "ornek-oyun", ad: "Örnek Oyun" }],
-  yamalar: [
-    { id: "ornek-yama", oyun_id: "ornek-oyun", ekip_id: "ornek-ekip", ucret: "ucretsiz", yontem: "makine", link: "https://example.com", fiyat_notu: null, yama_surumu: "1.0" },
-  ],
-  ekipler: [{ id: "ornek-ekip", ad: "Örnek Ekip" }],
-};
 
 export function katalogu_yenile(): Promise<KatalogDurumu> {
   return invoke("katalogu_yenile");

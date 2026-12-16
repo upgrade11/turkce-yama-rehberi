@@ -31,6 +31,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Filtreler, komut paleti, tema (koyu/açık), hareketi azaltma
 - [x] Tasarım yenileme (modern görünüm) — 84c4dda
 - [x] Kurulum paketi üretimi (NSIS, ~3,7 MB) + GitHub'a push
+- [x] **Spotlight keşfet sayfası** (16 Ara): arama merkezli ana ekran — tek arama kutusu + hızlı çipler (Hepsi/Kurulu oyunlarım/Ücretsiz/Elle çeviri), EN→TR örnek cümle flipi (hover'da döner) ve KURULDU mührü. Varsayılan sayfa artık "Keşfet"; eski ana sayfa "Oyunlarım" olarak duruyor. Not: örnek cümleler şu an `uygulama/src/mantik/ornekCumleler.ts` içinde, ileride katalog şemasına `ornek_cumle` alanı olarak taşınabilir.
 
 ---
 

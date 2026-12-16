@@ -1,12 +1,13 @@
 // Rust olmadan arayüzü besleyen sahte veri; testlerde de kullanılır.
 import type {
-  Ekip, KaldirmaSonucu, Kurulum, KurulumAsamasi, KurulumIlerleme, OyunEslesmesi, OyunlarimSonucu, Yama, YamaKarti, YukluOyun,
+  Ekip, KaldirmaSonucu, KatalogOzet, Kurulum, KurulumAsamasi, KurulumIlerleme, OyunEslesmesi, OyunlarimSonucu,
+  Ucret, Yama, YamaKarti, YukluOyun, Yontem,
 } from "./tipler";
 
-export function ornekOyun(ad: string, kimlik: string, build: number | null = 100): YukluOyun {
+export function ornekOyun(ad: string, kimlik: string, build: number | null = 100, appid: number | null = 1): YukluOyun {
   return {
     kimlik, magaza: "steam", ad, klasor: "C:\\Oyunlar\\" + ad,
-    steam_appid: 1, build_id: build, epic_id: null, gog_id: null, exe_adlari: [],
+    steam_appid: appid, build_id: build, epic_id: null, gog_id: null, exe_adlari: [],
   };
 }
 
@@ -63,6 +64,27 @@ export const ornekEslesmeler: OyunEslesmesi[] = [
   },
 ];
 
+// ---- Spotlight demosu: popüler oyunlar (yalnızca SAHTE modda görünür). ----
+const ekipApex = ornekEkip("apex-turkce-yama", "Apex Türkçe Yama");
+const ekipAnonim = ornekEkip("anonymous-ceviri", "Anonymous Çeviri");
+
+function populerEslesme(
+  ad: string, appid: number, no: number, katalogId: string,
+  ekip: Ekip, ucret: Ucret, yontem: Yontem, durum: YamaKarti["kurulum_durumu"] = "kurulabilir",
+): OyunEslesmesi {
+  const kayitli = durum.startsWith("kurulu");
+  const kart = ornekKart(ekip, { id: `y-${katalogId}`, oyun_id: katalogId, ucret, yontem, kurulum: zipKurulum, yama_surumu: "1.2" }, "uyumlu", durum, kayitli ? "1.2" : null);
+  if (kayitli) kart.kurulum_tarihi = "2026-12-01T10:00:00Z";
+  return { oyun: ornekOyun(ad, `steam:${no}`, 100, appid), katalog_oyun_id: katalogId, durum: "yama_var", kartlar: [kart] };
+}
+
+const populerOrnekler: OyunEslesmesi[] = [
+  populerEslesme("The Elder Scrolls V: Skyrim Special Edition", 489830, 21, "skyrim-special-edition", ekipApex, "ucretsiz", "elle", "kurulu"),
+  populerEslesme("Red Dead Redemption 2", 1174180, 22, "red-dead-redemption-2", ekipAnonim, "ucretli", "karisik"),
+  populerEslesme("Grand Theft Auto V Legacy", 271590, 23, "gta-v-legacy", ekipApex, "ucretsiz", "makine"),
+  populerEslesme("Battlefield 6", 2807960, 24, "battlefield-6", ekipAnonim, "ucretli", "elle"),
+];
+
 /** Kurma durumları: yalnızca ekranda deneme için (`ornekSonuc`). */
 const kurmaOrnekleri: OyunEslesmesi[] = [
   durumOyunu("Kurulabilir Oyun", 10, "kurulabilir"),
@@ -74,8 +96,36 @@ const kurmaOrnekleri: OyunEslesmesi[] = [
   { oyun: ornekOyun("Resmi Türkçe Gelen Oyun", "steam:16"), katalog_oyun_id: "o16", durum: "resmi_turkce", kartlar: [] },
 ];
 
+/** Sahte katalog özeti (Spotlight araması + öneri formu); gerçek katalogla aynı biçimde. */
+export const ornekKatalog: KatalogOzet = {
+  oyunlar: [
+    { id: "skyrim-special-edition", ad: "The Elder Scrolls V: Skyrim Special Edition" },
+    { id: "red-dead-redemption-2", ad: "Red Dead Redemption 2" },
+    { id: "gta-v-legacy", ad: "Grand Theft Auto V Legacy" },
+    { id: "battlefield-6", ad: "Battlefield 6" },
+    { id: "hogwarts-legacy", ad: "Hogwarts Legacy" },
+    { id: "elden-ring", ad: "ELDEN RING" },
+    { id: "resident-evil-4-remake", ad: "Resident Evil 4 (Remake)" },
+    { id: "call-of-duty-modern-warfare-4", ad: "Call of Duty: Modern Warfare 4" },
+  ],
+  yamalar: [
+    { id: "y-skyrim-special-edition", oyun_id: "skyrim-special-edition", ekip_id: "apex-turkce-yama", ucret: "ucretsiz", yontem: "elle", link: "https://example.com/skyrim", fiyat_notu: null, yama_surumu: "1.2" },
+    { id: "y-red-dead-redemption-2", oyun_id: "red-dead-redemption-2", ekip_id: "anonymous-ceviri", ucret: "ucretli", yontem: "karisik", link: "https://example.com/rdr2", fiyat_notu: null, yama_surumu: "1.0" },
+    { id: "y-gta-v-legacy", oyun_id: "gta-v-legacy", ekip_id: "apex-turkce-yama", ucret: "ucretsiz", yontem: "makine", link: "https://example.com/gtav", fiyat_notu: null, yama_surumu: "2.0" },
+    { id: "y-battlefield-6", oyun_id: "battlefield-6", ekip_id: "anonymous-ceviri", ucret: "ucretli", yontem: "elle", link: "https://example.com/bf6", fiyat_notu: null, yama_surumu: "0.9" },
+    { id: "y-hogwarts-legacy", oyun_id: "hogwarts-legacy", ekip_id: "apex-turkce-yama", ucret: "ucretsiz", yontem: "elle", link: "https://example.com/hogwarts", fiyat_notu: null, yama_surumu: "1.1" },
+    { id: "y-elden-ring", oyun_id: "elden-ring", ekip_id: "anonymous-ceviri", ucret: "ucretli", yontem: "makine", link: "https://example.com/er", fiyat_notu: null, yama_surumu: "1.3" },
+    { id: "y-resident-evil-4-remake", oyun_id: "resident-evil-4-remake", ekip_id: "apex-turkce-yama", ucret: "ucretsiz", yontem: "elle", link: "https://example.com/re4r", fiyat_notu: null, yama_surumu: "1.0" },
+    { id: "y-call-of-duty-modern-warfare-4", oyun_id: "call-of-duty-modern-warfare-4", ekip_id: "anonymous-ceviri", ucret: "ucretli", yontem: "elle", link: "https://example.com/mw4", fiyat_notu: null, yama_surumu: "1.0" },
+  ],
+  ekipler: [
+    { id: "apex-turkce-yama", ad: "Apex Türkçe Yama" },
+    { id: "anonymous-ceviri", ad: "Anonymous Çeviri" },
+  ],
+};
+
 export const ornekSonuc: OyunlarimSonucu = {
-  eslesmeler: [...ornekEslesmeler, ...kurmaOrnekleri],
+  eslesmeler: [...ornekEslesmeler, ...kurmaOrnekleri, ...populerOrnekler],
   magazalar: [
     { magaza: "steam", durum: "bulundu", oyun_sayisi: 10, atlanan_dosya: 0 },
     { magaza: "epic", durum: "yuklu_degil", oyun_sayisi: 0, atlanan_dosya: 0 },
@@ -94,7 +144,8 @@ export const ornekSonuc: OyunlarimSonucu = {
 let iptalIstendi = false;
 const bekle = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function ornekKartBul(yama_id: string, oyun_kimlik: string) {
-  return kurmaOrnekleri.find((e) => e.oyun.kimlik === oyun_kimlik)?.kartlar.find((k) => k.yama.id === yama_id);
+  return [...kurmaOrnekleri, ...populerOrnekler]
+    .find((e) => e.oyun.kimlik === oyun_kimlik)?.kartlar.find((k) => k.yama.id === yama_id);
 }
 export async function ornekKur(yama_id: string, oyun_kimlik: string, bildir: (i: KurulumIlerleme) => void): Promise<void> {
   iptalIstendi = false;

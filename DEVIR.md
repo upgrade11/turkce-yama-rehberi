@@ -23,6 +23,7 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 | Tek tıkla kurma, K1–K10 (`KURMA_PLANI.md`) | Bitti, sürüm 0.3.0 |
 | Gerçek oyunda deneme (RDR2) | Kur → oyun → kaldır sorunsuz; 3 dosya orijinaline döndü |
 | Yayın | **v0.3.0 ve v0.4.0 yayınlandı** (GitHub Releases; son: 16 Ara — katalog düzeltme formu ile) |
+| Spotlight keşfet sayfası (arama + EN→TR flipi + KURULDU mührü) | Kod bitti, testler yeşil (16 Ara). Yayın sürümüne henüz girmedi; bir sonraki sürüm paketinde görünecek. Detay: YOL_HARITASI.md 2) bölümü |
 
 14 Aralık 2026'da yeniden kontrol edildi: `cargo test` 164 geçti, `npm test` 26 geçti, `denetle.py` 0 hata. Katalog: 76 oyun, 8 ekip, 217 yama.
 

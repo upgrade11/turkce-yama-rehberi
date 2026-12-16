@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  elle_oyun_ekle, elle_oyun_sil, ilerleme_dinle, katalogu_yenile, kurulum_iptal, link_ac, oyunlarim, steam_son_guncelleme,
-  yama_kaldir, yama_kur, yeni_surum_var, type YeniSurum,
+  elle_oyun_ekle, elle_oyun_sil, ilerleme_dinle, katalog_ozet, katalogu_yenile, kurulum_iptal, link_ac, oyunlarim,
+  steam_son_guncelleme, yama_kaldir, yama_kur, yeni_surum_var, type YeniSurum,
 } from "./api/komutlar";
-import type { OyunEslesmesi, OyunlarimSonucu, UygulamaHatasi } from "./api/tipler";
+import type { KatalogOzet, OyunEslesmesi, OyunlarimSonucu, UygulamaHatasi } from "./api/tipler";
 import AnaSayfa from "./bilesenler/AnaSayfa";
 import Detay from "./bilesenler/Detay";
 import DurumCubugu from "./bilesenler/DurumCubugu";
@@ -12,6 +12,7 @@ import Filtreler from "./bilesenler/Filtreler";
 import KomutPaleti, { type Komut } from "./bilesenler/KomutPaleti";
 import KuruluYamalar from "./bilesenler/KuruluYamalar";
 import OneriFormu, { type OneriAcilis } from "./bilesenler/OneriFormu";
+import Spotlight from "./bilesenler/Spotlight";
 import YanMenu, { type Sayfa } from "./bilesenler/YanMenu";
 import {
   IlerlemeCubugu, KartsizPanel, OnayPenceresi, type AktifIslem, type Istek, type KurulumDenetimi,
@@ -40,14 +41,18 @@ function Uygulama() {
   const [hata, setHata] = useState<string | null>(null);
   const [filtre, setFiltre] = useState<FiltreAyari>(FILTRESIZ);
   const [secili, setSecili] = useState<string | null>(null); // null = seçili sayfa açık
-  const [sayfa, setSayfa] = useState<Sayfa>("ana");
+  const [sayfa, setSayfa] = useState<Sayfa>("kesfet");
   const [yeniSurum, setYeniSurum] = useState<YeniSurum | null>(null);
   const [palet, setPalet] = useState(false);
   const [oneri, setOneri] = useState<OneriAcilis | null>(null);
   const [sov, setSov] = useState(ilkSov);
   const [oyunTarihi, setOyunTarihi] = useState<{ kimlik: string; tarih: string | null } | null>(null);
 
+  const [ozet, setOzet] = useState<KatalogOzet | null>(null);
+
   useEffect(() => { void yeni_surum_var().then(setYeniSurum); }, []);
+  // Spotlight araması için katalog özeti (açılışta bir kez; hata olursa sessizce boş kalır).
+  useEffect(() => { void katalog_ozet().then(setOzet).catch(() => {}); }, []);
 
   // ---- kurma / kaldırma (aynı anda tek işlem) ----
   const [istek, setIstek] = useState<Istek | null>(null);
@@ -178,6 +183,7 @@ function Uygulama() {
   }, []);
 
   const komutlar: Komut[] = [
+    { t: "Keşfet", s: "Arama merkezli keşif sayfası", ikon: "search", calis: () => git("kesfet") },
     { t: "Oyunlarım", s: "Ana sayfa", ikon: "home", calis: () => git("ana") },
     { t: "Kurulu yamalar", s: "Bu bilgisayarda kurulu Türkçe yamalar", ikon: "check", calis: () => git("kurulu") },
     { t: "Yeniden tara", s: "Bilgisayardaki oyunları bul", ikon: "scan", calis: () => void tara() },
@@ -242,6 +248,17 @@ function Uygulama() {
             kurulum={kurulum} kartsiz={kartsiz.filter((k) => k.oyun_kimlik === aktif.oyun.kimlik)} onerAc={(a) => setOneri(a)} />
         ) : sayfa === "kurulu" ? (
           <KuruluYamalar eslesmeler={eslesmeler} kartsiz={kartsiz} ac={setSecili} d={kurulum} linkAc={linkAc} />
+        ) : sayfa === "kesfet" ? (
+          <Spotlight
+            eslesmeler={eslesmeler}
+            kartsiz={kartsiz}
+            ozet={ozet}
+            hazir={!!sonuc && !yukleniyor}
+            ac={setSecili}
+            d={kurulum}
+            linkAc={linkAc}
+            paletAc={() => setPalet(true)}
+          />
         ) : (
           <>
           <AnaSayfa
