@@ -57,6 +57,31 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Xbox/Game Pass, EA app, Ubisoft Connect taraması — 16 Ara: **12 oyun doğrulandı ve kataloğa eklendi** (Far Cry 5/6, Battlefield V, NFS Heat, AC Unity/Syndicate, Star Wars Outlaws, PoP Lost Crown, MK11, Dishonored 2, Mafia III DE, Avowed) + 4 yeni ekip (Animus Projesi, PSYama, Türkçe Yamalı Ekibi, Rock Erdem). Hepsi resmî Türkçesiz (Steam API ile teyit), yama linkleri tek tek doğrulandı. MSFS 2020 şüpheli olarak bekletildi. Detay: `veri/ADAY_XBOX_EA_UBISOFT.md`.
 - [x] Katalog editörü: kataloğu programın içinden düzeltme önerisi gönderme — 16 Ara: Detay sayfasındaki "Bildirin" düğmesi ve Ctrl+K'daki "Katalog düzeltme öner" komutu, yapılandırılmış öneri formunu açıyor (`OneriFormu.tsx`): tür seçimi (oyun bilgisi / yama bilgisi / eksik yama / yeni oyun) + katalogdan oyun/yama seçimi + alan alan karşılaştırma (Mevcut → Önerilen) + canlı GitHub Issues önizleme. Çıktı: önceden dolu issues bağlantısı; hesap gerekmez. Rust'a `katalog_ozet` komutu eklendi (`ozet_hesapla`, ağa gitmez); eski `bildirim.ts` kaldırıldı, kapsamı `mantik/oneri.ts` + testlerine taşındı. QC: tsc 0 hata, vitest 35/35, cargo test 165/165, denetle.py 0 hata, `tauri build` başarılı.
 
+### D. Vizyon planı — poster vitrin + geniş katalog + imza özellikler (16 Ara beyin fırtınası)
+
+**Kararlar (kullanıcı onayıyla):** Ana ekran = "önce senin oyunların, altında keşif" karışık vitrin · yama karşılaştırma bu döngüye girer · Steam dışı kütüphaneler zaten desteklendi (C bölümü) · önce özellik oturtulur, sonra görsel yenilik.
+
+**Hedef:** Tüm Türkçe yamaları barındıran tek rehber + kurulumu tek tıkla yapan program.
+
+#### Faz 1 — Görsel yenilik: poster vitrin (Steam/Netflix tarzı + özgünlük)
+- [ ] Poster duvarı/vitrin ana ekranı: en üstte "Sende kurulu ama yamalı değil" + "Kurulu oyunlar", altında katalog keşfi (çipler: Yeni yamalar / Resmi Türkçe / Ücretsiz / Dublaj var…)
+- [ ] Hero/öne çıkan oyun bandı (editör seçimi veya en çok indirilen)
+- [ ] İmzalar korunur: KURULDU mührü, EN→TR flipi, "senin PC'n için" kişisel vurgu; Spotlight arama kutusu vitrinin üstünde kalır
+
+#### Faz 2 — Katalog genişletme ("tüm Türkçe yamalar" hedefi)
+- [ ] Kaynak tarama hattı: turkceyama.net, makineceviri.org, Nexus Mods Türkçe kategorisi, ModDB + Discord/forum duyuruları → düzenli aday çıkarma (aday listesi dosyalarıyle)
+- [ ] Katalog şemasına `dublaj_var` alanı + kartlarda/detayda rozet
+- [ ] "Türkçesi beklenenler" listesi: duyurulmuş ama yaması çıkmamış oyunlar; kullanıcı takip edebilsin (yerel)
+
+#### Faz 3 — Özellik tamamlama
+- [ ] Yama karşılaştırma görünümü: aynı oyuna çok yama varsa yan yana (sürüm, yöntem, ücret, ekip güncelliği) + "önerilen" işareti
+- [ ] Yama güncelleme uyarılarını bitir: Kurulu Yamalar sayfasında "güncelleme var" rozeti + tek tıkla yeniden kurma (`yeni_surum_var` altyapısı hazır)
+- [ ] Programdan oyunu başlat (Steam `steam://run/APPID`; Steam dışı için klasör aç)
+- [ ] Kurulu yama listesini dışa aktarma / paylaşılabilir metin
+
+#### Faz 4 — Deneysel imza özellik
+- [ ] 🎬 Oyun açılışında bizim logomuz/yükleme barımız: evrensel çözüm zor (oyun başına dosya değişimi veya "eşlikçi başlatıcı" modu gerekir); önce 2–3 popüler oyunla prototip, tutarsa genişlet. Uzun vade/deneysel.
+
 ---
 
 ## 4) Çalışma kuralları (her oturum için)
