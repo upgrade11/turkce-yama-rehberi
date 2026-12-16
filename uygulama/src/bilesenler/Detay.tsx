@@ -140,6 +140,91 @@ function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc, kurulumA
   );
 }
 
+/** Aynı oyuna çok yama varsa hızlı karşılaştırma tablosu; ⭐ = Pusulası sıralamasının birincisi. */
+function Karsilastirma({ sirali, secimVar, oyunTarih }: { sirali: YamaKarti[]; secimVar: boolean; oyunTarih: string | null }) {
+  const b = { oyunTarih, bugun: bugunNo() };
+  const on = (i: number) => (secimVar && i === 0 ? "onerilen" : undefined);
+  return (
+    <section className="panel" aria-label="Yamaların hızlı karşılaştırması">
+      <div className="p-head">
+        <div>
+          <div className="p-title"><Ikon ad="scan" stil={{ color: "var(--ac)" }} />Hızlı karşılaştırma</div>
+          <div className="p-sub">Bu oyuna çıkan tüm yamalar yan yana. {secimVar ? "⭐ işaretli sütun, Pusulası sıralamasında birinci olan yamadır." : "Öncelik seçtiğinde Pusulası sıralamasının birincisi ⭐ ile işaretlenir."}</div>
+        </div>
+      </div>
+      <div className="kars-kaydir">
+        <table className="kars-tablo">
+          <thead>
+            <tr>
+              <th scope="col"><span className="kars-ozet">Ekip</span></th>
+              {sirali.map((k, i) => (
+                <th key={k.yama.id} scope="col" className={on(i)}>
+                  <div className="kars-ekip-hucre">
+                    <span className="avatar" style={{ ["--h" as string]: renkTonu(k.ekip.id) }}>{bas2(k.ekip.ad)}</span>
+                    <span className="kars-ekip-ad" title={k.ekip.ad}>{kisaEkipAdi(k.ekip.ad)}</span>
+                  </div>
+                  {secimVar && i === 0 && <span className="kars-yildiz"><Yildiz />Önerilen</span>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ücret</td>
+              {sirali.map((k, i) => <td key={k.yama.id} className={on(i)}><UcretRozeti ucret={k.yama.ucret} /></td>)}
+            </tr>
+            <tr>
+              <td>Yöntem</td>
+              {sirali.map((k, i) => (
+                <td key={k.yama.id} className={on(i)}>
+                  <YontemRozeti yontem={k.yama.yontem} />
+                  {k.yama.dublaj_var && <span className="badge b-dublaj" title="Türkçe seslendirme var">🎙 Dublaj</span>}
+                </td>
+              ))}
+            </tr>
+            <tr>
+              <td>Sürüm</td>
+              {sirali.map((k, i) => {
+                const s = k.surum_uyarisi === "uyumlu" ? { y: "Sürüm uyumlu", c: "b-free" }
+                  : k.surum_uyarisi === "farkli" ? { y: "Sürüm farklı", c: "b-paid" }
+                  : (() => { const u = uyum(k, oyunTarih); return { y: UYUM_YAZI[u], c: UYUM_ROZET[u] }; })();
+                return (
+                  <td key={k.yama.id} className={on(i)}>
+                    <span className={`badge ${s.c}`}>{s.y}</span>
+                    {k.yama.yama_surumu && <span className="num" style={{ fontSize: 12, color: "var(--text-2)" }}>v{String(k.yama.yama_surumu).replace(/^v/i, "")}</span>}
+                  </td>
+                );
+              })}
+            </tr>
+            <tr>
+              <td>Son güncelleme</td>
+              {sirali.map((k, i) => {
+                const g = gunOnce(k.yama.guncelleme_tarihi, b.bugun);
+                return (
+                  <td key={k.yama.id} className={on(i) ? "num onerilen" : "num"}>
+                    {tarihYaz(k.yama.guncelleme_tarihi)}
+                    <span style={{ color: "var(--text-3)", fontSize: 12 }}> {onceYaz(g)}</span>
+                  </td>
+                );
+              })}
+            </tr>
+            <tr>
+              <td>Kurulum</td>
+              {sirali.map((k, i) => (
+                <td key={k.yama.id} className={on(i)}>
+                  {k.yama.kurulum?.tur === "zip" ? "Arşivden tek tık"
+                    : k.yama.kurulum ? "Kurulum dosyası"
+                    : "Ekip sayfasından"}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 interface Props {
   e: OyunEslesmesi;
   oyunTarih: string | null; // Steam appmanifest LastUpdated; yoksa null
@@ -201,6 +286,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
       {kartlar.length > 0 && (
         <>
           <ZamanCizgisi kartlar={kartlar} oyunTarih={oyunTarih} vurgula={setVurgulu} />
+          {kartlar.length >= 2 && <Karsilastirma sirali={sirali} secimVar={secim.length > 0} oyunTarih={oyunTarih} />}
           <section className="panel" aria-label="Yama Pusulası">
             <div className="p-head">
               <div>

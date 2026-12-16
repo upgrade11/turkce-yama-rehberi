@@ -421,3 +421,16 @@ main{padding:0 0 64px 84px}
 .beklenen-ad{font:600 13px var(--font-d);color:var(--text-2)}
 .beklenen-link{background:none;border:none;color:var(--ac);font-size:14px;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer}
 .beklenen-link:hover{background:rgba(255,255,255,.08)}
+/* Yama hizli karsilastirma tablosu (Faz 3) */
+.kars-kaydir{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px}
+.kars-tablo{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.kars-tablo th,.kars-tablo td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.kars-tablo tr:last-child td{border-bottom:none}
+.kars-tablo thead th{background:rgba(255,255,255,.03)}
+.kars-ozet{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.kars-tablo tbody td:first-child{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
+.kars-ekip-hucre{display:flex;align-items:center;gap:9px}
+.kars-ekip-ad{font:700 13px var(--font-d)}
+.kars-yildiz{display:inline-flex;align-items:center;gap:5px;margin-top:6px;height:20px;padding:0 8px;border-radius:999px;background:var(--ac);color:var(--ac-ink);font-size:10.5px;font-weight:700}
+.kars-tablo .onerilen{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.kars-tablo thead th.onerilen{box-shadow:inset 0 2px 0 var(--ac)}
