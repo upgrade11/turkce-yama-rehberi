@@ -57,7 +57,17 @@ Kaynaklar: [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/
 2. **Katalogun kendisi GitHub'da:** Herkes PR açabilir ama **onaysız merge olmaz** → insani denetim katmanı zaten var (Actions'taki "Katalog denetimi" yeşil şartı).
 3. **Dürüst not — kriptografik imza neden şimdi değil:** ed25519/HMAC anahtarı programın içine gömülse bile, programı açan biri anahtarı çıkarabilir; yani "mutlak gizlik" sağlamaz, yalnızca otomatik doğrulamayı hızlandırır. SHA-256 + PR denetimi bu ölçekte yeterli. İleride istenirse `katalog_imza` alanı eklenir (şema geriye uyumlu ekleme kuralına uygun).
 
-## 6) Sonraki adımlar (uygulama işleri — yol haritası Faz 5'te)
+## 6) Maliyet yönetimi kuralları (16 Ara, kullanıcı endişesi üzerine)
+
+Kullanıcı notu: "şu an para ödeyecek durumum yok; güncel yamalar sürekli yeni sürüm alacak." Cevap: R2'de pahalı kalem indirme trafiğidir ve orada sıfır ödenir (egress ücretsiz/limitsiz). Depolama ise şu iki kurala bağlanınca küçük kalır:
+
+1. **Bedava dilim yeterli:** İlk 10 GB depolama + 10M okuma/ay ücretsiz. Gerçekçi senaryo: 300 yama × ~300 MB ≈ 90 GB → ~$1,4/ay (~45 TL). Kötümser tavan (1 TB, sesli paketler dahil): $15/ay.
+2. **"Yalnızca güncel sürüm" politikası:** Yeni yama sürümü yayınlanınca eski zip bucket'tan silinir (opsiyonel: son 1 sürüm arşiv tutulur). Böylece "her güncelleme GB ekleniyor" birikmesi olmaz; R2'de oyun başına yalnızca en güncel dosya durur.
+3. **Ölçüm vaadi:** Şu an katalogda kurulumlu yama yok (0 dosya); ilk `paketle.py` paketlemelerinden sonra gerçek toplam boyut ölçülüp raporlanacak.
+
+Ara yol (para harcamadan uçtan uca test): patch zip'leri geçici olarak GitHub Releases'a yüklenir (setup.exe zaten orada); alan adı + R2 hazır olunca tek komutla taşınır. Google Drive dağıtım için uygun değil (virüs tarama ara sayfası, kota limitleri) — ekip içi paylaşım için kalır.
+
+## 7) Sonraki adımlar (uygulama işleri — yol haritası Faz 5'te)
 
 - [ ] Alan adı alınca: `IZINLI_ALANLAR`'a gerçek alan adını ekle (`dosya.turkceyama.invalid` → `dosya.turkceyama.com`), şema notunu güncelle.
 - [ ] R2 bucket +wrangler/rclone ile yükleme hattı; ilk kurulumlu yamayı yayınla (botta uçtan uca test).
