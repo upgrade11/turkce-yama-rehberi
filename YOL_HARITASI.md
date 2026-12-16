@@ -75,7 +75,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 #### Faz 3 — Özellik tamamlama
 - [x] Yama karşılaştırma görünümü — ✅ 16 Ara: detay sayfasında 2+ yamalı oyunlarda Zaman Çizgisi ile Pusula arasında "Hızlı karşılaştırma" tablosu (ücret, yöntem+dublaj, sürüm, son güncelleme, kurulum). ⭐ Önerilen sütunu Pusulası sıralamasının birincisiyle aynı; öncelik seçiliyken vurgulanıyor. QC: tsc temiz, vitest 41/41, headless ekran görüntüsüyle doğrulandı.
-- [ ] Yama güncelleme uyarılarını bitir: Kurulu Yamalar sayfasında "güncelleme var" rozeti + tek tıkla yeniden kurma (`yeni_surum_var` altyapısı hazır)
+- [x] Yama güncelleme uyarıları — ✅ 16 Ara: Kurulu Yamalar sayfasında eski sürüm kuruluysa sarı "Güncelleme var" rozeti; yanındaki "Güncelle" düğmesi tek tıkla yeniden kuruyor (altyapı zaten hazırdı, eksik olan görünür uyarıydı). QC: tsc temiz, vitest 41/41.
 - [ ] Programdan oyunu başlat (Steam `steam://run/APPID`; Steam dışı için klasör aç)
 - [ ] Kurulu yama listesini dışa aktarma / paylaşılabilir metin
 
