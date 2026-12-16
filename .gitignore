@@ -1,7 +1,8 @@
-﻿uygulama/node_modules/
+uygulama/node_modules/
 uygulama/src-tauri/target/
 uygulama/dist/
 __pycache__/
 .pytest_cache/
 *.log
 katalog/.steam_dil_onbellek.json
+paketler/
