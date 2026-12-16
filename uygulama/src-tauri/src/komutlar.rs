@@ -81,6 +81,7 @@ pub fn ozet_hesapla(k: &Katalog) -> KatalogOzet {
                 link: y.link.clone(),
                 fiyat_notu: y.fiyat_notu.clone(),
                 yama_surumu: y.yama_surumu.clone(),
+                dublaj_var: y.dublaj_var,
             })
             .collect(),
         ekipler: k

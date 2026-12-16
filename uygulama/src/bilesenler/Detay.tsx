@@ -115,7 +115,7 @@ function PusulaKarti({ k, sira, ilk, secim, oyunTarih, vurgulu, linkAc, kurulumA
       </div>
       <dl className="facts">
         <dt>Ücret</dt><dd className={sonuk("ucretsiz")}><UcretRozeti ucret={yama.ucret} /></dd>
-        <dt>Yöntem</dt><dd className={sonuk("elle")}><YontemRozeti yontem={yama.yontem} /></dd>
+        <dt>Yöntem</dt><dd className={sonuk("elle")}><YontemRozeti yontem={yama.yontem} />{yama.dublaj_var && <span className="badge b-dublaj" title="Türkçe seslendirme var">🎙 Dublaj</span>}</dd>
         <dt>Tarih</dt><dd className={`num ${sonuk("guncel")}`}>{tarihYaz(yama.guncelleme_tarihi)} <span style={{ color: "var(--text-3)", fontSize: 12 }}>{onceYaz(g)}</span></dd>
         <dt>Sürüm</dt>
         <dd className={sonuk("uyumlu")}>

@@ -115,7 +115,7 @@ mod testler {
             id: id.into(), oyun_id: oyun.into(), ekip_id: ekip.into(), ucret: Ucret::Ucretsiz, fiyat_notu: None,
             yontem: Yontem::Elle, oyun_surumu: None, steam_build_id: build, yama_surumu: None,
             link: "https://example.com".into(), guncelleme_tarihi: Some("2026-11-01".into()),
-            son_kontrol_tarihi: "2026-11-01".into(), uyarilar: None, kurulum: None,
+            son_kontrol_tarihi: "2026-11-01".into(), uyarilar: None, dublaj_var: None, kurulum: None,
         }
     }
     fn katalog(oyunlar: Vec<Oyun>, ekipler: Vec<Ekip>, yamalar: Vec<Yama>) -> Katalog {

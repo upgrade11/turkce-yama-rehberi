@@ -53,6 +53,7 @@
       "ekip_id": "ornek-ekip-a",
       "ucret": "ucretsiz",
       "yontem": "elle",
+      "dublaj_var": true,
       "oyun_surumu": "1.16",
       "steam_build_id": 15500001,
       "yama_surumu": "2.3",

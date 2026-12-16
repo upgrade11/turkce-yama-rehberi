@@ -57,6 +57,9 @@ pub struct Yama {
     pub guncelleme_tarihi: Option<String>,
     pub son_kontrol_tarihi: String,
     pub uyarilar: Option<Vec<String>>,
+    /// Yamada Türkçe seslendirme (dublaj) var mı. Sitede yazmıyorsa alan hiç yok.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dublaj_var: Option<bool>,
     /// Şema 2: programın içinden kurulum bilgisi (yalnızca ekip izin verdiyse).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kurulum: Option<Kurulum>,
@@ -110,6 +113,7 @@ pub struct KisaYama {
     pub link: String,
     pub fiyat_notu: Option<String>,
     pub yama_surumu: Option<String>,
+    pub dublaj_var: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize)]

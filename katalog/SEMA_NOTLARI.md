@@ -17,6 +17,13 @@ Yamaya isteğe bağlı `kurulum` nesnesi eklendi (tek tıkla kur; ayrıntı `KUR
 
 Neden `sema_surumu` 2 (ekleme olduğu hâlde): eski program (v0.2) v2 dosyayı okuyabiliyor (serde bilinmeyen alanı yok sayar), yalnızca "programı güncelleyin" uyarısı gösterip linklerle devam eder. Kurulumlu yama yayımlanınca dosya 2 yapılır; böylece eski sürüm kullanıcıları güncellemeye yönlendirilir. Not: bu, aşağıdaki "eklemede 1 kalır" kuralına bilinçli bir istisnadır; uygulamadaki `dogrulama.rs` `TANINAN_SEMA` K2 adımında 2 yapılacak.
 
+## `dublaj_var` alanı (2026-12-16)
+
+Yamaya isteğe bağlı `dublaj_var: boolean` eklendi: yama Türkçe seslendirme (dublaj) içeriyorsa `true` yazılır. **Geriye uyumlu ekleme** — "Sürüm nasıl artırılır" kuralı gereği `sema_surumu` değişmedi; eski programlar alanı yok sayar.
+- Kural: bilgi uydurulmaz. Ekip sitesinde dublajdan açıkça söz edilmiyorsa alan hiç yazılmaz (şema `additionalProperties: false` olduğu için "bilinmiyor" değeri yok; alanın olmaması = bilinmiyor).
+- Alan **yama** düzeyindedir, oyun değil: dublajı yama ekler (resmî Türkçe + seslendirme desteği oyunun kendi özelliğidir, `resmi_turkce` zaten var).
+- `denetle.py`'de ek kural yok; JSON Schema yeterli.
+
 ## Neden bu yapı
 
 - **Üç düz liste (`oyunlar`, `ekipler`, `yamalar`), yamalar id ile bağlanır.** Ekip bilgisi (site, Discord) tek yerde durur; ekip sitesini değiştirince 20 yamayı tek tek düzeltmek gerekmez. Program dosyayı açınca listeleri kendisi birleştirir.

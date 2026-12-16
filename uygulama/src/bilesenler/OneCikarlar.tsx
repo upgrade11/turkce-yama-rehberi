@@ -20,12 +20,13 @@ type Rozet = { yazi: string; sinif: "ucretsiz" | "resmi" } | null;
 
 /** Dikey poster kartı: kapak + rozet + alt bilgi bandı. Tıklama eylemi dışarıdan verilir. */
 function Poster({
-  gorselId, ad, appid, rozet, meta, muhur, bosYazi, pill, onTikla,
+  gorselId, ad, appid, rozet, dublaj, meta, muhur, bosYazi, pill, onTikla,
 }: {
   gorselId: string;
   ad: string;
   appid: number | null;
   rozet?: Rozet;
+  dublaj?: boolean; // Türkçe seslendirme var mı
   meta: string;
   muhur?: boolean;
   bosYazi?: { baslik: string; alt: string };
@@ -41,7 +42,12 @@ function Poster({
       onKeyDown={onTikla ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTikla(); } } : undefined}
     >
       <GorselKutu id={gorselId} ad={ad} appid={appid} dosya="library_600x900.jpg" />
-      {rozet && <span className={`one-rozet ${rozet.sinif}`}>{rozet.yazi}</span>}
+      {(rozet || dublaj) && (
+        <span className="one-rozetler">
+          {rozet && <span className={`one-rozet ${rozet.sinif}`}>{rozet.yazi}</span>}
+          {dublaj && <span className="one-rozet dublaj" title="Türkçe seslendirme var">🎙 Dublaj</span>}
+        </span>
+      )}
       {muhur && <span className="one-muhur" aria-label="Kurulu">Kuruldu</span>}
       <div className="one-alt">
         <div className="one-ad">{ad}</div>
@@ -169,6 +175,7 @@ export default function OneCikarlar({ eslesmeler, kartsiz, ozet, ac, d, linkAc }
                 ad={e.oyun.ad}
                 appid={e.oyun.steam_appid ?? null}
                 rozet={rozet}
+                dublaj={e.kartlar.some((kk) => kk.yama.dublaj_var === true)}
                 meta={kart ? `${e.kartlar.length} yama · ${kart.ekip.ad}` : "Resmi Türkçe destekli"}
                 pill={tr
                   ? { yazi: "Aç", yesil: true, tikla: () => ac(e.oyun.kimlik) }
@@ -223,6 +230,7 @@ export default function OneCikarlar({ eslesmeler, kartsiz, ozet, ac, d, linkAc }
                 ad={k.ad}
                 appid={k.appid}
                 rozet={k.resmi_turkce ? { yazi: "Resmi Türkçe", sinif: "resmi" } : k.ucret === "ucretsiz" ? { yazi: "Ücretsiz", sinif: "ucretsiz" } : null}
+                dublaj={k.dublaj}
                 meta={k.resmi_turkce && !k.ekip_ad ? "resmî destek" : `${k.yama_sayisi} yama${k.ekip_ad ? ` · ${k.ekip_ad}` : ""}`}
                 onTikla={lk ? () => void linkAc(lk) : undefined}
               />

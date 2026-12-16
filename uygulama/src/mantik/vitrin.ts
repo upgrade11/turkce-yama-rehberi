@@ -51,6 +51,7 @@ export interface KesfetKayit {
   yontem: Yontem | null;
   link: string | null;
   ekip_ad: string | null;
+  dublaj: boolean; // oyunun herhangi bir yamasında Türkçe seslendirme var mı
 }
 
 /** Keşfet ızgarası: yamalı katalog oyunları. Kurulu olanlar üstteki satırlarda gösterildiği için çıkarılır. */
@@ -76,6 +77,7 @@ export function kesfetKayitlari(ozet: KatalogOzet | null, kuruluKatalogIdler: Se
       yontem: ilk.yontem,
       link: ilk.link,
       ekip_ad: ekipAd.get(ilk.ekip_id) ?? null,
+      dublaj: yamalar.some((y) => y.dublaj_var === true),
     });
   }
   return sonuc.sort((a, b) => a.ad.localeCompare(b.ad, "tr"));

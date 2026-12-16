@@ -321,6 +321,7 @@ mod testler {
             yontem: Yontem::Elle, oyun_surumu: None, steam_build_id: None, yama_surumu: Some(surum.into()),
             link: "https://example.com".into(), guncelleme_tarihi: None, son_kontrol_tarihi: "2026-11-01".into(),
             uyarilar: None,
+            dublaj_var: None,
             kurulum: Some(Kurulum {
                 tur: KurulumTuru::Zip,
                 izin_tarihi: "2026-11-01".into(),

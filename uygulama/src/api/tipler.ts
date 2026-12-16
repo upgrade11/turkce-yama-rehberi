@@ -44,6 +44,7 @@ export interface Yama {
   guncelleme_tarihi: string | null; // sitede yazmıyorsa yok
   son_kontrol_tarihi: string;
   uyarilar: string[] | null;
+  dublaj_var?: boolean | null; // Türkçe seslendirme var mı; sitede yazmıyorsa alan yok
   kurulum?: Kurulum | null; // şema 2; yoksa yalnızca link
 }
 export type KurulumTuru = "zip" | "exe" | "mod_yukleyici";
@@ -74,6 +75,7 @@ export interface KisaYama {
   link: string;
   fiyat_notu: string | null;
   yama_surumu: string | null;
+  dublaj_var?: boolean | null;
 }
 export interface KisaEkip { id: string; ad: string }
 export interface KatalogOzet {

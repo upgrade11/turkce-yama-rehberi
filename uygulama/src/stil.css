@@ -64,6 +64,7 @@ main{padding:0 0 64px 84px}
 .b-paid{color:var(--paid);background:rgba(247,201,72,.12)}
 .b-old{color:var(--old);background:rgba(139,147,161,.12)}
 .b-n{color:var(--text-2);background:rgba(255,255,255,.07)}
+.b-dublaj{color:#F7C948;background:rgba(247,201,72,.12)}
 .b-glass{color:#fff;background:rgba(8,9,12,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
 
 /* ---------- Görsel + yedek ---------- */
@@ -405,7 +406,10 @@ main{padding:0 0 64px 84px}
 .one-ekip{color:var(--text-2);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .one-rozet{position:absolute;top:9px;left:9px;font:700 10.5px var(--font-d);border-radius:6px;padding:3px 8px;background:rgba(8,9,12,.8);border:1px solid rgba(255,255,255,.14)}
 .one-rozet.ucretsiz{color:var(--free)}
+.one-rozetler{position:absolute;top:9px;left:9px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:1}
+.one-rozetler .one-rozet{position:static}
 .one-rozet.resmi{color:#6EC1FF}
+.one-rozet.dublaj{color:#F7C948;border-color:rgba(247,201,72,.35)}
 .one-pill{position:absolute;right:9px;bottom:9px;background:var(--ac);color:var(--ac-ink);font:700 12px var(--font-d);border-radius:9px;padding:7px 13px;box-shadow:0 6px 18px -4px color-mix(in srgb,var(--ac) 80%,transparent)}
 .one-pill.yesil{background:#2E9B6E;color:#fff;box-shadow:0 6px 18px -4px rgba(46,155,110,.7)}
 .one-muhur{position:absolute;top:10px;left:10px;font:800 10.5px var(--font-d);letter-spacing:.13em;text-transform:uppercase;color:#FF5A66;border:2px solid rgba(255,71,87,.8);border-radius:6px;padding:4px 9px;background:rgba(8,9,12,.72);transform:rotate(-8deg)}

@@ -29,6 +29,7 @@ interface Satir {
   ucret: Ucret | null;
   yontem: Yontem | null;
   rozetYazi: string | null; // "Resmi Türkçe" gibi özel rozet
+  dublaj?: boolean; // Türkçe seslendirme var mı (yama bazında)
   cumle: OrnekCumle | null;
   muhur: boolean;
   eylem: "kur" | "ac" | "link";
@@ -61,6 +62,7 @@ function satirlariKur(eslesmeler: OyunEslesmesi[], kartsiz: KartsizKurulum[]): S
       ucret: kart?.yama.ucret ?? null,
       yontem: kart?.yama.yontem ?? null,
       rozetYazi: e.durum === "resmi_turkce" ? "Resmi Türkçe" : null,
+      dublaj: e.kartlar.some((k) => k.yama.dublaj_var === true),
       cumle: (e.katalog_oyun_id && ornekCumleler[e.katalog_oyun_id]) || null,
       muhur: tr,
       eylem,
@@ -99,6 +101,7 @@ function satirlariKatalog(ozet: KatalogOzet | null, kuruluAdlar: Set<string>, ku
       ucret: ilk.ucret,
       yontem: ilk.yontem,
       rozetYazi: null,
+      dublaj: yamalar.some((y) => y.dublaj_var === true),
       cumle: ornekCumleler[o.id] || null,
       muhur: false,
       eylem: "link",
@@ -208,6 +211,7 @@ export default function Spotlight({ eslesmeler, kartsiz, ozet, hazir, ac, d, lin
                   <span className="ic"><i>{s.cumle.en}</i><i>{s.cumle.tr}</i></span>
                 </span>
               )}
+              {s.dublaj && <span className="badge b-dublaj" title="Türkçe seslendirme var">🎙 Dublaj</span>}
               {s.rozetYazi ? (
                 <span className="badge b-free">{s.rozetYazi}</span>
               ) : s.ucret ? (

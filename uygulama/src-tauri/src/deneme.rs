@@ -70,6 +70,7 @@ fn ekle(katalog: &mut Katalog, d: &Deneme) {
         guncelleme_tarihi: None,
         son_kontrol_tarihi: "2026-11-28".into(),
         uyarilar: None,
+        dublaj_var: None,
         kurulum: Some(Kurulum {
             tur: KurulumTuru::Zip,
             izin_tarihi: "2026-11-28".into(),

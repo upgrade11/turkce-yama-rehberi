@@ -282,6 +282,10 @@
             "maxLength": 200
           }
         },
+        "dublaj_var": {
+          "description": "Yamada Türkçe seslendirme (dublaj) var mı. Ekip sitesinde açıkça yazmıyorsa alan hiç yazılmaz (bilinmiyor denmez; true/yok).",
+          "type": "boolean"
+        },
         "kurulum": {
           "$ref": "#/$defs/kurulum"
         }
