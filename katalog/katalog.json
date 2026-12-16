@@ -3918,5 +3918,35 @@
     "Tüm platform sürümleriyle (Steam/Xbox) çalışır"
    ]
   }
+ ],
+ "beklenenler": [
+  {
+   "id": "undertale",
+   "ad": "Undertale",
+   "steam_appid": 391540,
+   "kaynak_link": "https://turkyama.net/yama/undertale-turkce-yama",
+   "not": "Çeviriliyor (yaklaşık %4) — TurkYama.net"
+  },
+  {
+   "id": "repo",
+   "ad": "R.E.P.O.",
+   "steam_appid": 3241660,
+   "kaynak_link": "https://turkyama.net/yama/repo-turkce-yama",
+   "not": "Test aşamasında; çeviri %100 tamamlandı — TurkYama.net"
+  },
+  {
+   "id": "slime-rancher-2",
+   "ad": "Slime Rancher 2",
+   "steam_appid": 1657630,
+   "kaynak_link": "https://turkyama.net/yama/slime-rancher-2-turkce-yama",
+   "not": "Test aşamasında; çeviri %100 tamamlandı — TurkYama.net"
+  },
+  {
+   "id": "welcome-to-the-game-iii",
+   "ad": "Welcome to the Game III",
+   "steam_appid": 3869850,
+   "kaynak_link": "https://hangarceviri.com/devam-eden-projeler",
+   "not": "Türkçe dublaj hazırlanıyor — Hangar Çeviri"
+  }
  ]
 }
