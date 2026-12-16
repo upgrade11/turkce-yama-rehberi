@@ -120,6 +120,9 @@ export default function OneCikarlar({ eslesmeler, kartsiz, ozet, ac, d, linkAc }
   );
   const kesfet = useMemo(() => kesfetKayitlari(ozet, kuruluKatalogIdler, cip), [ozet, kuruluKatalogIdler, cip]);
 
+  // Türkçesi beklenenler: katalogda yoksa bölüm hiç görünmez.
+  const beklenenler = ozet?.beklenenler ?? [];
+
   function kur(e: OyunEslesmesi, kart: YamaKarti) {
     d.iste({
       eylem: "kur",
@@ -207,6 +210,30 @@ export default function OneCikarlar({ eslesmeler, kartsiz, ozet, ac, d, linkAc }
             />
           );
         })} />
+      )}
+
+      {beklenenler.length > 0 && (
+        <section className="one-bolum">
+          <div className="one-baslik">
+            <h2>🔜 Türkçesi beklenenler</h2>
+            <small>yamaları duyuruldu, çıkışlarını buradan takip et</small>
+          </div>
+          <div className="beklenen-satir">
+            {beklenenler.map((b) => (
+              <div key={b.id} className="beklenen-kart" title={b.not ?? undefined}>
+                <span className="beklenen-ad">{b.ad}</span>
+                {b.kaynak_link && (
+                  <button
+                    className="beklenen-link"
+                    onClick={() => void linkAc(b.kaynak_link!)}
+                    aria-label={`${b.ad} duyurusunu aç`}
+                    title="Duyuruyu aç"
+                  >↗</button>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {kesfet.length > 0 && (

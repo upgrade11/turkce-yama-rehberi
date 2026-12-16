@@ -416,3 +416,8 @@ main{padding:0 0 64px 84px}
 .one-muhur::after{content:"";position:absolute;inset:2px;border:1px solid rgba(255,71,87,.45);border-radius:3px}
 .one-bos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,9,12,.55);color:var(--text-3);text-align:center;padding:14px;font-size:12px}
 .one-bos b{color:var(--text-2);font:700 13px var(--font-d)}
+.beklenen-satir{display:flex;flex-wrap:wrap;gap:10px}
+.beklenen-kart{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.16);border-radius:10px;padding:9px 12px}
+.beklenen-ad{font:600 13px var(--font-d);color:var(--text-2)}
+.beklenen-link{background:none;border:none;color:var(--ac);font-size:14px;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer}
+.beklenen-link:hover{background:rgba(255,255,255,.08)}

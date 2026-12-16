@@ -78,10 +78,21 @@ export interface KisaYama {
   dublaj_var?: boolean | null;
 }
 export interface KisaEkip { id: string; ad: string }
+/// Türkçesi beklenen oyun (katalogdaki `beklenenler` dizisi).
+export interface Beklenen {
+  id: string;
+  ad: string;
+  steam_appid?: number | null;
+  duyuru_tarihi?: string | null;
+  kaynak_link?: string | null;
+  not?: string | null;
+}
 export interface KatalogOzet {
   oyunlar: KisaOyun[];
   yamalar: KisaYama[];
   ekipler: KisaEkip[];
+  /// Rust boşsa hiç göndermez; test sahte özetleri için opsiyonel.
+  beklenenler?: Beklenen[];
 }
 
 // ---- Uygulama tipleri ----
