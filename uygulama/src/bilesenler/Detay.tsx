@@ -11,6 +11,7 @@ import {
   OLCUTLAR, UYUM_YAZI, VARSAYILAN_SECIM, olcutTutar, pusulaSirala, uyum, zamanCizgisiHesapla,
   type Olcut, type Uyum,
 } from "../mantik/pusula";
+import AcilisPerdesi from "./AcilisPerdesi";
 import { GorselKutu, Ikon, UcretRozeti, Yildiz, YontemRozeti } from "./ortak";
 
 const UYUM_RENK: Record<Uyum, string> = { uyumlu: "var(--free)", belki: "var(--paid)", eski: "var(--old)", bilinmiyor: "var(--ac)" };
@@ -248,6 +249,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
   const ucretsiz = kartlar.filter((k) => k.yama.ucret === "ucretsiz").length;
   const son = kartlar.map((k) => k.yama.guncelleme_tarihi).filter((t): t is string => !!t).sort().pop();
   const [logoYok, setLogoYok] = useState(false);
+  const [perde, setPerde] = useState(false); // Faz 4a: açılış perdesi
   const yuklu = oyun.magaza !== "elle" ? `${{ steam: "Steam", epic: "Epic", gog: "GOG" }[oyun.magaza]} ile yüklü` : "Elle eklendi";
 
   const mesaj =
@@ -281,7 +283,7 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
               <button
                 className="btn btn-ac"
                 title={oyun.steam_appid != null ? "Steam üzerinden başlatır" : "Oyun klasörünü açar"}
-                onClick={() => { void oyunu_baslat(oyun.steam_appid, oyun.klasor).catch(() => {}); }}
+                onClick={() => { setPerde(true); void oyunu_baslat(oyun.steam_appid, oyun.klasor).catch(() => {}); }}
               >
                 <Ikon ad="sag" />Oyunu başlat
               </button>
@@ -289,6 +291,8 @@ export default function Detay({ e, oyunTarih, linkAc, cikar, geri, kurulum, kart
           </div>
         </div>
       </section>
+
+      {perde && <AcilisPerdesi oyunAdi={oyun.ad} onKapat={() => setPerde(false)} />}
 
       {mesaj && <p className="empty" style={{ marginTop: 22 }}>{mesaj}</p>}
       <KartsizPanel liste={kartsiz} d={kurulum} />

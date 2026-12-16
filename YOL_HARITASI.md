@@ -79,8 +79,10 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] Programdan oyunu başlat — ✅ 16 Ara: detay sayfasının başlığına "Oyunu başlat" düğmesi eklendi. Steam appid varsa `steam://run/APPID` ile Steam başlatır; Steam dışı/elle eklenen oyunlarda (ya da Steam açılmazsa) oyun klasörünü açar. Rust'ta yeni `oyunu_baslat` komutu. QC: tsc temiz, vitest 41/41, cargo test 165/165.
 - [x] Kurulu yama listesi dışa aktarma — ✅ 16 Ara: Kurulu Yamalar sayfasına "Listeyi kopyala" düğmesi eklendi; numaralı, paylaşılabilir düz metin üretir (oyun — ekip · sürüm · kurulum tarihi). Pano kullanılamazsa .txt olarak indirir. QC: tsc temiz, vitest 42/42.
 
-#### Faz 4 — Deneysel imza özellik
-- [ ] 🎬 Oyun açılışında bizim logomuz/yükleme barımız: evrensel çözüm zor (oyun başına dosya değişimi veya "eşlikçi başlatıcı" modu gerekir); önce 2–3 popüler oyunla prototip, tutarsa genişlet. Uzun vade/deneysel.
+#### Faz 4 — Deneysel imza özellik: açılış perdesi (logomuz + yükleme barı)
+- [ ] 🎬 **Faz 4a — Açılış perdesi prototipi:** "Oyunu başlat" düğmesi programın kendi logosu + animasyonlu yükleme barı olan tam ekran perdesini gösterir; ~6 sn sonra veya tıklayınca kapanır. Evrensel, oyun başına iş gerektirmez.
+- [ ] Eşlikçi başlatıcı modu (deneysel): Rust oyun sürecini doğrudan başlatıp oyun penceresi belirlenince perdenin kapandığı mod; ek bağımlılık gerektirebilir. Prototip tutarsa.
+- [ ] Oyun başına dosya değişimi fikirleri (uzun vade): Unity/Unreal gibi motor bazlı enjeksiyon; yalnızca prototip tutarsa genişletilir.
 
 ---
 

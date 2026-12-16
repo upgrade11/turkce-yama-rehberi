@@ -434,3 +434,22 @@ main{padding:0 0 64px 84px}
 .kars-yildiz{display:inline-flex;align-items:center;gap:5px;margin-top:6px;height:20px;padding:0 8px;border-radius:999px;background:var(--ac);color:var(--ac-ink);font-size:10.5px;font-weight:700}
 .kars-tablo .onerilen{background:color-mix(in srgb,var(--ac) 7%,transparent)}
 .kars-tablo thead th.onerilen{box-shadow:inset 0 2px 0 var(--ac)}
+
+/* ---- Açılış perdesi (Faz 4a): logomuz + yükleme barı ---- */
+.acilis{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:acilis-gel .35s var(--ease)}
+.acilis-kapaniyor{opacity:0;transition:opacity .32s var(--ease);pointer-events:none}
+@keyframes acilis-gel{from{opacity:0}to{opacity:1}}
+.acilis-kutu{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 56px;border-radius:24px;background:var(--surface);border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;max-width:min(92vw,460px)}
+.acilis-halka{position:relative;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;color:var(--ac);background:var(--ac-soft)}
+.acilis-halka::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid transparent;border-top-color:var(--ac);animation:acilis-don 1.1s linear infinite}
+.acilis-halka .i{width:34px;height:34px}
+@keyframes acilis-don{to{transform:rotate(360deg)}}
+.acilis-ad{font:800 22px/1.25 var(--font-d);color:var(--text)}
+.acilis-yazi{font-size:13px;color:var(--text-2)}
+.acilis-bar{width:240px;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.acilis-bar i{display:block;width:40%;height:100%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--ac),transparent);animation:acilis-kay 1.3s var(--ease) infinite}
+@keyframes acilis-kay{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+.acilis-ucu{font-size:11px;color:var(--text-3);letter-spacing:.04em}
+.calm .acilis-halka::before,.calm .acilis-bar i{animation:none}
+.calm .acilis-bar i{width:100%;background:var(--ac)}
+@media (prefers-reduced-motion:reduce){.acilis,.acilis-halka::before,.acilis-bar i{animation:none}.acilis-bar i{width:100%;background:var(--ac)}}
