@@ -84,6 +84,12 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [ ] Eşlikçi başlatıcı modu (deneysel): Rust oyun sürecini doğrudan başlatıp oyun penceresi belirlenince perdenin kapandığı mod; ek bağımlılık gerektirebilir. Prototip tutarsa.
 - [ ] Oyun başına dosya değişimi fikirleri (uzun vade): Unity/Unreal gibi motor bazlı enjeksiyon; yalnızca prototip tutarsa genişletilir.
 
+#### Faz 5 — Dağıtım ve barındırma
+- [x] 📦 **Dağıtım/depolama araştırması + kararlar** — ✅ 16 Ara: Rakipler incelendi (Türkçe Oyna: zip dağıtımı + SHA-256 önbellek, yerel kurulumdan doğrulandı; AnonymousÇeviri: abonelik modeli). Kararlar: dosyalar **Cloudflare R2 + kendi alan adı** (egress ücretsiz/limitsiz, ilk 10 GB bedava), paketleme **zip+manifest olarak devam** (.exe kurulumcu gerekmiyor), koruma = **SHA-256 doğrulama** (şema v2'de `dosya.sha256` + `indir.rs` doğrulaması zaten hazır; imza opsiyonel ikinci katman). Tam rapor: `veri/DAGITIM_ARASTIRMA.md`.
+- [ ] Alan adı alınca `IZINLI_ALANLAR`'a gerçek alan adını ekle (`dosya.turkceyama.invalid` → gerçek alan); şema notunu güncelle.
+- [ ] R2 yükleme hattı (wrangler/rclone) + ilk kurulumlu yamayı yayınlama, uçtan uca test.
+- [ ] Paketleme aracı (`paketle.py`): yama klasöründen zip + sha256 + katalog girdisi üretimi.
+
 ---
 
 ## 4) Çalışma kuralları (her oturum için)

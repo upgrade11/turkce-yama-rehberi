@@ -29,7 +29,7 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 
 ## 4) Yayından önce yapılacaklar (sırayla)
 1. ~~**Katalog adresi yer tutucu.**~~ **Tamam (15 Ara):** `VARSAYILAN_ADRES` gerçek raw URL'e bağlandı; repo public yapıldı, program internetten listeyi güncelliyor.
-2. **Dosya sunucusu ve alan adı yok.** `kurulum/indir.rs` → `IZINLI_ALANLAR` = `dosya.turkceyama.invalid`. Katalog şemasındaki desen aynı tutulmalı. Öneri Cloudflare R2 + kendi alan adı.
+2. **Dosya sunucusu ve alan adı yok.** `kurulum/indir.rs` → `IZINLI_ALANLAR` = `dosya.turkceyama.invalid`. Katalog şemasındaki desen aynı tutulmalı. **Karar verildi (16 Ara):** Cloudflare R2 + kendi alan adı; zip+SHA-256 modeli korunacak — detay ve rakip incelemesi `veri/DAGITIM_ARASTIRMA.md`.
 3. Gerçek sunucudan indirme hiç denenmedi; Program Files altındaki oyunda deneme de yapılmadı.
 4. ~~0.3.0 `setup.exe` üretilmedi.~~ **Kısmen tamam:** v0.3.0 ve v0.4.0 paketleri üretildi, GitHub Releases'a yüklendi. VirusTotal'a yükleme yapılmadı (`uygulama/VIRUSTOTAL.md`; içindeki dosya adı hâlâ 0.1.0).
 5. Açık karar: kod imzalama sertifikası (ücretli).
