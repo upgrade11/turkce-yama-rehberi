@@ -16,16 +16,16 @@ Windows masaüstü programı (Tauri 2: Rust + React/TypeScript). Bilgisayardaki 
 - Gerçek oyun klasörüne kurulum denemesini kendisi yapar.
 - Test geçmeden ve sonuç kontrol edilmeden "bitti" denmez.
 
-## 3) Nerede kaldık
+## 3) Nerede kaldık (son güncelleme: 16 Ara gece — Faz 1–3 TAMAM, Faz 4a prototip hazır)
 | Bölüm | Durum |
 |---|---|
-| v1 (tarama, katalog, arayüz, kurulum dosyası) | Bitti. 0.1.0 kurulup denendi |
-| Tek tıkla kurma, K1–K10 (`KURMA_PLANI.md`) | Bitti, sürüm 0.3.0 |
-| Gerçek oyunda deneme (RDR2) | Kur → oyun → kaldır sorunsuz; 3 dosya orijinaline döndü |
-| Yayın | **v0.3.0 ve v0.4.0 yayınlandı** (GitHub Releases; son: 16 Ara — katalog düzeltme formu ile) |
-| Spotlight keşfet sayfası (arama + EN→TR flipi + KURULDU mührü) | Kod bitti, testler yeşil (16 Ara). Yayın sürümüne henüz girmedi; bir sonraki sürüm paketinde görünecek. Detay: YOL_HARITASI.md 2) bölümü |
+| v1 + tek tıkla kurma (K1–K10) | Bitti. Yayın: **v0.3.0 ve v0.4.0** (GitHub Releases) |
+| Spotlight keşfet sayfası + poster vitrin (Faz 1) | Kod bitti, testler yeşil; bir sonraki sürüm paketinde görünecek |
+| Katalog genişletme (Faz 2): dublaj rozeti, beklenenler listesi, tarama hattı | Bitti. Katalog: **104 oyun, 16 ekip, 246 yama** |
+| Özellik tamamlama (Faz 3): karşılaştırma tablosu, güncelleme rozeti, oyunu başlat, liste kopyalama | **TAMAM ve push edildi** |
+| Açılış perdesi prototipi (Faz 4a) | Kod bitti: "Oyunu başlat" → logo + yükleme barı perdesi (`AcilisPerdesi.tsx`). Faz 4b/c ancak kullanıcı prototipi beğenirse |
 
-14 Aralık 2026'da yeniden kontrol edildi: `cargo test` 164 geçti, `npm test` 26 geçti, `denetle.py` 0 hata. Katalog: 76 oyun, 8 ekip, 217 yama.
+16 Aralık'ta yeniden kontrol edildi: `cargo test --lib` 165 geçti, `npm test` 42 geçti, `denetle.py` 0 hata, `npm run build` başarılı. Sıradaki aday: v0.5.0 sürüm paketi (Spotlight + vitrin + Faz 3/4a özellikleriyle) — kullanıcı onayıyla.
 
 ## 4) Yayından önce yapılacaklar (sırayla)
 1. ~~**Katalog adresi yer tutucu.**~~ **Tamam (15 Ara):** `VARSAYILAN_ADRES` gerçek raw URL'e bağlandı; repo public yapıldı, program internetten listeyi güncelliyor.
