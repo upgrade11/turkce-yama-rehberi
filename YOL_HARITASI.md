@@ -69,7 +69,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] İmzalar korunur: KURULDU mührü, EN→TR flipi, "senin PC'n için" kişisel vurgu; Spotlight arama kutusu vitrinin üstünde kalır — ✅ (flip liste modunda duruyor; ince dizayn cilası kullanıcı onayıyla ilerleyen vakitlere ertelendi)
 
 #### Faz 2 — Katalog genişletme ("tüm Türkçe yamalar" hedefi)
-- [ ] Kaynak tarama hattı: turkceyama.net, makineceviri.org, Nexus Mods Türkçe kategorisi, ModDB + Discord/forum duyuruları → düzenli aday çıkarma (aday listesi dosyalarıyle)
+- [x] Kaynak tarama hattı — ✅ 16 Ara: `katalog/tarama.py` yazıldı (sadece standart kütüphane). 5 kaynak taranıyor: PCGamingWiki fan çeviri listesi, turkceyamali.com, hangartr.com/yamalar, turkyama.net, bizimyama.com. Katalogla ad eşleştirmesi yapıp `veri/ADAY_TARAMA.md` üretiyor (aday / katalogda zaten var / kaynak hatası bölümleriyle). İlk çalıştırma: 261 aday + 63 eşleşme. Nexus Mods/ModDB/Discord kaynakları site yapısı değişken olduğu için kapsam dışı — istenirse ayrıştırıcı eklenir.
 - [x] Katalog şemasına `dublaj_var` alanı + kartlarda/detayda rozet — ✅ 16 Ara: yama düzeyine isteğe bağlı `dublaj_var` (boolean) eklendi; keşfet/spotlight kartlarında 🎙 Dublaj çipi, detay sayfasında rozet. Şema geriye uyumlu (sema_surumu değişmedi), denetle.py 0 hata. QC: tsc temiz, vitest 41/41, cargo test 165/165.
 - [ ] "Türkçesi beklenenler" listesi: duyurulmuş ama yaması çıkmamış oyunlar; kullanıcı takip edebilsin (yerel)
 
