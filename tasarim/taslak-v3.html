@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkçe Yama Rehberi — v3 Taslak: Yama Kataloğu</title>
+<style>
+  :root{
+    --kagit:#171412;        /* sıcak mürekkep zemini */
+    --fisa:#201C19;         /* fiş zemini */
+    --fisa-2:#282320;       /* hover */
+    --cizgi:rgba(240,230,214,.10);
+    --mukadder:#EDE4D3;     /* krem metin */
+    --soluk:#A99E8C;        /* ikincil */
+    --pasif:#6E6557;        /* etiket */
+    --lale:#E84A3F;         /* lale kırmızısı (sıcak ton) */
+    --lale-soluk:rgba(232,74,63,.14);
+    --yesil:#5FBF8A;
+    --sari:#D9B44A;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--kagit);color:var(--mukadder);font-family:var(--sans);min-height:100vh}
+  /* kağıt dokusu: çok hafif gürültü */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+    background-image:radial-gradient(rgba(240,230,214,.5) .5px,transparent .5px);
+    background-size:3px 3px}
+
+  header{display:flex;align-items:center;gap:16px;padding:20px 32px;border-bottom:1px solid var(--cizgi)}
+  .logo{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:.5px}
+  .logo b{color:var(--lale);font-style:normal}
+  header nav{margin-left:auto;display:flex;gap:4px}
+  header nav a{color:var(--soluk);text-decoration:none;font-size:13px;padding:8px 14px;border-radius:8px}
+  header nav a.secili{color:var(--mukadder);background:var(--fisa)}
+  .tara{margin-left:8px;background:var(--lale);color:#fff;border:none;font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;cursor:pointer}
+
+  .baslik-alani{padding:44px 32px 8px;max-width:1060px;margin:0 auto}
+  .ust-etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pasif)}
+  h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;margin-top:8px}
+  h1 em{color:var(--lale)}
+  .ozet{color:var(--soluk);font-size:14px;margin-top:10px;max-width:560px;line-height:1.6}
+
+  /* ——— KATALOG FİŞLERİ ——— */
+  .defter{max-width:1060px;margin:28px auto 80px;padding:0 32px}
+  .fiş{background:var(--fisa);border:1px solid var(--cizgi);border-radius:4px;
+       margin-bottom:14px;position:relative;overflow:hidden;
+       transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s}
+  .fiş:hover{transform:translateY(-3px);border-color:rgba(232,74,63,.5)}
+  /* katalog delik çizgisi (sol kenar) */
+  .fiş::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:var(--cizgi)}
+  .fiş::after{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;border-radius:50%;
+       background:var(--kagit);border:1px solid var(--cizgi);transform:translateY(-50%)}
+
+  .fiş-üst{display:flex;align-items:center;gap:20px;padding:18px 24px 18px 36px}
+  .no{font-family:var(--serif);font-style:italic;color:var(--pasif);font-size:15px;width:34px;flex:none}
+  .oyun-adı{flex:1;min-width:0}
+  .oyun-adı h2{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.3px}
+  .oyun-adı .platform{font-size:11.5px;color:var(--pasif);margin-top:3px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* EN→TR çeviri flipi */
+  .çeviri{flex:none;width:290px;height:44px;position:relative;perspective:600px;cursor:default}
+  .çeviri-iç{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+  .fiş:hover .çeviri-iç{transform:rotateX(180deg)}
+  .yüz{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:6px;
+       backface-visibility:hidden;font-size:13px}
+  .yüz.en{background:var(--fisa-2);color:var(--soluk)}
+  .yüz.tr{background:var(--lale-soluk);color:var(--mukadder);transform:rotateX(180deg)}
+  .dil{font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 6px;border-radius:4px;flex:none}
+  .en .dil{background:rgba(240,230,214,.1);color:var(--soluk)}
+  .tr .dil{background:var(--lale);color:#fff}
+
+  .rozetler{display:flex;gap:8px;flex:none}
+  .rozet{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .ücretsiz{color:var(--yesil);border:1px solid rgba(95,191,138,.4)}
+  .ücretli{color:var(--sari);border:1px solid rgba(217,180,74,.4)}
+  .elle{color:var(--mukadder);border:1px solid var(--cizgi)}
+
+  .kur{flex:none;background:transparent;color:var(--mukadder);border:1px solid var(--cizgi);
+       font-size:13px;font-weight:600;padding:9px 20px;border-radius:8px;cursor:pointer;transition:.15s}
+  .kur:hover{background:var(--lale);border-color:var(--lale);color:#fff}
+
+  /* kurulum sonrası mühür */
+  .mühür{position:absolute;right:120px;top:50%;transform:translateY(-50%) rotate(-8deg) scale(1.6);opacity:0;
+       font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.14em;color:var(--lale);
+       border:3px double var(--lale);border-radius:6px;padding:4px 12px;pointer-events:none;
+       transition:.25s cubic-bezier(.34,1.4,.5,1)}
+  .fiş.kuruldu .mühür{opacity:.9;transform:translateY(-50%) rotate(-8deg) scale(1)}
+  .fiş.kuruldu .kur{visibility:hidden}
+
+  /* fiş alt bilgi şeridi */
+  .fiş-alt{display:flex;gap:24px;padding:10px 24px 12px 36px;border-top:1px dashed var(--cizgi);
+       font-size:12px;color:var(--pasif)}
+  .fiş-alt b{color:var(--soluk);font-weight:600}
+
+  .boşluk-yok{text-align:center;color:var(--pasif);font-size:13px;padding:40px;font-style:italic;font-family:var(--serif)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Türkçe Yama <b>Rehberi</b></div>
+  <nav><a href="#" class="secili">Katalog</a><a href="#">Oyunlarım</a><a href="#">Kurulu Yamalar</a></nav>
+  <button class="tara">Bilgisayarımı Tara</button>
+</header>
+
+<div class="baslik-alani">
+  <div class="ust-etiket">Katalog · 16 Aralık 2026 itibarıyla 246 yama</div>
+  <h1>Oyunların <em>Türkçesi</em>, tek defterde.</h1>
+  <p class="ozet">Her fiş bir oyunun çeviri kaydını gösterir. Üzerine gelince satır İngilizce'den Türkçe'ye döner; kur'un, mührü basalım.</p>
+</div>
+
+<div class="defter" id="defter"></div>
+<p class="boşluk-yok">— fiş sonu —</p>
+
+<script>
+const yamalar=[
+ {ad:"The Elder Scrolls V: Skyrim Special Edition",plat:"Steam · 2016",tr:"Dragons! (Ejderhalar!)",en:"Dragonborn!",ekip:"Elder Scrolls Türkiye",ucret:"ücretsiz",yontem:"elle",tarih:"12 gün önce güncellendi",kurulum:"Kur"},
+ {ad:"Red Dead Redemption 2",plat:"Steam / Epic / Rockstar",tr:"Biz hukukun değil, toprağın adamıyız.",en:"We are not outlaws. We are men of the land.",ekip:"0xDeftones",ucret:"ücretsiz",yontem:"elle",tarih:"3 hafta önce güncellendi",kurulum:"Kur"},
+ {ad:"Battlefield 6",plat:"Steam / EA app",tr:"Takım, hedefi koru!",en:"Squad, hold the point!",ekip:"Apex Türkçe Yama",ucret:"ücretsiz",yontem:"makine",tarih:"21 gün önce güncellendi",kurulum:"Kur"},
+ {ad:"Disco Elysium — The Final Cut",plat:"Steam / GOG",tr:"Sen bir poliçesin. Ve kafandaki sesler konuşuyor.",en:"You are a cop. And the voices in your head talk.",ekip:"PSYama",ucret:"ücretsiz",yontem:"elle",tarih:"2 ay önce güncellendi",kurulum:"Kur"},
+ {ad:"Grand Theft Auto V",plat:"Steam / Epic / Rockstar",tr:"Los Santos yine aynı: güneş var, trafik var, kaos var.",en:"Same old Los Santos: sun, traffic and chaos.",ekip:"Oyun Çeviri",ucret:"ücretsiz",yontem:"karisik",tarih:"5 gün önce güncellendi",kurulum:"Kur"},
+];
+const d=document.getElementById("defter");
+yamalar.forEach((y,i)=>{
+ const f=document.createElement("div");f.className="fiş";
+ f.innerHTML=`
+  <div class="fiş-üst">
+    <div class="no">${String(i+1).padStart(2,"0")}.</div>
+    <div class="oyun-adı"><h2>${y.ad}</h2><div class="platform">${y.plat}</div></div>
+    <div class="çeviri" title="Üzerine gel: EN → TR">
+      <div class="çeviri-iç">
+        <div class="yüz en"><span class="dil">EN</span><span>${y.en}</span></div>
+        <div class="yüz tr"><span class="dil">TR</span><span>${y.tr}</span></div>
+      </div>
+    </div>
+    <div class="rozetler">
+      <span class="rozet ${y.ucret==="ücretsiz"?"ücretsiz":"ücretli"}">${y.ucret==="ücretsiz"?"Ücretsiz":"Ücretli"}</span>
+      <span class="rozet elle">${y.yontem==="elle"?"Elle çeviri":y.yontem==="karisik"?"Karışık":"Makine"}</span>
+    </div>
+    <button class="kur">${y.kurulum}</button>
+  </div>
+  <div class="fiş-alt"><span><b>${y.ekip}</b></span><span>${y.tarih}</span><span>Detay için tıkla →</span></div>
+  <div class="mühür">KURULDU</div>`;
+ f.querySelector(".kur").addEventListener("click",e=>{e.stopPropagation();f.classList.add("kuruldu");});
+ d.appendChild(f);
+});
+</script>
+</body>
+</html>

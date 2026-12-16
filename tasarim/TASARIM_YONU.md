@@ -135,3 +135,42 @@ Yalnızca `transform` ve `opacity` (ışımalar hariç, onlar renk geçişi). "H
 
 ## Taslak test adresleri (ekran görüntüleri için)
 `?tarama=0` şovu atla · `?tarama=an` şovu ortada dondur · `?vitrin=1` bir kapağı eğik göster · `?p=ucretsiz,uyumlu` pusula seçimi · `?palet=resident` paleti açık başlat.
+
+---
+
+# v3 — "Yama Kataloğu" (16 Ara 2026, ÖZGÜNLÜK YÖNÜ)
+
+## Neden v3?
+Rakip analizi (Apex, Heroic 3.0, GOG Galaxy redesign, OF Launcher, Makine Launcher): hepsi aynı kalıpta — koyu tema + neon vurgu + kapak ızgarası. "Launcher/mağaza" klişesinden çıkmanın tek yolu farklı bir metafor. v2'nin dinamik teması ve pusula fikirleri değerli ama görünüm yine "diğer launcher'lar" gibi duruyor.
+
+## Metafor: program bir mağaza değil, ÇEVİRİ KÜTÜPHANESİ
+Her yama = kütüphane katalog fişi (tipografik satır, sol kenarda delik çizgisi). Programın kimliği "rehber/katalog" — adını zaten bu taşıyor. Rakiplerde hiçbirinde olmayan, yalnızca çeviri rehberine özgü iki imza hareket:
+
+1. **EN→TR çeviri flipi:** Her fişte oyunun bir repliği var; üzerine gelince kart 3B döner ve İngilizce cümle Türkçe'ye dönüşür. Değer anında, somut gösterilir — "bu yama ne işe yarıyor" sorusunun cevabı arayüzün kendisi.
+2. **KURULDU mührü:** Kurulum bitince fişin üzerine çift çizgili, hafif eğik kırmızı mühür basılır (kağıt evrak estetiği). Rakiplerde "✓ bitti" ikonu var; mühür yok.
+
+## Palet: sıcak mürekkep
+Soğuk mavi-gri "dark dashboard" yerine sıcak kağıt tonları: zemin `#171412`, fiş `#201C19`, krem metin `#EDE4D3`, ikincil `#A99E8C`. Lale kırmızısı sıcaklaştırıldı: `#E84A3F` (v1'in `#FF4757`'si yerine). Yeşil `#5FBF8A`, sarı `#D9B44A`. Üstte %5 opaklıkta kağıt dokusu (radial-gradient nokta deseni).
+
+## Tipografi
+Başlıklar ve oyun adları serif: Georgia/'Times New Roman' (çevrimdışı güvenli; ileride Fraunces gömülebilir). Gövde/arayüz: Segoe UI/system. Logo italik serif + kırmızı "Rehberi". v1'in Sora+Inter kuralı v3'te DEĞİŞTİ — katalog kimliği serif ister.
+
+## Düzen
+- Izgara YOK; dikey fiş listesi (defter). Satır düzeni: sıra no · oyun adı+platform · çeviri flipi · rozetler (ücretsiz/ücretli, elle/makine/karışık) · Kur düğmesi.
+- Fiş alt şeridi kesikli çizgiyle ayrılır: ekip · güncelleme tarihi · "Detay için tıkla".
+- Üstte tek satırlık istatistik başlığı ("246 yama" vb.) — Apex'in dev sayı showcaseleri değil, gazete manşeti sade.
+
+## Kapsam kararı (uygulamaya dökerken)
+- v3 yalnızca ANA LİSTE görünümüdür; detay sayfası v2'nin pusula/uyumluluk zaman çizgisi fikirlerini korur (çelişmiyor).
+- Dinamik tema (oyun kapağından renk üretme) v3'te YOKTUR — palet sabittir. İleride istenirse fiş arka planına çok hafif (%5) kapak tonu karıştırılabilir.
+- Yan menu kalkar; üst nav + tek liste. "Oyunlarım/Kurulu Yamalar" nav sekmeleri olur.
+
+## Canlı örnek
+`tasarim/taslak-v3.html` (tarayıcıda aç). Ekran görüntüsü: scratchpad `v3-katalog.png`. Hover: fiş → çeviri döner; Kur'a bas → mühür basılır.
+
+## Uygulama planı (onaydan sonra)
+1. `stil.css` yeniden yazım: sıcak palet + serif başlık değişkenleri.
+2. AnaSayfa → fiş listesi bileşeni (`FisListe`, `FisSatir`); çeviri flipi saf CSS (rotateX, preserve-3d).
+3. Kurulum akışının sonuna mühür animasyonu (mevcut `Kurulum.tsx` state'i kullanılır).
+4. YanMenu kaldırılır → DurumCubugu üst nav'a dönüşür.
+5. "Hareketi azalt" açıkken: flip anında metin değiştirir, mühür animasyonsuz belirir.
