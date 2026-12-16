@@ -63,8 +63,8 @@ export interface Kurulum {
   notlar: string[] | null;
 }
 
-// Öneri formu için katalog özeti (Rust: KatalogOzet).
-export interface KisaOyun { id: string; ad: string }
+// Öneri formu ve vitrin için katalog özeti (Rust: KatalogOzet).
+export interface KisaOyun { id: string; ad: string; steam_appid: number | null; resmi_turkce: boolean }
 export interface KisaYama {
   id: string;
   oyun_id: string;

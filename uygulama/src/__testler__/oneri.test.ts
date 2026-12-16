@@ -3,7 +3,7 @@ import type { KatalogOzet } from "../api/tipler";
 import { oneriBaglantisi, oneriBaslik, oneriGovde, DEPO, type OneriIcerik } from "../mantik/oneri";
 
 const ozet: KatalogOzet = {
-  oyunlar: [{ id: "stalker-2", ad: "S.T.A.L.K.E.R. 2" }],
+  oyunlar: [{ id: "stalker-2", ad: "S.T.A.L.K.E.R. 2", steam_appid: null, resmi_turkce: false }],
   yamalar: [
     {
       id: "hangar-stalker-2", oyun_id: "stalker-2", ekip_id: "hangar",

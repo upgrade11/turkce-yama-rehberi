@@ -62,7 +62,12 @@ pub fn ozet_hesapla(k: &Katalog) -> KatalogOzet {
         oyunlar: k
             .oyunlar
             .iter()
-            .map(|o| KisaOyun { id: o.id.clone(), ad: o.ad.clone() })
+            .map(|o| KisaOyun {
+                id: o.id.clone(),
+                ad: o.ad.clone(),
+                steam_appid: o.steam_appid,
+                resmi_turkce: o.resmi_turkce,
+            })
             .collect(),
         yamalar: k
             .yamalar

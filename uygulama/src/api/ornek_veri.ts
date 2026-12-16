@@ -99,14 +99,14 @@ const kurmaOrnekleri: OyunEslesmesi[] = [
 /** Sahte katalog özeti (Spotlight araması + öneri formu); gerçek katalogla aynı biçimde. */
 export const ornekKatalog: KatalogOzet = {
   oyunlar: [
-    { id: "skyrim-special-edition", ad: "The Elder Scrolls V: Skyrim Special Edition" },
-    { id: "red-dead-redemption-2", ad: "Red Dead Redemption 2" },
-    { id: "gta-v-legacy", ad: "Grand Theft Auto V Legacy" },
-    { id: "battlefield-6", ad: "Battlefield 6" },
-    { id: "hogwarts-legacy", ad: "Hogwarts Legacy" },
-    { id: "elden-ring", ad: "ELDEN RING" },
-    { id: "resident-evil-4-remake", ad: "Resident Evil 4 (Remake)" },
-    { id: "call-of-duty-modern-warfare-4", ad: "Call of Duty: Modern Warfare 4" },
+    { id: "skyrim-special-edition", ad: "The Elder Scrolls V: Skyrim Special Edition", steam_appid: 489830, resmi_turkce: false },
+    { id: "red-dead-redemption-2", ad: "Red Dead Redemption 2", steam_appid: 1174180, resmi_turkce: true },
+    { id: "gta-v-legacy", ad: "Grand Theft Auto V Legacy", steam_appid: 271590, resmi_turkce: false },
+    { id: "battlefield-6", ad: "Battlefield 6", steam_appid: 2807960, resmi_turkce: true },
+    { id: "hogwarts-legacy", ad: "Hogwarts Legacy", steam_appid: 990080, resmi_turkce: false },
+    { id: "elden-ring", ad: "ELDEN RING", steam_appid: 1245620, resmi_turkce: true },
+    { id: "resident-evil-4-remake", ad: "Resident Evil 4 (Remake)", steam_appid: 2050650, resmi_turkce: false },
+    { id: "call-of-duty-modern-warfare-4", ad: "Call of Duty: Modern Warfare 4", steam_appid: 2519060, resmi_turkce: true },
   ],
   yamalar: [
     { id: "y-skyrim-special-edition", oyun_id: "skyrim-special-edition", ekip_id: "apex-turkce-yama", ucret: "ucretsiz", yontem: "elle", link: "https://example.com/skyrim", fiyat_notu: null, yama_surumu: "1.2" },

@@ -91,11 +91,13 @@ pub struct Kurulum {
     pub notlar: Option<Vec<String>>,
 }
 
-/// Öneri formu için katalog özeti: yalnızca gerekli hafif alanlar.
+/// Öneri formu ve vitrin için katalog özeti: yalnızca gerekli hafif alanlar.
 #[derive(Debug, Clone, Serialize)]
 pub struct KisaOyun {
     pub id: String,
     pub ad: String,
+    pub steam_appid: Option<u32>,
+    pub resmi_turkce: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]

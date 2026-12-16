@@ -374,3 +374,41 @@ main{padding:0 0 64px 84px}
 .spot-bos{margin:20px auto 0;max-width:720px;padding:40px;border:1px dashed var(--line-2);border-radius:14px;color:var(--text-3)}
 .spot-daha{color:var(--text-3);font-size:12.5px;margin-top:10px}
 @media (max-width:900px){.spot-flip{display:none}}
+
+/* ---------- OneCikarlar poster vitrini (Spotlight boş durumu) ---------- */
+.one-wrap{margin:34px auto 0;max-width:1240px;text-align:left}
+.one-hero{position:relative;border-radius:20px;overflow:hidden;height:340px;margin-bottom:38px;box-shadow:0 0 0 1px var(--line);isolation:isolate;background:var(--surface-solid)}
+.one-hero .img,.one-hero .fb{z-index:-2}
+.one-grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,12,.94) 25%,rgba(8,9,12,.35) 65%,transparent),linear-gradient(0deg,rgba(8,9,12,.85),transparent 55%)}
+.one-icerik{position:absolute;left:36px;bottom:30px;max-width:480px}
+.one-etiket{display:inline-block;font:700 11px var(--font-d);letter-spacing:.12em;text-transform:uppercase;color:#FF5A66;border:1.5px solid rgba(255,71,87,.7);border-radius:6px;padding:4px 10px;margin-bottom:12px}
+.one-icerik h1{font:800 34px/1.1 var(--font-d);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.one-meta{color:var(--text-2);font-size:13px;margin-top:6px}
+.one-btnsatir{display:flex;gap:10px;margin-top:16px}
+.one-bolum{margin-bottom:36px}
+.one-baslik{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.one-baslik h2{font:700 19px var(--font-d);letter-spacing:-.01em}
+.one-baslik small{color:var(--text-3);font-size:12.5px}
+.one-cipler{display:flex;gap:8px;margin-left:auto}
+.one-cip{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--text-2);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;transition:background .2s var(--ease),color .2s,border-color .2s}
+.one-cip:hover{color:var(--text)}
+.one-cip.aktif{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.one-izgara{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media (max-width:1100px){.one-izgara{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:820px){.one-izgara{grid-template-columns:repeat(3,1fr)}}
+.one-poster{position:relative;border-radius:13px;overflow:hidden;background:var(--surface-solid);box-shadow:0 0 0 1px var(--line);aspect-ratio:2/3}
+.one-poster.tiklanabilir{cursor:pointer}
+.one-poster .fb{font-size:15px;padding:22% 12px 0}
+.one-poster:hover{box-shadow:0 0 0 1px var(--line-2),0 18px 40px -18px rgba(0,0,0,.9)}
+.one-alt{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(0deg,rgba(8,9,12,.95) 20%,transparent);text-align:left}
+.one-ad{font:700 13px/1.2 var(--font-d);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.one-ekip{color:var(--text-2);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one-rozet{position:absolute;top:9px;left:9px;font:700 10.5px var(--font-d);border-radius:6px;padding:3px 8px;background:rgba(8,9,12,.8);border:1px solid rgba(255,255,255,.14)}
+.one-rozet.ucretsiz{color:var(--free)}
+.one-rozet.resmi{color:#6EC1FF}
+.one-pill{position:absolute;right:9px;bottom:9px;background:var(--ac);color:var(--ac-ink);font:700 12px var(--font-d);border-radius:9px;padding:7px 13px;box-shadow:0 6px 18px -4px color-mix(in srgb,var(--ac) 80%,transparent)}
+.one-pill.yesil{background:#2E9B6E;color:#fff;box-shadow:0 6px 18px -4px rgba(46,155,110,.7)}
+.one-muhur{position:absolute;top:10px;left:10px;font:800 10.5px var(--font-d);letter-spacing:.13em;text-transform:uppercase;color:#FF5A66;border:2px solid rgba(255,71,87,.8);border-radius:6px;padding:4px 9px;background:rgba(8,9,12,.72);transform:rotate(-8deg)}
+.one-muhur::after{content:"";position:absolute;inset:2px;border:1px solid rgba(255,71,87,.45);border-radius:3px}
+.one-bos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,9,12,.55);color:var(--text-3);text-align:center;padding:14px;font-size:12px}
+.one-bos b{color:var(--text-2);font:700 13px var(--font-d)}

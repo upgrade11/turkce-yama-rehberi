@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import type { KatalogOzet, KartsizKurulum, OyunEslesmesi, Ucret, YamaKarti, Yontem } from "../api/tipler";
 import { GorselKutu, Ikon, UcretRozeti } from "./ortak";
+import OneCikarlar from "./OneCikarlar";
 import { kurulabilirMi, trKurulu } from "../mantik/kurulum";
 import { ornekCumleler, type OrnekCumle } from "../mantik/ornekCumleler";
 import type { KurulumDenetimi } from "./Kurulum";
@@ -162,7 +163,7 @@ export default function Spotlight({ eslesmeler, kartsiz, ozet, hazir, ac, d, lin
           autoFocus
           value={sorgu}
           onChange={(e) => setSorgu(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && gosterilecek[0]) calistir(gosterilecek[0]); }}
+          onKeyDown={(e) => { if (e.key === "Enter" && sorgu.trim() && gosterilecek[0]) calistir(gosterilecek[0]); }}
           placeholder="Oyun adı yaz, örneğin Skyrim…"
           aria-label="Katalogda oyun ara"
         />
@@ -171,6 +172,10 @@ export default function Spotlight({ eslesmeler, kartsiz, ozet, hazir, ac, d, lin
         )}
       </div>
 
+      {!sorgu.trim() && cip === "hepsi" ? (
+        <OneCikarlar eslesmeler={eslesmeler} kartsiz={kartsiz} ozet={ozet} ac={ac} d={d} linkAc={linkAc} />
+      ) : (
+        <>
       <div className="chips spot-cipler" role="group" aria-label="Hızlı filtreler">
         {CIPLER.map(([k, yazi]) => (
           <button key={k} className="chip" aria-pressed={cip === k} onClick={() => setCip(k)}>{yazi}</button>
@@ -223,6 +228,8 @@ export default function Spotlight({ eslesmeler, kartsiz, ozet, hazir, ac, d, lin
       )}
       {gorunen.length > gosterilecek.length && (
         <p className="spot-daha">Ve {gorunen.length - gosterilecek.length} kayıt daha — aramaya devam et.</p>
+      )}
+        </>
       )}
     </div>
   );

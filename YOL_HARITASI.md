@@ -64,9 +64,9 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 **Hedef:** Tüm Türkçe yamaları barındıran tek rehber + kurulumu tek tıkla yapan program.
 
 #### Faz 1 — Görsel yenilik: poster vitrin (Steam/Netflix tarzı + özgünlük)
-- [ ] Poster duvarı/vitrin ana ekranı: en üstte "Sende kurulu ama yamalı değil" + "Kurulu oyunlar", altında katalog keşfi (çipler: Yeni yamalar / Resmi Türkçe / Ücretsiz / Dublaj var…)
-- [ ] Hero/öne çıkan oyun bandı (editör seçimi veya en çok indirilen)
-- [ ] İmzalar korunur: KURULDU mührü, EN→TR flipi, "senin PC'n için" kişisel vurgu; Spotlight arama kutusu vitrinin üstünde kalır
+- [x] Poster duvarı/vitrin ana ekranı: en üstte "Sende kurulu ama yamalı değil" + "Kurulu oyunlar", altında katalog keşfi (çipler: Yeni yamalar / Resmi Türkçe / Ücretsiz / Dublaj var…) — ✅ yapıldı (OneCikarlar; dublaj çipi Faz 2'de `dublaj_var` ile gelecek)
+- [x] Hero/öne çıkan oyun bandı (editör seçimi veya en çok indirilen) — ✅ "Haftanın seçimi" = en çok yamalı oyun
+- [x] İmzalar korunur: KURULDU mührü, EN→TR flipi, "senin PC'n için" kişisel vurgu; Spotlight arama kutusu vitrinin üstünde kalır — ✅ (flip liste modunda duruyor; ince dizayn cilası kullanıcı onayıyla ilerleyen vakitlere ertelendi)
 
 #### Faz 2 — Katalog genişletme ("tüm Türkçe yamalar" hedefi)
 - [ ] Kaynak tarama hattı: turkceyama.net, makineceviri.org, Nexus Mods Türkçe kategorisi, ModDB + Discord/forum duyuruları → düzenli aday çıkarma (aday listesi dosyalarıyle)
