@@ -429,6 +429,7 @@ mod testler {
                 dosya("a.txt", DosyaTuru::Degisti, "TR-a", Some("orijinal")),
                 dosya("c.txt", DosyaTuru::Yeni, "TR-c", None),
             ],
+            makine: None,
         };
         kayit_yaz(&yedek_dizini(o.veri.path(), "steam:1", "y1"), &k).unwrap();
         k
@@ -448,6 +449,7 @@ mod testler {
                 hedef: None,
                 izinli_uzantilar: None,
                 notlar: None,
+                makine: None,
             }),
         }
     }

@@ -132,22 +132,23 @@ fn disk(e: std::io::Error) -> YedekHatasi {
     YedekHatasi::Disk(e.to_string())
 }
 
-fn tmp_yolu(hedef: &Path) -> PathBuf {
+pub(crate) fn tmp_yolu(hedef: &Path) -> PathBuf {
     let mut s = hedef.as_os_str().to_os_string();
     s.push(TMP_UZANTISI);
     PathBuf::from(s)
 }
 
-fn sha_ayni(yol: &Path, sha: &str) -> bool {
+pub(crate) fn sha_ayni(yol: &Path, sha: &str) -> bool {
     sha256_dosya(yol).is_ok_and(|s| s == sha)
 }
 
-fn diske_isle(yol: &Path) -> std::io::Result<()> {
+pub(crate) fn diske_isle(yol: &Path) -> std::io::Result<()> {
     OpenOptions::new().write(true).open(yol)?.sync_all()
 }
 
 /// `kaynak`ı `hedef`e yarım dosya bırakmadan kopyalar ve içeriği `sha` ile doğrular.
-fn guvenli_kopyala(kaynak: &Path, hedef: &Path, sha: &str) -> std::io::Result<()> {
+/// Makine adımları da kullanır (silinenlerin yedeğe alınması / geri konması).
+pub(crate) fn guvenli_kopyala(kaynak: &Path, hedef: &Path, sha: &str) -> std::io::Result<()> {
     if let Some(p) = hedef.parent() {
         fs::create_dir_all(p)?;
     }
@@ -238,7 +239,8 @@ fn kur_ic(
             yedek_sha256,
         });
     }
-    if dosyalar.iter().all(|d| d.yedek_sha256.as_deref() == Some(d.sha256.as_str())) {
+    // Makine paketinde geçici zip boş olabilir (yalnız delete/run adımları); "değişiklik yok" tuzağına takılmasın.
+    if !istek.ayar.makine_paketi && dosyalar.iter().all(|d| d.yedek_sha256.as_deref() == Some(d.sha256.as_str())) {
         return Err(YedekHatasi::DegisiklikYok);
     }
     let mut yeni_klasorler = Vec::new();
@@ -271,6 +273,7 @@ fn kur_ic(
         yedek_tamam: false, temizleme: false,
         yeni_klasorler,
         dosyalar,
+        makine: None,
     };
     kayit_yaz(&yedek, &kayit).map_err(disk)?;
     kanca_cagir(kanca, Adim::KayitAcildi)?;
@@ -479,6 +482,12 @@ fn kaldir_ic(veri: &Path, oyun_kimlik: &str, yama_id: &str, kanca: &mut Kanca) -
         ozeti_yenile(veri);
     }
     kanca_cagir(kanca, Adim::KaldirmaBasladi)?;
+
+    // Makine adımlarının yan etkileri (silinenler, fontlar, Steam dili, masüstü kısayolları)
+    // dosya döngüsünden ÖNCE geri alınır; hepsi idempotenttir.
+    if let Some(m) = kayit.makine.clone() {
+        r.basarisiz.extend(super::makine::geri_al(&oyun, &yedek, &m));
+    }
 
     for d in &kayit.dosyalar {
         if d.durum == DosyaDurumu::Bekliyor {

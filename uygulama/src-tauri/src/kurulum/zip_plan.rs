@@ -73,6 +73,9 @@ pub struct PlanAyari {
     pub zip_ic_kok: Option<String>,
     pub alt_klasor: Option<String>,
     pub izinli_uzantilar: Vec<String>,
+    /// Makine (.makine) paketinden üretilen geçici zip: uzanti/bomba/boş denetimleri gevşetilir
+    /// (arşivi biz üretiyoruz; yalnız delete/run adımlı paketlerde zip boş olabilir).
+    pub makine_paketi: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -222,7 +225,9 @@ pub fn plan_cikar(arsiv: &mut Arsiv, ayar: &PlanAyari) -> Result<Plan, PlanHatas
             if son.to_lowercase().ends_with(TMP_UZANTISI) {
                 return Err(gecersiz(&ad));
             }
-            uzanti_kontrol(son, &ayar.izinli_uzantilar)?;
+            if !ayar.makine_paketi {
+                uzanti_kontrol(son, &ayar.izinli_uzantilar)?;
+            }
         }
         toplam = toplam.saturating_add(f.size());
         if toplam > EN_COK_ACILMIS_BOYUT {
@@ -230,7 +235,7 @@ pub fn plan_cikar(arsiv: &mut Arsiv, ayar: &PlanAyari) -> Result<Plan, PlanHatas
         }
         girdiler.push(Girdi { indeks: i, parcalar, dizin, boyut: f.size() });
     }
-    if toplam / arsiv_boyutu > EN_COK_ORAN && toplam > 10 * 1024 * 1024 {
+    if !ayar.makine_paketi && toplam / arsiv_boyutu > EN_COK_ORAN && toplam > 10 * 1024 * 1024 {
         return Err(PlanHatasi::BombaOrani);
     }
 
@@ -286,7 +291,7 @@ pub fn plan_cikar(arsiv: &mut Arsiv, ayar: &PlanAyari) -> Result<Plan, PlanHatas
             return Err(PlanHatasi::Cakisma(k.clone()));
         }
     }
-    if secilen.is_empty() {
+    if secilen.is_empty() && !ayar.makine_paketi {
         return Err(PlanHatasi::Bos);
     }
     klasorler.sort_by_key(|k| k.matches('/').count());
@@ -460,6 +465,7 @@ mod testler {
             zip_ic_kok: Some("TR_Yama".into()),
             alt_klasor: Some("Data/Localization".into()),
             izinli_uzantilar: vec![],
+            makine_paketi: false,
         };
         let p = plan(
             vec![

@@ -199,6 +199,7 @@ pub fn kur_akisi(
         zip_ic_kok: hedef.zip_ic_kok.clone(),
         alt_klasor: hedef.alt_klasor.clone(),
         izinli_uzantilar: k.izinli_uzantilar.clone().unwrap_or_default(),
+        makine_paketi: false,
     };
     // İndirme uzun sürmüş olabilir: oyun bu arada açılmış mı.
     if let Some(ad) = oyun_calisiyor(&klasor, &[&hedef.kontrol_dosyasi]) {
@@ -336,6 +337,7 @@ mod testler {
                 }),
                 izinli_uzantilar: None,
                 notlar: None,
+                makine: None,
             }),
         };
         (yama, Sahte { veri: zip.to_vec(), cagri: Cell::new(0) })

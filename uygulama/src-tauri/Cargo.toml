@@ -22,6 +22,9 @@ log = "0.4"
 ureq = "2"
 sha2 = "0.10"
 zip = { version = "2", default-features = false, features = ["deflate"] }
+aes-gcm = "0.10"
+ruzstd = "0.7"
+tar = "0.4"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56"

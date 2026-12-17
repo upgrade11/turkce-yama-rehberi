@@ -13,11 +13,13 @@ use std::time::Duration;
 /// Cloudflare R2'ye geçilince geri alınacak (bkz. SEMA_NOTLARI.md, veri/DAGITIM_ARASTIRMA.md).
 /// Not: release varlıkları artık `release-assets.githubusercontent.com`'a 302 veriyor
 /// (eski adrese de yedek olarak korundu).
+/// `cdn.makineceviri.org`: Makine Çeviri .makine paketleri için CDN.
 pub const IZINLI_ALANLAR: &[&str] = &[
     "dosya.turkceyama.invalid",
     "github.com",
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com",
+    "cdn.makineceviri.org",
 ];
 pub const EN_COK_YONLENDIRME: u32 = 3;
 pub const VERI_ZAMAN_ASIMI_SN: u64 = 60;
@@ -133,6 +135,7 @@ pub struct UreqGetirici;
 impl Getirici for UreqGetirici {
     fn al(&self, url: &str, baslangic: u64) -> Result<Yanit, IndirHata> {
         let ajan = ureq::AgentBuilder::new()
+            .user_agent("turkce-yama-rehberi")
             .redirects(0)
             .https_only(true)
             .timeout_connect(Duration::from_secs(15))
@@ -263,13 +266,27 @@ fn bir_deneme(
     }
 }
 
-/// `<dizin>/<sha256>.zip` üretir. Aynı özetli dosya zaten varsa indirmez. `.part` varsa devam eder.
+/// `<dizin>/<sha256>.<uzanti>` üretir. Aynı özetli dosya zaten varsa indirmez. `.part` varsa devam eder.
 pub fn indir(
     g: &dyn Getirici,
     url: &str,
     sha256: &str,
     boyut: u64,
     dizin: &Path,
+    iptal: &AtomicBool,
+    ilerleme: &mut dyn FnMut(u64, u64),
+) -> Result<PathBuf, IndirHata> {
+    indir_uzantili(g, url, sha256, boyut, dizin, "zip", iptal, ilerleme)
+}
+
+/// `indir` ile aynı; yalnızca hedef dosya uzantısı farklıdır (makine paketleri `.makine`).
+pub fn indir_uzantili(
+    g: &dyn Getirici,
+    url: &str,
+    sha256: &str,
+    boyut: u64,
+    dizin: &Path,
+    uzanti: &str,
     iptal: &AtomicBool,
     ilerleme: &mut dyn FnMut(u64, u64),
 ) -> Result<PathBuf, IndirHata> {
@@ -281,8 +298,8 @@ pub fn indir(
         return Err(IndirHata::BoyutGecersiz);
     }
     disk(fs::create_dir_all(dizin))?;
-    let son = dizin.join(format!("{sha256}.zip"));
-    let part = dizin.join(format!("{sha256}.zip.part"));
+    let son = dizin.join(format!("{sha256}.{uzanti}"));
+    let part = dizin.join(format!("{sha256}.{uzanti}.part"));
     if son.exists() {
         if disk(sha256_dosya(&son))? == sha256 {
             return Ok(son);

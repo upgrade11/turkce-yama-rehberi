@@ -57,6 +57,9 @@ pub struct KurulumKaydi {
     /// Kurulumun açtığı (önceden olmayan) klasörler; kaldırmada boşsa silinir.
     pub yeni_klasorler: Vec<String>,
     pub dosyalar: Vec<KayitDosya>,
+    /// Makine (.makine) yamalarına özgü kayıt: silinenler, fontlar, Steam dili vb. Zip yamalarında yok.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub makine: Option<super::makine::MakineKayit>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -382,6 +385,7 @@ mod testler {
             yedek_tamam: true, temizleme: false,
             yeni_klasorler: vec![],
             dosyalar: vec![],
+            makine: None,
         }
     }
 

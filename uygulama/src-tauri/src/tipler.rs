@@ -83,9 +83,45 @@ pub struct Yama {
     pub kurulum: Option<Kurulum>,
 }
 
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
-pub enum KurulumTuru { Zip, Exe, ModYukleyici }
+pub enum KurulumTuru { Zip, Exe, ModYukleyici, Makine }
+
+/// Makine Çeviri paketi kurulumu: .makine arşivi + adım listesi.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct KurulumMakine {
+    /// API'deki installMethod.type değeri (direct, script, overlay, ...).
+    pub tur: String,
+    /// Çalıştırılacak adımlar; boşsa paketteki her şey üstüne yazılır (overlay).
+    #[serde(default)]
+    pub adimlar: Vec<MakineAdimi>,
+}
+
+/// Tek bir makine adımı. Alan adları katalog üretim script'i ile aynıdır.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MakineAdimi {
+    /// copy | copyDir | overlay | delete | run | installFont | setSteamLanguage | rename | copyToDesktop
+    pub action: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub src: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dest: Option<String>,
+    /// run adımı için oyun-göreli exe yolu.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exe: Option<String>,
+    /// run adımı için alternatif exe yolu (ilk bulunamazsa denenir).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fallback: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub args: Option<Vec<String>>,
+    /// run adımı çalışma dizini; "package" özel değeridir.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub work_dir: Option<String>,
+    /// setSteamLanguage / installFont için dil veya dosya adı.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KurulumDosyasi {
@@ -110,6 +146,9 @@ pub struct Kurulum {
     pub hedef: Option<KurulumHedefi>,
     pub izinli_uzantilar: Option<Vec<String>>,
     pub notlar: Option<Vec<String>>,
+    /// Şema 2 (makine): yalnızca tur == makine iken doludur.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub makine: Option<KurulumMakine>,
 }
 
 /// Öneri formu ve vitrin için katalog özeti: yalnızca gerekli hafif alanlar.

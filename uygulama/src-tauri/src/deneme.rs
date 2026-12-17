@@ -83,6 +83,7 @@ fn ekle(katalog: &mut Katalog, d: &Deneme) {
             }),
             izinli_uzantilar: Some(d.izinli_uzantilar.clone()),
             notlar: Some(d.notlar.clone()),
+            makine: None,
         }),
     });
 }
