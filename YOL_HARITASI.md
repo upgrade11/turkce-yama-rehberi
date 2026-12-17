@@ -97,9 +97,9 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 **Ölçüm (17 Ara):** 199 paket, toplam ~6,2 GB indirme (~13 GB açılmış). Adresler herkese açık: `cdn.makineceviri.org/data/{steamAppId}.makine`. Paketler "MKPK" imzalı özel kaplama + şifreli (AES-GCM); içerideki adılar düz okunmuyor. Kaynak kod: github.com/MakineCeviri/Makine-Launcher (AGPL-3.0, C++).
 
-- [ ] **6a — `.makine` formatını çöz:** GitHub kaynak kodundan kaplama yapısı, şifreleme ve adım türlerini (copy/copyDir/run/delete/installFont/setSteamLanguage/rename) çıkar; `veri/MAKINE_FORMAT.md` yaz.
-- [ ] **6b — Toplu indirme aracı:** CDN kataloğunu çekip 199 paketi yerel klasöre indiren script (`katalog/makine_indir.py`); boyut+sha256 doğrulamalı, kesintiye dayanıklı (var olanları atla). Hedef klasör `.gitignore`'a eklenir (~6,2 GB; diskte yer kontrol edilecek).
-- [ ] **6c — Açma aracı:** Önce Python prototipi (bir paketi aç, içeriği oyun klasörüyle karşılaştır), sonra Rust'a taşı (`kurulum/makine.rs`).
+- [x] **6a — `.makine` formatını çöz:** GitHub kaynak kodundan kaplama yapısı, şifreleme ve adım türlerini (copy/copyDir/run/delete/installFont/setSteamLanguage/rename) çıkar; `veri/MAKINE_FORMAT.md` yaz. ✅ 17 Ara (commit `5090d0d`).
+- [x] **6b — Toplu indirme aracı:** CDN kataloğunu çekip 199 paketi yerel klasöre indiren script (`katalog/makine_indir.py`); boyut+sha256 doğrulamalı, kesintiye dayanıklı (var olanları atla). Hedef klasör `.gitignore`'a eklenir (~6,2 GB; diskte yer kontrol edilecek). ✅ 17 Ara (commit `6d36454`).
+- [x] **6c — Açma aracı:** Önce Python prototipi (bir paketi aç, içeriği oyun klasörüyle karşılaştır), sonra Rust'a taşı (`kurulum/makine.rs`). ✅ 17 Ara: Python prototipi commit `0843930`; Rust motoru + entegrasyon commit'lendi, testler yeşil (175 geçti).
 - [ ] **6d — Katalog entegrasyonu:** Şemaya `tur: makine` kurulum tipi + CDN adres alanı; katalogdaki mevcut makine-ceviri kayıtları tek tıkla kurulabilir hale getir. `denetle.py` güncellenir, 0 hata.
 - [ ] **6e — Kurulum akışı:** İndir (CDN) → çöz → adım listasını çalıştır (exe/font/dil adımları dahil) → yedek al / geri kaldır. `IZINLI_ALANLAR`'a `cdn.makineceviri.org` eklenir.
 - [ ] **6f — Uçtan uca test:** Farklı türden 3 oyunla kur+kaldır (dosya kopyalama, exe çalıştırma, font kurulumu).

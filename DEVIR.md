@@ -76,3 +76,24 @@ Kullanıcı verisi: `%APPDATA%\tr.yama.rehber` (yedekler, `kurulumlar.json`, gü
 
 ## 8) Dosyaları taşırken
 Proje belgeleri, tasarım ve devir notları GitHub deposunda; depoyu kopyalamak yeterli. Depoda olmayanlar: `node_modules`, `target`, `dist` (yeniden üretilir) ve kullanıcı verisi.
+
+## 9) Faz 6 Makine Çeviri — güncel durum (17 Ara, akis.rs makine dalı sıradaki)
+Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Python prototip: `katalog/makine_ac.py`.
+
+**Tamamlananlar:** 6a format çözümü, 6b indirme aracı, 6c Python prototipi (commit'li: `5090d0d`, `6d36454`, `0843930`).
+
+**Rust motoru TAM YEŞİL (17 Ara):** `kurulum/makine.rs` (~1080 satır) + entegrasyon commit'lendi — `cargo test --lib`: **175 geçti, 0 failed, 2 ignored**. Entegre edilenler: tipler.rs (`KurulumTuru::Makine`, `KurulumMakine`, `MakineAdimi`), indir.rs (`indir_uzantili`, cdn.makineceviri.org izinli), zip_plan.rs (`PlanAyari.makine_paketi`), kayit.rs (`KurulumKaydi.makine`), yedek.rs (kaldir_ic → `makine::geri_al`; kur sonrası Stored zip yalnız `indirilenler/` altındaysa silinir, yedek.rs:311), akis/kontrol/deneme uyum alanları.
+
+**makine.rs kararları:** Journal alanları `font_dizini`/`masaustu`/`steam_dizini` (Option, serde default+skip) — geri_al başarıda kayıtlı dizini kullanır, yoksa fallback; imza değişmedi (`geri_al(oyun_klasoru, yedek, &MakineKayit)`, çağrı yedek.rs:489). `hazirla` çıktısı `indirilenler/_gecici/makine_<guvenli_ad(id)>[.zip]`; başında eski kalıntıyı siler.
+
+**Sıradaki: akis.rs makine dalı + gevşetmeler (plan hazır, kod yazılmadı):**
+1) `kur_akisi`: `makine` bayrağı → `indir_uzantili(..., if makine {"makine"} else {"zip"}, ...)`; Dogrulaniyor sonrası **yenileme ön kontrolünden ÖNCE** `makine::hazirla(veri, &paket, yama.id)` → `gecici: Option<Hazirlik>`; `zip = gecici.zip_yolu veya paket`; `ayar.makine_paketi = makine`.
+2) `yedek::kur` sonrası (Bitti'den önce): `yedek_dizini(...)` dönüşünü ÖNCE değişkene ata (borrow tuzağı), sonra `makine::Ortam::uret(&klasor, &h.kok, &yedek_klasoru, oyun.steam_appid)` + `adimlari_calistir`; hata → `kaldir_akisi(..., Some(&klasor))` + geçici zip/kok sil + Err; başarı → yalnız `h.kok` sil. `.makine` indirme dosyası SİLİNMEZ (sha önbellek).
+3) `eslestirme/mod.rs baslangic_durumu`: Zip/Makine match'e çevir; Makine için `dosya+hedef+makine.is_some()`.
+4) `kontrol.rs on_kontrol_ic`: dosya-varlık kontrolüne `!i.kontrol_dosyasi.is_empty()` koşulu ekle (boş = makine, atla; `oyun_calisiyor` boş string ile zaten güvenli).
+5) akis.rs testi: FRAME_KUCUK_TAR + delete adımı (`b/c.txt`) → kur/kaldır doğrula. installFont/copyToDesktop adımlarını akis testinde KULLANMA (Ortam::uret gerçek sistem dizinlerine yazar).
+6) 6d katalog üretimi (`veri/makine-api/*.json` → `kurulum.makine`; yalnız direct/overlay/script+boş steps; installer/forge_inject/d2r_mod link-only), denetle.py 0 hata → 6f E2E → belgeler + push onayı iste.
+
+**Tuzaklar:** akis.rs test modülünde kendi `Ortam` struct'ı var → makine'ninki `makine::Ortam` path'iyle. winreg `#[cfg(windows)]`; testler Windows'ta çalışıyor. Gerçek paket: `veri/makine-paketler/814380.makine` (.gitignore'da).
+
+**Test sabiti (ruzstd encoder yok; Python zstandard ile üretildi):** gömülü frame hex `28b52ffd200e7100006d6572686162612064756e79610a` → `b"merhaba dunya\n"`; FRAME_KUCUK_TAR (makine.rs test modülü) = a.txt "merhaba", b/c.txt "dunya". MKPK v1: magic(4)+version(1)+nonce(12)+ct+tag, min 33 bayt, AAD=`b"MKPK"`, anahtar `veri/makine-anahtar.txt` (MAKINE_FORMAT.md §3). Gerçek paket: `veri/makine-paketler/814380.makine` (.gitignore'da).
