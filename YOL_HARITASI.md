@@ -101,7 +101,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] **6b — Toplu indirme aracı:** CDN kataloğunu çekip 199 paketi yerel klasöre indiren script (`katalog/makine_indir.py`); boyut+sha256 doğrulamalı, kesintiye dayanıklı (var olanları atla). Hedef klasör `.gitignore`'a eklenir (~6,2 GB; diskte yer kontrol edilecek). ✅ 17 Ara (commit `6d36454`).
 - [x] **6c — Açma aracı:** Önce Python prototipi (bir paketi aç, içeriği oyun klasörüyle karşılaştır), sonra Rust'a taşı (`kurulum/makine.rs`). ✅ 17 Ara: Python prototipi commit `0843930`; Rust motoru + entegrasyon commit'lendi, testler yeşil (175 geçti).
 - [ ] **6d — Katalog entegrasyonu:** Şemaya `tur: makine` kurulum tipi + CDN adres alanı; katalogdaki mevcut makine-ceviri kayıtları tek tıkla kurulabilir hale getir. `denetle.py` güncellenir, 0 hata.
-- [ ] **6e — Kurulum akışı:** İndir (CDN) → çöz → adım listasını çalıştır (exe/font/dil adımları dahil) → yedek al / geri kaldır. `IZINLI_ALANLAR`'a `cdn.makineceviri.org` eklenir.
+- [x] **6e — Kurulum akışı:** İndir (CDN) → çöz → adım listasını çalıştır (exe/font/dil adımları dahil) → yedek al / geri kaldır. `IZINLI_ALANLAR`'a `cdn.makineceviri.org` eklenir. ✅ 17 Ara: akis.rs makine dalı (`.makine` indirme → `hazirla` → Stored zip → adımlar; hatada tam geri alma) + eslestirme/kontrol gevşetmeleri (boş kontrol dosyası = makine); testler yeşil (176 geçti).
 - [ ] **6f — Uçtan uca test:** Farklı türden 3 oyunla kur+kaldır (dosya kopyalama, exe çalıştırma, font kurulumu).
 
 (Kullanıcı kararı 17 Ara: ekiple iletişim adımı kaldırıldı; lisans sorusu gerekirse kendi paketleme aşamasında gündeme gelir.)
