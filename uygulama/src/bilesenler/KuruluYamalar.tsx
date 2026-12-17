@@ -4,7 +4,7 @@ import { disaAktarMetni, kuruluSatirlar } from "../mantik/kurulu";
 import { EYLEM_YAZI, eylemler, surumYaz } from "../mantik/kurulum";
 import { tarihYaz } from "../mantik/metin";
 import { KartKurulumu, IlerlemeCubugu, type KurulumDenetimi } from "./Kurulum";
-import { GorselKutu } from "./ortak";
+import { GorselKutu, YontemRozeti } from "./ortak";
 
 interface Props {
   eslesmeler: OyunEslesmesi[];
@@ -73,9 +73,10 @@ export default function KuruluYamalar({ eslesmeler, kartsiz, ac, d, linkAc }: Pr
                 </span>
                 <div className="kinfo">
                   <button className="link tname" onClick={() => ac(s.oyun_kimlik)}>{s.oyun_adi}</button>
-                  <div className="kur-not num">
-                    {[s.ekip_adi, surumYaz(s.surum), s.tarih ? `${tarihYaz(s.tarih.slice(0, 10))} tarihinde kuruldu` : null]
-                      .filter(Boolean).join(" · ")}
+                  <div className="kur-not num" style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                    <span>{[s.ekip_adi, surumYaz(s.surum), s.tarih ? `${tarihYaz(s.tarih.slice(0, 10))} tarihinde kuruldu` : null]
+                      .filter(Boolean).join(" · ")}</span>
+                    <YontemRozeti yontem={s.yontem} />
                   </div>
                   {s.durum === "kurulu_eski" && (
                     <span className="badge b-paid" style={{ marginTop: 6 }} title="Bu yamanın yeni bir sürümü var">Güncelleme var</span>

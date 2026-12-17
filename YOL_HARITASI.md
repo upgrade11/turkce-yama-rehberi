@@ -105,7 +105,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [ ] **6d-A — Katalog üretim script'i:** `veri/makine-api/*.json` → `katalog.json`'a `kurulum.makine` blokları üreten Python script'i (`katalog/makine_katalog.py`). Kural: yalnız direct/overlay/script+boş steps kurulabilir; installer/forge_inject/d2r_mod link-only. (17 Ara: parçalı çalışma kararı — 6d iki oturuma bölündü.)
 - [ ] **6d-B — Katalog birleştirme + denetim:** Üretilen bloklar mevcut `katalog.json`'a eklenir; `denetle.py` yeni şemayı denetler → 0 hata; testler yeşil.
 - [ ] **6f — Uçtan uca test:** Farklı türden 3 oyunla kur+kaldır (dosya kopyalama, exe çalıştırma, font kurulumu).
-- [ ] **6g — Arayüz: kurulularda yöntem rozeti:** "Kurulu Yamalar" listesinde ekip adının yanına ⚙/✍ yöntemi etiketi ekle (`YontemRozeti` zaten var; `kurulu.ts` satırına yontem alanı eklenir).
+- [x] **6g — Arayüz: kurulularda yöntem rozeti:** "Kurulu Yamalar" listesinde ekip adının yanına ⚙/✍ yöntemi etiketi ekle. ✅ 17 Ara: `kurulu.ts`'e `yontem` alanı (kartsız kayıt = "bilinmiyor"), `KuruluYamalar.tsx`'te `YontemRozeti`; testler yeşil (42 geçti).
 
 (Kullanıcı kararı 17 Ara: ekiple iletişim adımı kaldırıldı; lisans sorusu gerekirse kendi paketleme aşamasında gündeme gelir.)
 

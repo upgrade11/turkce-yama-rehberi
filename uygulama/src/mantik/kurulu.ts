@@ -1,5 +1,5 @@
 // "Kurulu yamalar" sayfasının saf kararı: bu bilgisayarda kayıtlı tüm kurulumlar.
-import type { KartsizKurulum, KurulumDurumu, OyunEslesmesi } from "../api/tipler";
+import type { KartsizKurulum, KurulumDurumu, OyunEslesmesi, Yontem } from "../api/tipler";
 import { kayitli } from "./kurulum";
 import { tarihYaz } from "./metin";
 
@@ -9,6 +9,7 @@ export interface KuruluSatir {
   steam_appid: number | null;
   yama_id: string;
   ekip_adi: string; // Yamada adı yok; gösterim için ekip adı kullanılır.
+  yontem: Yontem; // Çeviri yöntemi (⚙/✍ rozeti); kartsız kayıtlarda "bilinmiyor".
   surum: string | null;
   tarih: string | null; // ISO
   durum: KurulumDurumu;
@@ -26,6 +27,7 @@ export function kuruluSatirlar(eslesmeler: OyunEslesmesi[], kartsiz: KartsizKuru
         steam_appid: e.oyun.steam_appid,
         yama_id: k.yama.id,
         ekip_adi: k.ekip.ad,
+        yontem: k.yama.yontem,
         surum: k.kurulu_surum ?? k.yama.yama_surumu,
         tarih: k.kurulum_tarihi,
         durum: k.kurulum_durumu,
@@ -39,6 +41,7 @@ export function kuruluSatirlar(eslesmeler: OyunEslesmesi[], kartsiz: KartsizKuru
       steam_appid: null,
       yama_id: k.yama_id,
       ekip_adi: k.ekip_adi ?? k.yama_id,
+      yontem: "bilinmiyor",
       surum: k.yama_surumu,
       tarih: k.tarih,
       durum: k.durum,
