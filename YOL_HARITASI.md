@@ -100,9 +100,12 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 - [x] **6a — `.makine` formatını çöz:** GitHub kaynak kodundan kaplama yapısı, şifreleme ve adım türlerini (copy/copyDir/run/delete/installFont/setSteamLanguage/rename) çıkar; `veri/MAKINE_FORMAT.md` yaz. ✅ 17 Ara (commit `5090d0d`).
 - [x] **6b — Toplu indirme aracı:** CDN kataloğunu çekip 199 paketi yerel klasöre indiren script (`katalog/makine_indir.py`); boyut+sha256 doğrulamalı, kesintiye dayanıklı (var olanları atla). Hedef klasör `.gitignore`'a eklenir (~6,2 GB; diskte yer kontrol edilecek). ✅ 17 Ara (commit `6d36454`).
 - [x] **6c — Açma aracı:** Önce Python prototipi (bir paketi aç, içeriği oyun klasörüyle karşılaştır), sonra Rust'a taşı (`kurulum/makine.rs`). ✅ 17 Ara: Python prototipi commit `0843930`; Rust motoru + entegrasyon commit'lendi, testler yeşil (175 geçti).
-- [ ] **6d — Katalog entegrasyonu:** Şemaya `tur: makine` kurulum tipi + CDN adres alanı; katalogdaki mevcut makine-ceviri kayıtları tek tıkla kurulabilir hale getir. `denetle.py` güncellenir, 0 hata.
+- [ ] ~~**6d — Katalog entegrasyonu**~~ → 17 Ara: **6d-A + 6d-B olarak ikiye bölündü** (aşağıda).
 - [x] **6e — Kurulum akışı:** İndir (CDN) → çöz → adım listasını çalıştır (exe/font/dil adımları dahil) → yedek al / geri kaldır. `IZINLI_ALANLAR`'a `cdn.makineceviri.org` eklenir. ✅ 17 Ara: akis.rs makine dalı (`.makine` indirme → `hazirla` → Stored zip → adımlar; hatada tam geri alma) + eslestirme/kontrol gevşetmeleri (boş kontrol dosyası = makine); testler yeşil (176 geçti).
+- [ ] **6d-A — Katalog üretim script'i:** `veri/makine-api/*.json` → `katalog.json`'a `kurulum.makine` blokları üreten Python script'i (`katalog/makine_katalog.py`). Kural: yalnız direct/overlay/script+boş steps kurulabilir; installer/forge_inject/d2r_mod link-only. (17 Ara: parçalı çalışma kararı — 6d iki oturuma bölündü.)
+- [ ] **6d-B — Katalog birleştirme + denetim:** Üretilen bloklar mevcut `katalog.json`'a eklenir; `denetle.py` yeni şemayı denetler → 0 hata; testler yeşil.
 - [ ] **6f — Uçtan uca test:** Farklı türden 3 oyunla kur+kaldır (dosya kopyalama, exe çalıştırma, font kurulumu).
+- [ ] **6g — Arayüz: kurulularda yöntem rozeti:** "Kurulu Yamalar" listesinde ekip adının yanına ⚙/✍ yöntemi etiketi ekle (`YontemRozeti` zaten var; `kurulu.ts` satırına yontem alanı eklenir).
 
 (Kullanıcı kararı 17 Ara: ekiple iletişim adımı kaldırıldı; lisans sorusu gerekirse kendi paketleme aşamasında gündeme gelir.)
 
