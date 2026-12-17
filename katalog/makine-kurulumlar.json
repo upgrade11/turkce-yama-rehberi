@@ -1,0 +1,671 @@
+{
+  "aciklama": "Makine Çeviri kurulum blokları (6d-A çıktısı); 6d-B katalog.json'a işleyecek.",
+  "izin_tarihi": "2026-12-17",
+  "kurulumlar": [
+    {
+      "steam_appid": 1030300,
+      "oyun_id": "hollow-knight-silksong",
+      "yama_id": "hollow-knight-silksong--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1030300.makine",
+          "sha256": "2009ae2d8f1ea16290b23171d105597e9774a9794002a392b349717c28e0e3ed",
+          "boyut": 8972343
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1182900,
+      "oyun_id": "a-plague-tale-requiem",
+      "yama_id": "a-plague-tale-requiem--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1182900.makine",
+          "sha256": "31a38588fef18ae68b06adf23dcdc973aadb05243fd9774563cd186c4709a07e",
+          "boyut": 449608736
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copyDir",
+              "dest": "FONT",
+              "src": "FONT"
+            },
+            {
+              "action": "copyDir",
+              "dest": "TRTEXT",
+              "src": "TRTEXT"
+            },
+            {
+              "action": "copyDir",
+              "dest": "UPDATE",
+              "src": "UPDATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "steam_appid": 1196590,
+      "oyun_id": "resident-evil-village",
+      "yama_id": "resident-evil-village--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1196590.makine",
+          "sha256": "fa99b77b2e320d170c18ece4558bb398c5e3652971090d1e894705d75d786ad8",
+          "boyut": 16254479
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1222700,
+      "oyun_id": "a-way-out",
+      "yama_id": "a-way-out--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1222700.makine",
+          "sha256": "b53e86fac23378844794fb3bc60a5924b0098817b0cb697cf002fd0e447844a7",
+          "boyut": 956737
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1426210,
+      "oyun_id": "it-takes-two",
+      "yama_id": "it-takes-two--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1426210.makine",
+          "sha256": "86e390605a1e03b4126194fe3b3a613406e46d098156bca9948210eb3a3b21f4",
+          "boyut": 8684698
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1475810,
+      "oyun_id": "ghostwire-tokyo",
+      "yama_id": "ghostwire-tokyo--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1475810.makine",
+          "sha256": "8ee1e62b61d22f37b9915d394e11bbf7c1b553097ddfcb56e712bb8e8db5f254",
+          "boyut": 1151594
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copyDir",
+              "dest": "Snowfall",
+              "src": "Snowfall"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "steam_appid": 1567020,
+      "oyun_id": "the-dark-pictures-anthology-the-devil-in-me",
+      "yama_id": "the-dark-pictures-anthology-the-devil-in-me--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1567020.makine",
+          "sha256": "aa507bebe97c5beca638e6e490f3b04381806094e90c5d15663df42ce7bdfa47",
+          "boyut": 90814128
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1622910,
+      "oyun_id": "still-wakes-the-deep",
+      "yama_id": "still-wakes-the-deep--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1622910.makine",
+          "sha256": "6c97eb69118f2221a71a6ad18a118aefc7794b5622b217610629ef122667a7a8",
+          "boyut": 362313
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1627720,
+      "oyun_id": "lies-of-p",
+      "yama_id": "lies-of-p--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1627720.makine",
+          "sha256": "7e0d0ec623e8fa2988993d1c88cfe821e78c75758816afc42bcb01306e28ff44",
+          "boyut": 541896
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1954200,
+      "oyun_id": "kena-bridge-of-spirits",
+      "yama_id": "kena-bridge-of-spirits--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1954200.makine",
+          "sha256": "80b000a319db7e42b182892cf669f53dfd40eb634ef06d0235312592a5c97434",
+          "boyut": 119663
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "overlay",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 1971870,
+      "oyun_id": "mortal-kombat-1",
+      "yama_id": "mortal-kombat-1--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/1971870.makine",
+          "sha256": "94943189440b50ea9fce6184861e8ae899c98b7f77926a9871611ae38e5f07ed",
+          "boyut": 14183732
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2001120,
+      "oyun_id": "split-fiction",
+      "yama_id": "split-fiction--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2001120.makine",
+          "sha256": "c476032a991ca958449f920e1b41678563fa85e865648bd996b38f1e88b3f69a",
+          "boyut": 423665
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2050650,
+      "oyun_id": "resident-evil-4-remake",
+      "yama_id": "resident-evil-4-remake--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2050650.makine",
+          "sha256": "ed6235a35a92f41bccf333d174d835d9f6324fa37ec2519a051ece21ca275f94",
+          "boyut": 10905615
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2129530,
+      "oyun_id": "reanimal",
+      "yama_id": "reanimal--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2129530.makine",
+          "sha256": "b245545b3fa58c0e7ea04c8af696e9fa05c7fb3265c06b6dde6d28e8409381fe",
+          "boyut": 19366
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2623190,
+      "oyun_id": "the-elder-scrolls-iv-oblivion-remastered",
+      "yama_id": "the-elder-scrolls-iv-oblivion-remastered--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2623190.makine",
+          "sha256": "bf9360f77c51bbd1fa3c2800db9d9f90661074f0ff20bda953c703ef4134cc66",
+          "boyut": 2452758
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2651280,
+      "oyun_id": "marvels-spider-man-2",
+      "yama_id": "marvels-spider-man-2--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2651280.makine",
+          "sha256": "fd77d63adfc922c0ebbc97fe589a57b5d9036cdbb8e46439ef38e67ce84e9bf0",
+          "boyut": 245088540
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 2947440,
+      "oyun_id": "silent-hill-f",
+      "yama_id": "silent-hill-f--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/2947440.makine",
+          "sha256": "18c067d0aed5a53cdae7fa55a40948ce17e5461558e21598dd5d389ef196f8ea",
+          "boyut": 998904
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copyDir",
+              "dest": "SHf",
+              "src": "SHf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "steam_appid": 814380,
+      "oyun_id": "sekiro-shadows-die-twice",
+      "yama_id": "sekiro-shadows-die-twice--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/814380.makine",
+          "sha256": "b92da3099206b5a92c0bc6220f15f4625bac9b395830c9d249deb3f1f609456d",
+          "boyut": 1745859
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copy",
+              "dest": "dinput8.dll",
+              "src": "dinput8.dll"
+            },
+            {
+              "action": "copy",
+              "dest": "modengine.ini",
+              "src": "modengine.ini"
+            },
+            {
+              "action": "copyDir",
+              "dest": "mods",
+              "src": "mods"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "steam_appid": 860510,
+      "oyun_id": "little-nightmares-ii",
+      "yama_id": "little-nightmares-ii--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/860510.makine",
+          "sha256": "cc557199934beef0fae642ed286bfc95e8ed08f462af2381104a4feaeae7fd77",
+          "boyut": 573498
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "direct",
+          "adimlar": []
+        }
+      }
+    },
+    {
+      "steam_appid": 936790,
+      "oyun_id": "life-is-strange-true-colors",
+      "yama_id": "life-is-strange-true-colors--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/936790.makine",
+          "sha256": "0669d65139949717a211bd7c69fea6e16521f0787f69d283da6cabafe78b2327",
+          "boyut": 690454
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copyDir",
+              "dest": "Siren/Content/Paks",
+              "src": "Siren/Content/Paks"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "steam_appid": 990080,
+      "oyun_id": "hogwarts-legacy",
+      "yama_id": "hogwarts-legacy--makine-ceviri",
+      "kurulum": {
+        "tur": "makine",
+        "izin_tarihi": "2026-12-17",
+        "dosya": {
+          "url": "https://cdn.makineceviri.org/data/990080.makine",
+          "sha256": "a41b25a798baaffce39d7a8cf738e058f07f2f2c4375f2af3f86acb154804a17",
+          "boyut": 1706301
+        },
+        "hedef": {
+          "kok": "oyun_klasoru",
+          "kontrol_dosyasi": ""
+        },
+        "makine": {
+          "tur": "script",
+          "adimlar": [
+            {
+              "action": "copy",
+              "dest": "Phoenix/Content/Paks/pakchunk0-WindowsNoEditor_P.pak",
+              "src": "Phoenix/Content/Paks/pakchunk0-WindowsNoEditor_P.pak"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "link_only": [
+    {
+      "yama_id": "mafia-definitive-edition--makine-ceviri",
+      "oyun": "Mafia: Definitive Edition",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "alan-wake--makine-ceviri",
+      "oyun": "Alan Wake",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "red-dead-redemption-2--makine-ceviri",
+      "oyun": "Red Dead Redemption 2",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "elden-ring--makine-ceviri",
+      "oyun": "ELDEN RING",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "deathloop--makine-ceviri",
+      "oyun": "DEATHLOOP",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "alone-in-the-dark-2024--makine-ceviri",
+      "oyun": "Alone in the Dark",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "road-96--makine-ceviri",
+      "oyun": "Road 96",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "starfield--makine-ceviri",
+      "oyun": "Starfield",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "silent-hill-2-remake--makine-ceviri",
+      "oyun": "Silent Hill 2",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "brothers-a-tale-of-two-sons-remake--makine-ceviri",
+      "oyun": "Brothers: A Tale of Two Sons Remake",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "assassins-creed-valhalla--makine-ceviri",
+      "oyun": "Assassin's Creed Valhalla",
+      "sebep": "tip: forge_inject"
+    },
+    {
+      "yama_id": "watch-dogs--makine-ceviri",
+      "oyun": "Watch_Dogs™",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "the-wolf-among-us--makine-ceviri",
+      "oyun": "The Wolf Among Us",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "diablo-ii-resurrected--makine-ceviri",
+      "oyun": "Diablo II: Resurrected",
+      "sebep": "tip: d2r_mod"
+    },
+    {
+      "yama_id": "indiana-jones-and-the-great-circle--makine-ceviri",
+      "oyun": "Indiana Jones and the Great Circle",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "cuphead--makine-ceviri",
+      "oyun": "Cuphead",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "assassins-creed-mirage--makine-ceviri",
+      "oyun": "Assassin's Creed Mirage",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "assassins-creed-shadows--makine-ceviri",
+      "oyun": "Assassin’s Creed Shadows",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "hollow-knight--makine-ceviri",
+      "oyun": "Hollow Knight",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "assassins-creed-black-flag-resynced--makine-ceviri",
+      "oyun": "Assassin's Creed Black Flag Resynced",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "phantom-blade-zero--makine-ceviri",
+      "oyun": "Phantom Blade Zero",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "resident-evil-7-biohazard--makine-ceviri",
+      "oyun": "RESIDENT EVIL 7 biohazard",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "call-of-duty-modern-warfare-4--makine-ceviri",
+      "oyun": "Call of Duty®: Modern Warfare® 4",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "devil-may-cry-5--makine-ceviri",
+      "oyun": "Devil May Cry 5",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "raft--makine-ceviri",
+      "oyun": "Raft",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "atomic-heart--makine-ceviri",
+      "oyun": "Atomic Heart",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "assassins-creed-odyssey--makine-ceviri",
+      "oyun": "Assassin's Creed® Odyssey",
+      "sebep": "tip: installer"
+    },
+    {
+      "yama_id": "control-ultimate-edition--makine-ceviri",
+      "oyun": "Control Ultimate Edition",
+      "sebep": "tip bilgisi yok (API'de boş)"
+    },
+    {
+      "yama_id": "heavy-rain--makine-ceviri",
+      "oyun": "Heavy Rain",
+      "sebep": "tip: installer"
+    }
+  ]
+}
