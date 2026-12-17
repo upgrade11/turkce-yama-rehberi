@@ -77,7 +77,7 @@ Kullanıcı verisi: `%APPDATA%\tr.yama.rehber` (yedekler, `kurulumlar.json`, gü
 ## 8) Dosyaları taşırken
 Proje belgeleri, tasarım ve devir notları GitHub deposunda; depoyu kopyalamak yeterli. Depoda olmayanlar: `node_modules`, `target`, `dist` (yeniden üretilir) ve kullanıcı verisi.
 
-## 9) Faz 6 Makine Çeviri — güncel durum (17 Ara, akis.rs makine dalı TAMAM; sıradaki 6d katalog)
+## 9) Faz 6 Makine Çeviri — güncel durum (18 Ara: 6d-A + 6d-B TAMAM; sıradaki 6f E2E + yeni inceleme görevi)
 Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Python prototip: `katalog/makine_ac.py`.
 
 **Tamamlananlar:** 6a format çözümü, 6b indirme aracı, 6c Python prototipi (commit'li: `5090d0d`, `6d36454`, `0843930`).
@@ -92,13 +92,18 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 - `kontrol.rs on_kontrol_ic`: boş kontrol dosyasında dosya-varlık denetimi atlanır (boş = makine).
 - Yeni test: `makine_paketi_kurulumu_ve_geri_almasi` (FRAME_KUCUK_TAR + delete adımı; kur/kaldır doğrulanır). installFont/copyToDesktop akis testinde KULLANILMAZ (Ortam::uret gerçek sistem dizinlerine yazar).
 
-**Push bekliyor:** yerel commit'ler `1bf2124` (akis.rs makine dalı) + `3594f9f` (belgeler) GitHub'a GÖNDERİLMEDİ — kullanıcı onayı istenecek.
+**Push TAMAM (18 Ara):** Tüm commit'ler GitHub'da; son: `cff43eb`. Testler yeşil: 176 Rust + 42 npm, denetle 0 hata.
 
-**Sıradaki: 6d katalog entegrasyonu.** Ham veri hazır: `veri/makine-api/*.json` (55 dosya, oyun başına API meta verisi; alanlar: `installMethod`, `variants`, `dataUrl`, `compressedChecksum` vb.) + `veri/makine-paketler/` (~200 paket yerel önbellek). Yapılacak:
-1. Üretim script'i (Python): makine-api JSON → katalog.json'a `kurulum: { tur: "makine", dosya: {url: dataUrl, sha256, boyut}, hedef: {kontrol_dosyasi: ""}, makine: {tur, adimlar} }` bloğu üret.
-2. Kural: yalnız `installMethod.type` = direct/overlay/script+boş steps olanlar kurulabilir; installer/forge_inject/d2r_mod link-only (kurulum bloğu yok).
-3. `denetle.py` yeni şemayı denetleyecek şekilde güncellenir → 0 hata.
-4. Sonra 6f E2E: gerçek paketle kur+kaldır (`veri/makine-paketler/814380.makine`; anahtar `veri/makine-anahtar.txt`).
+**6d-A + 6d-B TAMAM (18 Ara, commit `988f47b` + `cff43eb`):**
+- `katalog/makine_katalog.py`: üretim script'i. **KRİTİK BULGU: `veri/makine-api/*.json` içindeki `compressedChecksum`/`compressedSize` BAYAT** (MK1 1971870'de CDN doğruladı) → sha/boyut/url artık **manifest esas** (`veri/makine-paketler/manifest.json` güvenilir); detay JSON yalnız installMethod/steps için. Script sonunda kalıcı manifest doğrulama bloğu var (uyumsuzluk = exit 2).
+- Sonuç: **21 kurulabilir, 29 link-only, 5 katalogda eşleşmeyen** (Far Cry 6, AC Unity, AC Syndicate, Skyrim SE, BioShock Infinite). Çıktı: `katalog/makine-kurulumlar.json`.
+- `--birlestir` modu: 21 yamaya kurulum bloğunu katalog.json'a işledi (biçim: indent=1, LF — `write_text` CRLF yazar, `open(..., newline="\n")` kullan).
+- Şema güncel: `tur:"makine"` enum, `cdn.makineceviri.org` izinli alan, boş kontrol_dosyasi (anyOf const ""), `makine_kurulum`/`makine_adimi` tanımları, if/then → allOf 3 dal. denetle.py: .zip kuralı makine için muaf.
+
+**Sıradaki:**
+1. **6f E2E:** gerçek paketle kur+kaldır (`veri/makine-paketler/814380.makine` Sekiro; anahtar `veri/makine-anahtar.txt`). Not: API'deki steps yalnız copy/copyDir/delete kullanıyor (run/installFont/setSteamLanguage veri tarafında henüz yok).
+2. **Yeni görev (kullanıcı verecek):** Makine Çeviri benzeri başka bir program/ekip incelenecek — yamaları nereden çekiyorlar, biz çekebilir miyiz? Kullanıcı yeni sohbette detayı ve programın adını/linkini verecek.
+3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
 **Çalışma düzeni kararı (17 Ara):** Kullanıcı LM Studio'daki "Bağlam" sayacını kendisi izliyor (otomatik sıkıştırma yok; model göremez). İş bitince belgeler güncellenir, sayaç yükselirse kullanıcı yeni sohbet açar → yeni oturum bu dosyaları okuyup kaldığı yerden sürer. Kullanıcı yazılımcı değil: anlatım sade, madde madde, sonuç önce.
 
