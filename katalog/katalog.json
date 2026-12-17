@@ -1,7 +1,7 @@
 {
  "$schema": "./katalog.schema.json",
  "sema_surumu": 2,
- "katalog_tarihi": "2026-12-16",
+ "katalog_tarihi": "2026-12-18",
  "oyunlar": [
   {
    "id": "call-of-duty-modern-warfare-4",
@@ -1534,7 +1534,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/a-way-out",
    "guncelleme_tarihi": "2026-03-01",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1222700.makine",
+     "sha256": "b53e86fac23378844794fb3bc60a5924b0098817b0cb697cf002fd0e447844a7",
+     "boyut": 956737
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "alone-in-the-dark-2024--makine-ceviri",
@@ -1643,7 +1660,30 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/hogwarts-legacy",
    "guncelleme_tarihi": "2026-02-01",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/990080.makine",
+     "sha256": "a41b25a798baaffce39d7a8cf738e058f07f2f2c4375f2af3f86acb154804a17",
+     "boyut": 1706301
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copy",
+       "dest": "Phoenix/Content/Paks/pakchunk0-WindowsNoEditor_P.pak",
+       "src": "Phoenix/Content/Paks/pakchunk0-WindowsNoEditor_P.pak"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "hollow-knight--makine-ceviri",
@@ -1663,7 +1703,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/hollow-knight-silksong",
    "guncelleme_tarihi": "2026-02-21",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1030300.makine",
+     "sha256": "2009ae2d8f1ea16290b23171d105597e9774a9794002a392b349717c28e0e3ed",
+     "boyut": 8972343
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "it-takes-two--makine-ceviri",
@@ -1673,7 +1730,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/it-takes-two",
    "guncelleme_tarihi": "2026-02-21",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1426210.makine",
+     "sha256": "86e390605a1e03b4126194fe3b3a613406e46d098156bca9948210eb3a3b21f4",
+     "boyut": 8684698
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "marvels-spider-man-2--makine-ceviri",
@@ -1683,7 +1757,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/marvel-s-spider-man-2",
    "guncelleme_tarihi": "2026-01-28",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2651280.makine",
+     "sha256": "fd77d63adfc922c0ebbc97fe589a57b5d9036cdbb8e46439ef38e67ce84e9bf0",
+     "boyut": 245088540
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "mortal-kombat-1--makine-ceviri",
@@ -1693,7 +1784,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/mortal-kombat-1",
    "guncelleme_tarihi": "2026-03-15",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1971870.makine",
+     "sha256": "94943189440b50ea9fce6184861e8ae899c98b7f77926a9871611ae38e5f07ed",
+     "boyut": 14183732
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "phantom-blade-zero--makine-ceviri",
@@ -1713,7 +1821,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/reanimal",
    "guncelleme_tarihi": "2026-02-13",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2129530.makine",
+     "sha256": "b245545b3fa58c0e7ea04c8af696e9fa05c7fb3265c06b6dde6d28e8409381fe",
+     "boyut": 19366
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "resident-evil-7-biohazard--makine-ceviri",
@@ -1733,7 +1858,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/resident-evil-4",
    "guncelleme_tarihi": "2026-02-03",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2050650.makine",
+     "sha256": "ed6235a35a92f41bccf333d174d835d9f6324fa37ec2519a051ece21ca275f94",
+     "boyut": 10905615
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "resident-evil-village--makine-ceviri",
@@ -1743,7 +1885,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/resident-evil-village",
    "guncelleme_tarihi": "2026-02-12",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1196590.makine",
+     "sha256": "fa99b77b2e320d170c18ece4558bb398c5e3652971090d1e894705d75d786ad8",
+     "boyut": 16254479
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "sekiro-shadows-die-twice--makine-ceviri",
@@ -1753,7 +1912,40 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/sekiro-shadows-die-twice",
    "guncelleme_tarihi": "2026-10-08",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/814380.makine",
+     "sha256": "b92da3099206b5a92c0bc6220f15f4625bac9b395830c9d249deb3f1f609456d",
+     "boyut": 1745859
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copy",
+       "dest": "dinput8.dll",
+       "src": "dinput8.dll"
+      },
+      {
+       "action": "copy",
+       "dest": "modengine.ini",
+       "src": "modengine.ini"
+      },
+      {
+       "action": "copyDir",
+       "dest": "mods",
+       "src": "mods"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "silent-hill-2-remake--makine-ceviri",
@@ -1773,7 +1965,30 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/silent-hill-f",
    "guncelleme_tarihi": "2026-01-28",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2947440.makine",
+     "sha256": "18c067d0aed5a53cdae7fa55a40948ce17e5461558e21598dd5d389ef196f8ea",
+     "boyut": 998904
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copyDir",
+       "dest": "SHf",
+       "src": "SHf"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "split-fiction--makine-ceviri",
@@ -1783,7 +1998,24 @@
    "yontem": "karisik",
    "link": "https://makineceviri.org/oyunlar/split-fiction",
    "guncelleme_tarihi": "2026-03-01",
-   "son_kontrol_tarihi": "2026-11-17"
+   "son_kontrol_tarihi": "2026-11-17",
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2001120.makine",
+     "sha256": "c476032a991ca958449f920e1b41678563fa85e865648bd996b38f1e88b3f69a",
+     "boyut": 423665
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "phantom-blade-zero--calypso-ceviri",
@@ -2001,7 +2233,30 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/936790.makine",
+     "sha256": "0669d65139949717a211bd7c69fea6e16521f0787f69d283da6cabafe78b2327",
+     "boyut": 690454
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copyDir",
+       "dest": "Siren/Content/Paks",
+       "src": "Siren/Content/Paks"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "deathloop--anonymous-ceviri",
@@ -2059,7 +2314,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1954200.makine",
+     "sha256": "80b000a319db7e42b182892cf669f53dfd40eb634ef06d0235312592a5c97434",
+     "boyut": 119663
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "overlay",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "marvels-spider-man-remastered--anonymous-ceviri",
@@ -2205,7 +2477,40 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1182900.makine",
+     "sha256": "31a38588fef18ae68b06adf23dcdc973aadb05243fd9774563cd186c4709a07e",
+     "boyut": 449608736
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copyDir",
+       "dest": "FONT",
+       "src": "FONT"
+      },
+      {
+       "action": "copyDir",
+       "dest": "TRTEXT",
+       "src": "TRTEXT"
+      },
+      {
+       "action": "copyDir",
+       "dest": "UPDATE",
+       "src": "UPDATE"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "halo-infinite--anonymous-ceviri",
@@ -2364,7 +2669,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1567020.makine",
+     "sha256": "aa507bebe97c5beca638e6e490f3b04381806094e90c5d15663df42ce7bdfa47",
+     "boyut": 90814128
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "watch-dogs--anonymous-ceviri",
@@ -2627,7 +2949,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1622910.makine",
+     "sha256": "6c97eb69118f2221a71a6ad18a118aefc7794b5622b217610629ef122667a7a8",
+     "boyut": 362313
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "ghostwire-tokyo--anonymous-ceviri",
@@ -2656,7 +2995,30 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1475810.makine",
+     "sha256": "8ee1e62b61d22f37b9915d394e11bbf7c1b553097ddfcb56e712bb8e8db5f254",
+     "boyut": 1151594
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "script",
+     "adimlar": [
+      {
+       "action": "copyDir",
+       "dest": "Snowfall",
+       "src": "Snowfall"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "indiana-jones-and-the-great-circle--anonymous-ceviri",
@@ -2758,7 +3120,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/2623190.makine",
+     "sha256": "bf9360f77c51bbd1fa3c2800db9d9f90661074f0ff20bda953c703ef4134cc66",
+     "boyut": 2452758
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "road-96--anonymous-ceviri",
@@ -3402,7 +3781,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/1627720.makine",
+     "sha256": "7e0d0ec623e8fa2988993d1c88cfe821e78c75758816afc42bcb01306e28ff44",
+     "boyut": 541896
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "little-nightmares-ii--hangar-ceviri",
@@ -3430,7 +3826,24 @@
    "uyarilar": [
     "Kurulum yalnızca Makine Launcher ile",
     "Yalnızca PC; oyun güncellemesinde yama uyumsuz kalabilir"
-   ]
+   ],
+   "kurulum": {
+    "tur": "makine",
+    "izin_tarihi": "2026-12-17",
+    "dosya": {
+     "url": "https://cdn.makineceviri.org/data/860510.makine",
+     "sha256": "cc557199934beef0fae642ed286bfc95e8ed08f462af2381104a4feaeae7fd77",
+     "boyut": 573498
+    },
+    "hedef": {
+     "kok": "oyun_klasoru",
+     "kontrol_dosyasi": ""
+    },
+    "makine": {
+     "tur": "direct",
+     "adimlar": []
+    }
+   }
   },
   {
    "id": "alan-wake--hangar-ceviri",
@@ -3712,7 +4125,9 @@
      "kok": "oyun_klasoru",
      "kontrol_dosyasi": "pc/Mafia II Definitive Edition.exe"
     },
-    "izinli_uzantilar": [".exe"]
+    "izinli_uzantilar": [
+     ".exe"
+    ]
    },
    "uyarilar": [
     "Steam ve Epic Games sürümleriyle uyumlu",

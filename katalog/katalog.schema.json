@@ -357,7 +357,7 @@
       "description": "Yama dosyasının adresi. Yalnızca https ve izinli alan adları (programdaki sabit listeyle AYNI tutulmalı; liste değişirse program da güncellenir). Port, kullanıcı adı yok. 'dosya.turkceyama.invalid' yer tutucudur: gerçek alan adı belli olunca değiştirilecek. github.com + *.githubusercontent.com GitHub Releases üzerinden dağıtım için GEÇİCİDİR (R2'ye geçince alınacak); bu alanlarda sorgu (?) ve '#' serbesttir çünkü release varlıkları imzalı adrese 302 ile yönlenir.",
       "type": "string",
       "maxLength": 500,
-      "pattern": "^https://(dosya\\.turkceyama\\.invalid|github\\.com|objects\\.githubusercontent\\.com|release-assets\\.githubusercontent\\.com)/(?!.*(^|/)\\.{1,2}(/|$))[A-Za-z0-9._~-]+(/[A-Za-z0-9._~-]+)*$"
+      "pattern": "^https://(dosya\\.turkceyama\\.invalid|github\\.com|objects\\.githubusercontent\\.com|release-assets\\.githubusercontent\\.com|cdn\\.makineceviri\\.org)/(?!.*(^|/)\\.{1,2}(/|$))[A-Za-z0-9._~-]+(/[A-Za-z0-9._~-]+)*$"
     },
     "kurulum": {
       "description": "Programın içinden kurulum (şema 2). Yalnızca ekip barındırma/kurma izni verdiyse yazılır; izin geri çekilirse alan silinir. Bkz. KURMA_PLANI.md.",
@@ -369,11 +369,12 @@
       ],
       "properties": {
         "tur": {
-          "description": "zip: program kurar. exe / mod_yukleyici: yalnızca bilgi, program link verir.",
+          "description": "zip: program kurar. exe / mod_yukleyici: yalnızca bilgi, program link verir. makine: Makine Çeviri paketi (.makine) + adım listesi (Faz 6).",
           "enum": [
             "zip",
             "exe",
-            "mod_yukleyici"
+            "mod_yukleyici",
+            "makine"
           ]
         },
         "izin_tarihi": {
@@ -422,8 +423,15 @@
               "$ref": "#/$defs/goreli_yol"
             },
             "kontrol_dosyasi": {
-              "description": "Oyun klasöründe bulunması gereken dosya (yanlış klasöre kurmayı önler).",
-              "$ref": "#/$defs/goreli_yol"
+              "description": "Oyun klasöründe bulunması gereken dosya (yanlış klasöre kurmayı önler). Boş string: makine kurulumlarında kontrol dosyası yok.",
+              "anyOf": [
+                {
+                  "const": ""
+                },
+                {
+                  "$ref": "#/$defs/goreli_yol"
+                }
+              ]
             },
             "zip_ic_kok": {
               "description": "Zip içinde yalnızca bu klasörün içeriği kopyalanır.",
@@ -451,6 +459,9 @@
             ]
           }
         },
+        "makine": {
+          "$ref": "#/$defs/makine_kurulum"
+        },
         "notlar": {
           "description": "Kurulum onayında gösterilecek kısa notlar.",
           "type": "array",
@@ -461,38 +472,166 @@
           }
         }
       },
-      "if": {
-        "properties": {
-          "tur": {
-            "const": "zip"
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "dosya",
-          "hedef"
-        ]
-      },
-      "else": {
-        "not": {
-          "anyOf": [
-            {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tur": {
+                "const": "zip"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "dosya",
+              "hedef"
+            ],
+            "not": {
               "required": [
-                "dosya"
-              ]
-            },
-            {
-              "required": [
-                "hedef"
-              ]
-            },
-            {
-              "required": [
-                "izinli_uzantilar"
+                "makine"
               ]
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tur": {
+                "enum": [
+                  "exe",
+                  "mod_yukleyici"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "dosya"
+                  ]
+                },
+                {
+                  "required": [
+                    "hedef"
+                  ]
+                },
+                {
+                  "required": [
+                    "izinli_uzantilar"
+                  ]
+                },
+                {
+                  "required": [
+                    "makine"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tur": {
+                "const": "makine"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "dosya",
+              "hedef",
+              "makine"
+            ]
+          }
+        }
+      ]
+    },
+    "makine_kurulum": {
+      "description": "Makine Çeviri paketi kurulumu (kurulum.tur == 'makine'). Bkz. veri/MAKINE_FORMAT.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tur",
+        "adimlar"
+      ],
+      "properties": {
+        "tur": {
+          "description": "Makine API'sindeki installMethod.type değeri.",
+          "enum": [
+            "direct",
+            "overlay",
+            "script"
           ]
+        },
+        "adimlar": {
+          "description": "Çalıştırılacak adımlar; boşsa paketteki her şey oyun klasörüne yazılır (overlay).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/makine_adimi"
+          }
+        }
+      }
+    },
+    "makine_adimi": {
+      "description": "Tek bir makine adımı. Alan adları Rust (tipler.rs) ve üretim script'i ile aynı.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "copy",
+            "copyDir",
+            "overlay",
+            "delete",
+            "run",
+            "installFont",
+            "setSteamLanguage",
+            "rename",
+            "copyToDesktop"
+          ]
+        },
+        "src": {
+          "$ref": "#/$defs/goreli_yol"
+        },
+        "dest": {
+          "$ref": "#/$defs/goreli_yol"
+        },
+        "exe": {
+          "description": "run adımı için oyun-göreli çalıştırılabilir dosya yolu.",
+          "$ref": "#/$defs/goreli_yol"
+        },
+        "fallback": {
+          "description": "exe bulunamazsa denenecek alternatif yol.",
+          "$ref": "#/$defs/goreli_yol"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "work_dir": {
+          "description": "run adımı çalışma dizini; 'package' özel değeridir.",
+          "anyOf": [
+            {
+              "const": "package"
+            },
+            {
+              "$ref": "#/$defs/goreli_yol"
+            }
+          ]
+        },
+        "language": {
+          "description": "setSteamLanguage / installFont için dil veya dosya adı.",
+          "type": "string",
+          "maxLength": 50
         }
       }
     }

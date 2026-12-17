@@ -25,12 +25,12 @@ def kurulum_denetle(y, sema_surumu, bugun, hatalar):
     if date.fromisoformat(k["izin_tarihi"]) > bugun:
         hatalar.append(f"TARİH yama '{yid}': izin_tarihi gelecekte")
     for alan, yol in (k.get("hedef") or {}).items():
-        if alan == "kok":
-            continue
+        if alan == "kok" or not yol:
+            continue  # boş kontrol_dosyasi: makine kurulumlarında yok (Faz 6)
         for parca in yol.split("/"):
             if parca.split(".")[0].lower() in AYRILMIS:
                 hatalar.append(f"KURULUM yama '{yid}': hedef.{alan} Windows'a ayrılmış ad içeriyor ('{parca}')")
-    if "dosya" in k and not k["dosya"]["url"].lower().endswith(".zip"):
+    if "dosya" in k and k["tur"] != "makine" and not k["dosya"]["url"].lower().endswith(".zip"):
         hatalar.append(f"KURULUM yama '{yid}': zip kurulumunun adresi .zip ile bitmeli")
 
 

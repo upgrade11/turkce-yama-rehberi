@@ -18,7 +18,8 @@ Kurallar (17 Ara kararı):
     - Desteklenmeyen action/adım alanı görürse o oyun da link-only olur + rapora yazılır.
 
 Kullanım:
-    python katalog/makine_katalog.py            # üret + rapor yaz
+    python katalog/makine_katalog.py                 # üret + rapor yaz (katalog.json'a DOKUNMAZ)
+    python katalog/makine_katalog.py --birlestir     # üret + kurulum bloklarını katalog.json'a işle (6d-B)
 """
 
 from __future__ import annotations
@@ -69,6 +70,27 @@ def adimlari_donustur(steps: list) -> tuple[list, str | None]:
                 adim[alan] = s[alan]
         sonuc.append(adim)
     return sonuc, None
+
+
+def birlestir(kurulumlar: list) -> tuple[int, list]:
+    """Kurulum bloklarını katalog.json'daki yamalara işler (6d-B). Yinelebilir:
+    aynı blok yeniden yazılır. Sadece 'kurulum' alanına dokunur."""
+    from datetime import date
+    veri = json.loads(KATALOG.read_text(encoding="utf-8"))
+    by_id = {y["id"]: y for y in veri["yamalar"]}
+    eklenen, atlanan = 0, []
+    for k in kurulumlar:
+        y = by_id.get(k["yama_id"])
+        if y is None:
+            atlanan.append(k["yama_id"])
+            continue
+        y["kurulum"] = k["kurulum"]
+        eklenen += 1
+    veri["katalog_tarihi"] = date.today().isoformat()
+    # katalog.json biçimi: girinti 1 boşluk, çok satırlı diziler (dosyanın mevcut stili).
+    with open(KATALOG, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(veri, ensure_ascii=False, indent=1) + "\n")
+    return eklenen, atlanan
 
 
 def main() -> int:
@@ -142,17 +164,19 @@ def main() -> int:
             },
         })
 
-    CIKTI.write_text(
-        json.dumps(
-            {
-                "aciklama": "Makine Çeviri kurulum blokları (6d-A çıktısı); 6d-B katalog.json'a işleyecek.",
-                "izin_tarihi": IZIN_TARIHI,
-                "kurulumlar": kurulumlar,
-                "link_only": link_only,
-            },
-            ensure_ascii=False, indent=2,
-        ) + "\n", encoding="utf-8"
-    )
+    # newline="\n": Windows'ta write_text varsayılan olarak \r\n yazar; depo LF kullanıyor.
+    with open(CIKTI, "w", encoding="utf-8", newline="\n") as f:
+        f.write(
+            json.dumps(
+                {
+                    "aciklama": "Makine Çeviri kurulum blokları (6d-A çıktısı); 6d-B katalog.json'a işleyecek.",
+                    "izin_tarihi": IZIN_TARIHI,
+                    "kurulumlar": kurulumlar,
+                    "link_only": link_only,
+                },
+                ensure_ascii=False, indent=2,
+            ) + "\n"
+        )
 
     # Kalıcı doğrulama: her kurulabilir kayıt manifest ile birebir uyuşmalı.
     # (Detay API önbelleğinin bayat olduğu 17 Ara'da kanıtlandı; manifest esas.)
@@ -177,6 +201,14 @@ def main() -> int:
     for appid, ad in eslesmeyen:
         print(f"  eşleşmeyen: {appid} ({ad}) — katalogda makine-ceviri yaması/appid yok")
     print(f"Çıktı: {CIKTI.relative_to(KOK)}")
+
+    if "--birlestir" in sys.argv:
+        eklenen, atlanan = birlestir(kurulumlar)
+        print(f"Birleştirme: {eklenen} yamaya kurulum bloğu işlendi (katalog.json güncellendi)")
+        for yid in atlanan:
+            print(f"  BİRLEŞTİRME ATLANDI: '{yid}' katalogda yok", file=sys.stderr)
+        if atlanan:
+            return 3
     return 0
 
 
