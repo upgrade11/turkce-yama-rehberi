@@ -92,7 +92,15 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 - `kontrol.rs on_kontrol_ic`: boş kontrol dosyasında dosya-varlık denetimi atlanır (boş = makine).
 - Yeni test: `makine_paketi_kurulumu_ve_geri_almasi` (FRAME_KUCUK_TAR + delete adımı; kur/kaldır doğrulanır). installFont/copyToDesktop akis testinde KULLANILMAZ (Ortam::uret gerçek sistem dizinlerine yazar).
 
-**Sıradaki:** 6d katalog üretimi (`veri/makine-api/*.json` → `kurulum.makine`; yalnız direct/overlay/script+boş steps; installer/forge_inject/d2r_mod link-only), denetle.py güncelle + 0 hata → 6f E2E (gerçek paket: `veri/makine-paketler/814380.makine`) → belgeler + push onayı iste.
+**Push bekliyor:** yerel commit'ler `1bf2124` (akis.rs makine dalı) + `3594f9f` (belgeler) GitHub'a GÖNDERİLMEDİ — kullanıcı onayı istenecek.
+
+**Sıradaki: 6d katalog entegrasyonu.** Ham veri hazır: `veri/makine-api/*.json` (55 dosya, oyun başına API meta verisi; alanlar: `installMethod`, `variants`, `dataUrl`, `compressedChecksum` vb.) + `veri/makine-paketler/` (~200 paket yerel önbellek). Yapılacak:
+1. Üretim script'i (Python): makine-api JSON → katalog.json'a `kurulum: { tur: "makine", dosya: {url: dataUrl, sha256, boyut}, hedef: {kontrol_dosyasi: ""}, makine: {tur, adimlar} }` bloğu üret.
+2. Kural: yalnız `installMethod.type` = direct/overlay/script+boş steps olanlar kurulabilir; installer/forge_inject/d2r_mod link-only (kurulum bloğu yok).
+3. `denetle.py` yeni şemayı denetleyecek şekilde güncellenir → 0 hata.
+4. Sonra 6f E2E: gerçek paketle kur+kaldır (`veri/makine-paketler/814380.makine`; anahtar `veri/makine-anahtar.txt`).
+
+**Çalışma düzeni kararı (17 Ara):** Kullanıcı LM Studio'daki "Bağlam" sayacını kendisi izliyor (otomatik sıkıştırma yok; model göremez). İş bitince belgeler güncellenir, sayaç yükselirse kullanıcı yeni sohbet açar → yeni oturum bu dosyaları okuyup kaldığı yerden sürer. Kullanıcı yazılımcı değil: anlatım sade, madde madde, sonuç önce.
 
 **Tuzaklar:** akis.rs test modülünde kendi `Ortam` struct'ı var → makine'ninki `makine::Ortam` path'iyle. winreg `#[cfg(windows)]`; testler Windows'ta çalışıyor. Gerçek paket: `veri/makine-paketler/814380.makine` (.gitignore'da).
 
