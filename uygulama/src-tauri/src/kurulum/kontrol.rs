@@ -228,7 +228,8 @@ fn on_kontrol_ic(i: &OnKontrol, disk: &Disk) -> Result<(), KontrolHatasi> {
     if !oyun.is_dir() {
         return Err(KontrolHatasi::OyunKlasoruYok);
     }
-    if !guvenli_hedef(oyun, i.kontrol_dosyasi).is_ok_and(|p| p.is_file()) {
+    // Boş kontrol dosyası = makine paketi (her şey üstüne yazılır): dosya-varlık denetimi atlanır.
+    if !i.kontrol_dosyasi.is_empty() && !guvenli_hedef(oyun, i.kontrol_dosyasi).is_ok_and(|p| p.is_file()) {
         return Err(KontrolHatasi::KontrolDosyasiYok(i.kontrol_dosyasi.to_string()));
     }
     if !i.yenileme && !oyun_kayitlari(i.veri, i.oyun_kimlik).is_empty() {

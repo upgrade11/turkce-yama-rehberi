@@ -83,10 +83,13 @@ pub fn eslestir(yuklu: &[YukluOyun], katalog: &Katalog) -> Vec<OyunEslesmesi> {
         .collect()
 }
 
-/// Kurulabilirlik: zip türü + dosya ve hedef bilgisi tam. Kurulu olup olmadığını `kurulum::kontrol` ekler.
+/// Kurulabilirlik: zip veya makine türü + dosya ve hedef bilgisi tam (makinede ayrıca adım listesi).
+/// Kurulu olup olmadığını `kurulum::kontrol` ekler.
 pub fn baslangic_durumu(y: &Yama) -> KurulumDurumu {
-    let ok = y.kurulum.as_ref().is_some_and(|k| {
-        k.tur == KurulumTuru::Zip && k.dosya.is_some() && k.hedef.is_some()
+    let ok = y.kurulum.as_ref().is_some_and(|k| match k.tur {
+        KurulumTuru::Zip => k.dosya.is_some() && k.hedef.is_some(),
+        KurulumTuru::Makine => k.dosya.is_some() && k.hedef.is_some() && k.makine.is_some(),
+        _ => false,
     });
     if ok { KurulumDurumu::Kurulabilir } else { KurulumDurumu::Kurulamaz }
 }

@@ -748,7 +748,7 @@ pub fn geri_al(oyun_klasoru: &Path, yedek: &Path, m: &MakineKayit) -> Vec<String
 
 #[cfg(test)]
 mod testler {
-    use super::super::kayit::{kayit_oku, yedek_dizini, KayitDurumu, KurulumKaydi};
+    use super::super::kayit::{kayit_oku, KayitDurumu, KurulumKaydi};
     use super::*;
     use tempfile::TempDir;
 

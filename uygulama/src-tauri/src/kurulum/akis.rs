@@ -1,8 +1,9 @@
 //! Kurma ve kaldırmanın baştan sona akışı (KURMA_PLANI.md bölüm 3). Komut katmanı yalnızca bunu çağırır.
 //! Tüm girdiler Rust'taki katalog, tarayıcı ve kurulum kayıtlarından gelir; arayüzden yalnızca kimlikler alınır.
-use super::indir::{indir, Getirici, IndirHata};
+use super::indir::{indir_uzantili, Getirici, IndirHata};
 use super::kayit::*;
 use super::kontrol::{kayit_durumu, olc, on_kontrol, oyun_calisiyor, KontrolHatasi, OnKontrol};
+use super::makine;
 use super::yedek::{self, Asama, KaldirmaRaporu, KurulumIstegi, YedekHatasi};
 use super::zip_plan::{arsiv_ac, plan_cikar, PlanAyari};
 use crate::eslestirme::baslangic_durumu;
@@ -66,6 +67,9 @@ fn i_hata(e: IndirHata) -> UygulamaHatasi {
     hata(e.kod(), &e.mesaj())
 }
 fn y_hata(e: YedekHatasi) -> UygulamaHatasi {
+    hata(e.kod(), &e.mesaj())
+}
+fn m_hata(e: makine::MakineHatasi) -> UygulamaHatasi {
     hata(e.kod(), &e.mesaj())
 }
 
@@ -178,8 +182,11 @@ pub fn kur_akisi(
         gunluge_yaz(veri, &GunlukOlayi::yeni(olay, &oyun.kimlik, &yama.id, Some(asama), Some(sonuc)));
     };
 
+    let makine = k.tur == KurulumTuru::Makine;
+    let uzanti = if makine { "makine" } else { "zip" };
+
     bildir(KurulumAsamasi::Indiriliyor, 0);
-    let zip = indir(getirici, &dosya.url, &dosya.sha256, dosya.boyut, &indirilenler(veri), iptal, &mut |n, t| {
+    let paket = indir_uzantili(getirici, &dosya.url, &dosya.sha256, dosya.boyut, &indirilenler(veri), uzanti, iptal, &mut |n, t| {
         bildir(KurulumAsamasi::Indiriliyor, (n.saturating_mul(100) / t.max(1)).min(100) as u8);
         if n >= t {
             bildir(KurulumAsamasi::Dogrulaniyor, 100);
@@ -195,11 +202,25 @@ pub fn kur_akisi(
         return Err(y_hata(YedekHatasi::Iptal));
     }
 
+    // Makine paketi: yenileme ön kontrolünden ÖNCE çözülür (arsiv_ac+plan_cikar geçici zip'i okur).
+    let mut gecici: Option<makine::Hazirlik> = None;
+    if makine {
+        let h = makine::hazirla(veri, &paket, &yama.id).map_err(|e| {
+            gunluk("hata", "hazirlik", e.kod());
+            m_hata(e)
+        })?;
+        gecici = Some(h);
+    }
+    let zip = match &gecici {
+        Some(h) => h.zip_yolu.clone(),
+        None => paket,
+    };
+
     let ayar = PlanAyari {
         zip_ic_kok: hedef.zip_ic_kok.clone(),
         alt_klasor: hedef.alt_klasor.clone(),
         izinli_uzantilar: k.izinli_uzantilar.clone().unwrap_or_default(),
-        makine_paketi: false,
+        makine_paketi: makine,
     };
     // İndirme uzun sürmüş olabilir: oyun bu arada açılmış mı.
     if let Some(ad) = oyun_calisiyor(&klasor, &[&hedef.kontrol_dosyasi]) {
@@ -243,6 +264,28 @@ pub fn kur_akisi(
         }
         h
     })?;
+
+    // Makine adımları (delete/run/font/dil...): dosya kopyalandıktan sonra çalışır.
+    // Hata olursa tüm kurulum geri alınır; başarıda yalnız geçici klasör silinir
+    // (geçici zip'i yedek::kur zaten siler, .makine indirme dosyası sha önbelleği olarak kalır).
+    if let Some(h) = &gecici {
+        let adimlar = k.makine.as_ref().map(|m| m.adimlar.clone()).unwrap_or_default();
+        let yedek_klasoru = yedek_dizini(veri, &oyun.kimlik, &yama.id);
+        let ortam = makine::Ortam::uret(&istek.oyun_klasoru, &h.kok, &yedek_klasoru, oyun.steam_appid);
+        if let Err(e) = makine::adimlari_calistir(&ortam, &adimlar) {
+            gunluk("hata", "adimlar", e.kod());
+            if kaldir_akisi(veri, &oyun.kimlik, &yama.id, Some(&istek.oyun_klasoru)).is_err() {
+                log::warn!("makine adımı hatası: geri alma da başarısız oldu");
+            }
+            let _ = std::fs::remove_file(&h.zip_yolu);
+            let _ = std::fs::remove_dir_all(&h.kok);
+            return Err(m_hata(e));
+        }
+    }
+    if let Some(h) = &gecici {
+        let _ = std::fs::remove_dir_all(&h.kok);
+    }
+
     bildir(KurulumAsamasi::Bitti, 100);
     Ok(())
 }
@@ -341,6 +384,74 @@ mod testler {
             }),
         };
         (yama, Sahte { veri: zip.to_vec(), cagri: Cell::new(0) })
+    }
+
+    /// Küçük tar frame'i (Python tarfile+zstandard ile üretildi): a.txt="merhaba", b/c.txt="dunya".
+    const FRAME_KUCUK_TAR: &str = "28b52ffd600027d50200b2c30c11a0edb84966f2b1a92a3cba7315acdff414d34555741cd3b24312e88c98bdd50ec0e386f15770b2bbaad71f7d29ab6fd981030e20a097efffcf3db80f40256354aabb7c00a9a957399de27fa63d3800070c0ab09d2e1c";
+
+    /// Makine çeviri yaması: MKPK v2 paket + tek `delete` adımı (b/c.txt silinir).
+    fn makine_yama(o: &Ortam) -> (Yama, Sahte) {
+        let mut paket = b"MKPK".to_vec();
+        paket.push(2); // v2: anahtar gerekmez
+        let bayt: Vec<u8> = (0..FRAME_KUCUK_TAR.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&FRAME_KUCUK_TAR[i..i + 2], 16).unwrap())
+            .collect();
+        paket.extend_from_slice(&bayt);
+        let gecici = o.t.path().join("makine.bin");
+        fs::write(&gecici, &paket).unwrap();
+        let yama = Yama {
+            id: "y".into(), oyun_id: "o".into(), ekip_id: "e".into(), ucret: Ucret::Ucretsiz, fiyat_notu: None,
+            yontem: Yontem::Elle, oyun_surumu: None, steam_build_id: None, yama_surumu: Some("1.0".into()),
+            link: "https://example.com".into(), guncelleme_tarihi: None, son_kontrol_tarihi: "2026-11-01".into(),
+            uyarilar: None,
+            dublaj_var: None,
+            kurulum: Some(Kurulum {
+                tur: KurulumTuru::Makine,
+                izin_tarihi: "2026-11-01".into(),
+                dosya: Some(KurulumDosyasi {
+                    url: format!("https://{}/a.makine", IZINLI_ALANLAR[0]),
+                    sha256: sha256_dosya(&gecici).unwrap(),
+                    boyut: paket.len() as u64,
+                }),
+                hedef: Some(KurulumHedefi {
+                    kok: "oyun_klasoru".into(), alt_klasor: None,
+                    kontrol_dosyasi: "".into(), zip_ic_kok: None,
+                }),
+                izinli_uzantilar: None,
+                notlar: None,
+                makine: Some(KurulumMakine {
+                    tur: "direct".into(),
+                    adimlar: vec![MakineAdimi {
+                        action: "delete".into(), src: None, dest: Some("b/c.txt".into()),
+                        exe: None, fallback: None, args: None, work_dir: None, language: None,
+                    }],
+                }),
+            }),
+        };
+        (yama, Sahte { veri: paket, cagri: Cell::new(0) })
+    }
+
+    #[test]
+    fn makine_paketi_kurulumu_ve_geri_almasi() {
+        let o = Ortam::yeni();
+        // Orijinal durum: b/c.txt oyun klasöründe (delete adımı silecek).
+        fs::create_dir_all(Path::new(&o.oyun.klasor).join("b")).unwrap();
+        fs::write(Path::new(&o.oyun.klasor).join("b/c.txt"), "dunya").unwrap();
+
+        let (y, g) = makine_yama(&o);
+        o.kur(&y, &g).unwrap();
+        assert_eq!(o.oku("a.txt"), "merhaba");
+        assert!(!Path::new(&o.oyun.klasor).join("b/c.txt").exists());
+        let kayit = oyun_kayitlari(&o.veri, "steam:1").remove(0);
+        let m = kayit.makine.expect("makine kaydı olmalı");
+        assert_eq!(m.silinenler.len(), 1);
+        // Geçici açma klasörü kurulumdan sonra temizlenir.
+        assert!(!o.veri.join("indirilenler/_gecici/makine_y").exists());
+
+        kaldir_akisi(&o.veri, "steam:1", "y", None).unwrap();
+        assert_eq!(o.oku("b/c.txt"), "dunya");
+        assert!(!Path::new(&o.oyun.klasor).join("a.txt").exists());
     }
 
     #[test]
