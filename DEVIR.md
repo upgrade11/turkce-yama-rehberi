@@ -94,15 +94,21 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 
 **Push TAMAM (18 Ara):** Tüm commit'ler GitHub'da; son: `cff43eb`. Testler yeşil: 176 Rust + 42 npm, denetle 0 hata.
 
+**6f-2 TAMAM (19 Ara):** Lies of P E2E testi yazıldı ve yeşil — `akis.rs` test modülünde `gercek_lies_of_p_yamasi_indir_kur_kaldir` (#\[ignore = "ağ gerekir"]). Direct tür doğrulaması: adım listesi boş → paket tamamen zip planıyla kuruluyor; test indirme dosyasını (`indirilenler/{sha}.makine`) `makine::mkpk_coz+zstd_coze+tar_ac` ile kendi çözüp referans alıyor, TR_P.pak birebir + dosya listesi eşitliği + sha önbellek kalıcılığı + `_gecici` temizliği + kaldırma sonrası boş klasör denetleniyor. QC: `cargo test --lib` 176 geçti / 0 failed / **3 ignored**; `--ignored` ile üç ağ testi (tarama, Mafia II, Lies of P) birlikte yeşil.
+
 **6d-A + 6d-B TAMAM (18 Ara, commit `988f47b` + `cff43eb`):**
 - `katalog/makine_katalog.py`: üretim script'i. **KRİTİK BULGU: `veri/makine-api/*.json` içindeki `compressedChecksum`/`compressedSize` BAYAT** (MK1 1971870'de CDN doğruladı) → sha/boyut/url artık **manifest esas** (`veri/makine-paketler/manifest.json` güvenilir); detay JSON yalnız installMethod/steps için. Script sonunda kalıcı manifest doğrulama bloğu var (uyumsuzluk = exit 2).
 - Sonuç: **21 kurulabilir, 29 link-only, 5 katalogda eşleşmeyen** (Far Cry 6, AC Unity, AC Syndicate, Skyrim SE, BioShock Infinite). Çıktı: `katalog/makine-kurulumlar.json`.
 - `--birlestir` modu: 21 yamaya kurulum bloğunu katalog.json'a işledi (biçim: indent=1, LF — `write_text` CRLF yazar, `open(..., newline="\n")` kullan).
 - Şema güncel: `tur:"makine"` enum, `cdn.makineceviri.org` izinli alan, boş kontrol_dosyasi (anyOf const ""), `makine_kurulum`/`makine_adimi` tanımları, if/then → allOf 3 dal. denetle.py: .zip kuralı makine için muaf.
 
-**Sıradaki:**
-1. **6f E2E:** gerçek paketle kur+kaldır (`veri/makine-paketler/814380.makine` Sekiro; anahtar `veri/makine-anahtar.txt`). Not: API'deki steps yalnız copy/copyDir/delete kullanıyor (run/installFont/setSteamLanguage veri tarafında henüz yok).
-2. **Yeni görev (kullanıcı verecek):** Makine Çeviri benzeri başka bir program/ekip incelenecek — yamaları nereden çekiyorlar, biz çekebilir miyiz? Kullanıcı yeni sohbette detayı ve programın adını/linkini verecek.
+**Sıradaki (19 Ara güncellendi):**
+1. **6f E2E parçalara bölündü** (bkz. `YOL_HARITASI.md` §3-D 6f satırı; her parça ayrı oturumda bitirilecek, kullanıcı bağlam sayacını izliyor):
+   - Bulgu: gerçek veride adım türleri yalnız copy+copyDir → test "3 kurulum türü" ile yapılacak.
+   - Oyunlar: Lies of P 1627720 (direct) · Sekiro 814380 (script+copy) · Kena 1954200 (overlay). Hepsi küçük paket.
+   - Kalıp: akis.rs `gercek_mafia_ii_yamasi_indir_kur_kaldir` testi (#\[ignore], gerçek ağ + sahte oyun klasörü).
+   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → **sıradaki 6f-3 Sekiro** → 6f-4 Kena+yeşillik → 6f-5 belge+push (onayla).
+2. ~~Yeni inceleme görevi~~ = Anonymous Çeviri incelemesi; **19 Ara'da rafa kaldırıldı** (özet: `C:\Users\ramaz\.lmstudio\scratchpads\ty\mitm\` + devir notu; açık soru: indirme dosyalarının kaynağı yakalanmadı).
 3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
 **Çalışma düzeni kararı (17 Ara):** Kullanıcı LM Studio'daki "Bağlam" sayacını kendisi izliyor (otomatik sıkıştırma yok; model göremez). İş bitince belgeler güncellenir, sayaç yükselirse kullanıcı yeni sohbet açar → yeni oturum bu dosyaları okuyup kaldığı yerden sürer. Kullanıcı yazılımcı değil: anlatım sade, madde madde, sonuç önce.

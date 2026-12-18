@@ -660,4 +660,90 @@ mod testler {
         assert!(!oyun_klasoru.join("pc/Mafia2Launcher/Launcher.exe").exists());
         assert_eq!(fs::read(oyun_klasoru.join("pc/Mafia II Definitive Edition.exe")).unwrap(), b"sahte-exe");
     }
+
+    /// Uçtan uca #1 (6f-2): Lies of P — direct türü makine çeviri yaması.
+    /// Gerçek katalog + gerçek ağ (cdn.makineceviri.org) + sahte oyun klasörü.
+    /// Direct türde adım listesi boş: paket tamamen zip planıyla yazılır;
+    /// bu test makine.rs'in böyle bir paketi doğru kurguladığını da doğrular.
+    #[test]
+    #[ignore = "ağ gerekir"]
+    fn gercek_lies_of_p_yamasi_indir_kur_kaldir() {
+        use crate::katalog::dogrulama::dogrula;
+        use super::super::indir::UreqGetirici;
+
+        // Gerçek katalogdan yamayı bul.
+        let katalog_yolu = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../katalog/katalog.json");
+        let metin = fs::read_to_string(&katalog_yolu).unwrap();
+        let dogrulanmis = dogrula(&metin).expect("katalog doğrulanamadı");
+        let yama = dogrulanmis
+            .katalog
+            .yamalar
+            .iter()
+            .find(|y| y.id == "lies-of-p--makine-ceviri")
+            .expect("Lies of P makine çeviri yaması katalogda yok");
+
+        // Sahte oyun klasörü: boş. Direct tür yalnız dosya ekler, bir şeyin üzerine yazmaz.
+        let t = tempfile::tempdir().unwrap();
+        let veri = t.path().join("veri");
+        let oyun_klasoru = t.path().join("oyun");
+        fs::create_dir_all(&oyun_klasoru).unwrap();
+
+        let oyun = YukluOyun {
+            kimlik: "steam:1627720".into(), magaza: Magaza::Steam, ad: "Lies of P".into(),
+            klasor: oyun_klasoru.to_string_lossy().into(), steam_appid: Some(1627720),
+            build_id: None, epic_id: None, gog_id: None, exe_adlari: vec![],
+        };
+
+        // Kur: gerçek ağdan indir (CDN).
+        kur_akisi(&veri, &oyun, yama, &UreqGetirici, &AtomicBool::new(false), &mut |_| {}).unwrap();
+
+        // .makine indirme dosyası sha önbelleği olarak indirilenler/'de kalmalı.
+        let dosya = yama.kurulum.as_ref().and_then(|k| k.dosya.as_ref()).expect("dosya bloğu yok");
+        let inen = indirilenler(&veri).join(format!("{}.makine", dosya.sha256));
+        assert!(inen.exists(), ".makine indirme dosyası önbellek olarak bırakılmamış");
+
+        // İndirilen paketi kendi kodumuzla çöz, referans al: her dosya birebir kurulmuş olmalı.
+        let referans = t.path().join("referans");
+        fs::create_dir_all(&referans).unwrap();
+        let mkpk = fs::read(&inen).unwrap();
+        let anahtar = if mkpk.get(4) == Some(&1) { Some(makine::gercek_anahtar().unwrap()) } else { None };
+        let ham = makine::mkpk_coz(&mkpk, anahtar.as_ref()).unwrap();
+        let tar_bayt = makine::zstd_coze(&ham).unwrap();
+        assert!(makine::tar_ac(&tar_bayt, &referans).unwrap() >= 1);
+
+        // Paketin bilinen içeriği: LiesofP/Content/Paks/TR_P.pak.
+        let beklenen_yol = Path::new("LiesofP").join("Content").join("Paks").join("TR_P.pak");
+        let kurulan = fs::read(oyun_klasoru.join(&beklenen_yol)).expect("TR_P.pak kurulmadı");
+        assert_eq!(kurulan, fs::read(referans.join(&beklenen_yol)).unwrap(), "TR_P.pak pakettekiyle aynı değil");
+
+        // Referanstaki tüm dosyalar oyun klasöründe birebir bulunmalı.
+        fn topla(dizin: &Path, kok: &Path, cikti: &mut Vec<PathBuf>) {
+            for girdi in fs::read_dir(dizin).unwrap() {
+                let p = girdi.unwrap().path();
+                if p.is_dir() {
+                    topla(&p, kok, cikti);
+                } else {
+                    cikti.push(p.strip_prefix(kok).unwrap().to_path_buf());
+                }
+            }
+        }
+        let mut referanstakiler = Vec::new();
+        topla(&referans, &referans, &mut referanstakiler);
+        let mut kurulanlar = Vec::new();
+        topla(&oyun_klasoru, &oyun_klasoru, &mut kurulanlar);
+        referanstakiler.sort();
+        kurulanlar.sort();
+        assert_eq!(kurulanlar, referanstakiler, "kurulan dosya listesi paketle aynı değil");
+
+        // Geçici hazırlık kalıntıları temizlenmiş olmalı: kok klasörü ve Stored zip silinir.
+        let gecici = indirilenler(&veri).join("_gecici");
+        assert!(!gecici.join("makine_lies-of-p--makine-ceviri").exists(), "geçici kok klasörü silinmemiş");
+        assert!(!gecici.join("makine_lies-of-p--makine-ceviri.zip").exists(), "geçici zip silinmemiş");
+
+        // Kaldır: oyun klasörü yeniden boş olmalı (direct tür yalnız dosya ekledi).
+        kaldir_akisi(&veri, "steam:1627720", &yama.id, None).unwrap();
+        let mut kalan = Vec::new();
+        topla(&oyun_klasoru, &oyun_klasoru, &mut kalan);
+        assert!(kalan.is_empty(), "kaldırmadan sonra dosya kaldı: {kalan:?}");
+    }
 }
