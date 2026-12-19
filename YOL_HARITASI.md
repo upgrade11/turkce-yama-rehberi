@@ -127,6 +127,7 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 3. **Katalog değişikliği** = araştırma + denetle + commit. Aday listelerine ✅ EKLENDİ işareti koymayı unutma.
 4. **Yeni özellik** = önce bu dosyaya madde ekle, sonra kodla, sonra işaretle.
 5. Detay sayfaları, kurulum akışı gibi büyük konular bitince `DEVIR.md` güncellenir.
+6. **Otomatik devir (19 Ara):** Net tanımlı bir parça bitince agent, Bionic oturum kontrolüyle sıradaki parçayı içeren hazır istemle yeni sohbeti kendisi oluşturur ve başlatır (kullanıcıya sormaz). Karar/onay gerektiren işlerde önce sorulur. Yeni sohbet bu konuşmayı görmez; hafızası `DEVIR.md` + bu dosya → belge güncellemesi atlanmaz.
 
 ---
 

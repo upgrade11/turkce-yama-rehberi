@@ -111,7 +111,9 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 2. ~~Yeni inceleme görevi~~ = Anonymous Çeviri incelemesi; **19 Ara'da rafa kaldırıldı** (özet: `C:\Users\ramaz\.lmstudio\scratchpads\ty\mitm\` + devir notu; açık soru: indirme dosyalarının kaynağı yakalanmadı).
 3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
-**Çalışma düzeni kararı (17 Ara):** Kullanıcı LM Studio'daki "Bağlam" sayacını kendisi izliyor (otomatik sıkıştırma yok; model göremez). İş bitince belgeler güncellenir, sayaç yükselirse kullanıcı yeni sohbet açar → yeni oturum bu dosyaları okuyup kaldığı yerden sürer. Kullanıcı yazılımcı değil: anlatım sade, madde madde, sonuç önce.
+**Çalışma düzeni kararı (17 Ara):** Kullanıcı LM Studio'daki "Bağlam" sayacını kendisi izliyor (otomatik sıkıştırma yok; model göremez). İş bitince belgeler güncellenir. Kullanıcı yazılımcı değil: anlatım sade, madde madde, sonuç önce.
+
+**Otomatik devir kararı (19 Ara):** Net tanımlı bir iş parçası bitince (test yeşil + belgeler güncel + commit/push tamam), agent Bionic oturum kontrolüyle (`session_control.create_session`, `--project self`) sıradaki parçayı içeren hazır istemle YENİ BİR SOHBET oluşturur ve otomatik başlatır; kullanıcıya sormaz. Karar/onay gerektiren işlerde (ödeme, silme, belirsiz tercih) önce sorulur. Yeni oturum bu sohbeti görmez: hafızası yalnızca DEVIR.md + YOL_HARITASI.md → her parça sonunda belgeleri eksiksiz güncellemek zorunlu. İlk örnek: 6f-2 bittikten sonra "6f-3: Sekiro E2E testi" oturumu açıldı (19 Ara).
 
 **Tuzaklar:** akis.rs test modülünde kendi `Ortam` struct'ı var → makine'ninki `makine::Ortam` path'iyle. winreg `#[cfg(windows)]`; testler Windows'ta çalışıyor. Gerçek paket: `veri/makine-paketler/814380.makine` (.gitignore'da).
 
