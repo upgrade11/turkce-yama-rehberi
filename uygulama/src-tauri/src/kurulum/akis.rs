@@ -746,4 +746,97 @@ mod testler {
         topla(&oyun_klasoru, &oyun_klasoru, &mut kalan);
         assert!(kalan.is_empty(), "kaldırmadan sonra dosya kaldı: {kalan:?}");
     }
+
+    /// Uçtan uca #2 (6f-3): Sekiro — script+copy türü makine çeviri yaması.
+    /// Gerçek katalog + gerçek ağ (cdn.makineceviri.org) + sahte oyun klasörü.
+    /// Katalogda 3 adım var: copy dinput8.dll, copy modengine.ini, copyDir mods.
+    /// Bu test adımların üçünü de uçtan uca doğrular: kurulum sonrası yazılmaları,
+    /// kaldırma sonrası geri alınmaları, sha önbelleğinin korunması ve _gecici temizliği.
+    #[test]
+    #[ignore = "ağ gerekir"]
+    fn gercek_sekiro_yamasi_indir_kur_kaldir() {
+        use crate::katalog::dogrulama::dogrula;
+        use super::super::indir::UreqGetirici;
+
+        // Gerçek katalogdan yamayı bul.
+        let katalog_yolu = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../katalog/katalog.json");
+        let metin = fs::read_to_string(&katalog_yolu).unwrap();
+        let dogrulanmis = dogrula(&metin).expect("katalog doğrulanamadı");
+        let yama = dogrulanmis
+            .katalog
+            .yamalar
+            .iter()
+            .find(|y| y.id == "sekiro-shadows-die-twice--makine-ceviri")
+            .expect("Sekiro makine çeviri yaması katalogda yok");
+
+        // Sahte oyun klasörü: boş. Script+copy türü yalnız dosya ekler.
+        let t = tempfile::tempdir().unwrap();
+        let veri = t.path().join("veri");
+        let oyun_klasoru = t.path().join("oyun");
+        fs::create_dir_all(&oyun_klasoru).unwrap();
+
+        let oyun = YukluOyun {
+            kimlik: "steam:814380".into(), magaza: Magaza::Steam, ad: "Sekiro".into(),
+            klasor: oyun_klasoru.to_string_lossy().into(), steam_appid: Some(814380),
+            build_id: None, epic_id: None, gog_id: None, exe_adlari: vec![],
+        };
+
+        // Kur: gerçek ağdan indir (CDN).
+        kur_akisi(&veri, &oyun, yama, &UreqGetirici, &AtomicBool::new(false), &mut |_| {}).unwrap();
+
+        // .makine indirme dosyası sha önbelleği olarak indirilenler/'de kalmalı.
+        let dosya = yama.kurulum.as_ref().and_then(|k| k.dosya.as_ref()).expect("dosya bloğu yok");
+        let inen = indirilenler(&veri).join(format!("{}.makine", dosya.sha256));
+        assert!(inen.exists(), ".makine indirme dosyası önbellek olarak bırakılmamış");
+
+        // İndirilen paketi kendi kodumuzla çöz, referans al: her dosya birebir kurulmuş olmalı.
+        let referans = t.path().join("referans");
+        fs::create_dir_all(&referans).unwrap();
+        let mkpk = fs::read(&inen).unwrap();
+        let anahtar = if mkpk.get(4) == Some(&1) { Some(makine::gercek_anahtar().unwrap()) } else { None };
+        let ham = makine::mkpk_coz(&mkpk, anahtar.as_ref()).unwrap();
+        let tar_bayt = makine::zstd_coze(&ham).unwrap();
+        assert!(makine::tar_ac(&tar_bayt, &referans).unwrap() >= 1);
+
+        // Katalogdaki üç adımın hedefleri: dinput8.dll, modengine.ini ve mods/ (içeriğiyle).
+        for ad in ["dinput8.dll", "modengine.ini"] {
+            let kurulan = fs::read(oyun_klasoru.join(ad)).unwrap_or_else(|e| panic!("{ad} kurulmadı: {e}"));
+            assert_eq!(kurulan, fs::read(referans.join(ad)).unwrap(), "{ad} pakettekiyle aynı değil");
+        }
+        let mods = oyun_klasoru.join("mods");
+        assert!(mods.is_dir(), "mods/ klasörü kurulmamış");
+
+        // Referanstaki tüm dosyalar (mods/ içeriği dahil) oyun klasöründe birebir bulunmalı.
+        fn topla(dizin: &Path, kok: &Path, cikti: &mut Vec<PathBuf>) {
+            for girdi in fs::read_dir(dizin).unwrap() {
+                let p = girdi.unwrap().path();
+                if p.is_dir() {
+                    topla(&p, kok, cikti);
+                } else {
+                    cikti.push(p.strip_prefix(kok).unwrap().to_path_buf());
+                }
+            }
+        }
+        let mut referanstakiler = Vec::new();
+        topla(&referans, &referans, &mut referanstakiler);
+        let mut kurulanlar = Vec::new();
+        topla(&oyun_klasoru, &oyun_klasoru, &mut kurulanlar);
+        referanstakiler.sort();
+        kurulanlar.sort();
+        assert_eq!(kurulanlar, referanstakiler, "kurulan dosya listesi paketle aynı değil");
+
+        // Geçici hazırlık kalıntıları temizlenmiş olmalı: kok klasörü ve Stored zip silinir.
+        let gecici = indirilenler(&veri).join("_gecici");
+        assert!(!gecici.join("makine_sekiro-shadows-die-twice--makine-ceviri").exists(), "geçici kok klasörü silinmemiş");
+        assert!(!gecici.join("makine_sekiro-shadows-die-twice--makine-ceviri.zip").exists(), "geçici zip silinmemiş");
+
+        // Kaldır: oyun klasörü yeniden boş olmalı (script+copy türü yalnız dosya ekledi).
+        kaldir_akisi(&veri, "steam:814380", &yama.id, None).unwrap();
+        let mut kalan = Vec::new();
+        topla(&oyun_klasoru, &oyun_klasoru, &mut kalan);
+        assert!(kalan.is_empty(), "kaldırmadan sonra dosya kaldı: {kalan:?}");
+
+        // sha önbelleği kaldırma sonrası da korunmalı.
+        assert!(inen.exists(), ".makine indirme dosyası kaldırmadan sonra silinmiş");
+    }
 }
