@@ -1,6 +1,6 @@
 # YOL HARİTASI — Türkçe Yama Rehberi
 
-Güncelleme: 16 Aralık 2026 · Bu dosya **tek rehberdir**: ne yapıldı, ne yapılacak, hangi iş hangi dosyada.
+Güncelleme: 19 Aralık 2026 (gece) · Bu dosya **tek rehberdir**: ne yapıldı, ne yapılacak, hangi iş hangi dosyada.
 Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
 
 ---
@@ -113,6 +113,11 @@ Yeni bir oturum/AI başlarsa önce `DEVIR.md`, sonra bu dosyayı okusun.
   - [ ] **6f-4:** E2E testi #3 — Kena (overlay türü) + üç testin birlikte `cargo test --lib` yeşilliği.
   - [ ] **6f-5:** Belgeler güncellenir, commit+push (onayla).
 - [x] **6g — Arayüz: kurulularda yöntem rozeti:** "Kurulu Yamalar" listesinde ekip adının yanına ⚙/✍ yöntemi etiketi ekle. ✅ 17 Ara: `kurulu.ts`'e `yontem` alanı (kartsız kayıt = "bilinmiyor"), `KuruluYamalar.tsx`'te `YontemRozeti`; testler yeşil (42 geçti).
+
+#### Gece zinciri (19 Ara gece — kullanıcı onayı)
+Kullanıcı uyurken parçalar sırayla bitecek şekilde otomatik devir kuruldu. Zincir: **6f-3 (Sekiro) → 6f-4 (Kena + üç testin birlikte yeşilliği) → 6f-5 (belge+push) → v0.5.0 taslak release**. Her parça: iş → test yeşil → belgeler güncel → commit+push (genel onay var) → sıradaki parçayı içeren hazır istemle yeni sohbet oluştur. Bir parça takılırsa DEVIR.md'ye "BURADA KALDIM" notu yazılır ve zincir durur.
+- [ ] **v0.5.0 taslak release:** sürüm 0.4.0→0.5.0 (Cargo.toml, tauri.conf.json, package.json, surum.txt) → QC → `npm run tauri build` → GitHub Releases'a **DRAFT** olarak yükle (kullanıcı "yayınla" demeden halka açık olmaz). Asset ASCII ad: `Turkce_Yama_Rehberi_0.5.0_x64-setup.exe`. Detay: DEVIR.md §9.
+- Not: 4b (eşlikçi başlatıcı) ve Anonymous Çeviri incelemesi bu zincirde bilinçli olarak YOK; gerekçe ve Türkçe Oyna/GTA6 bulguları DEVIR.md §9'da.
 
 (Kullanıcı kararı 17 Ara: ekiple iletişim adımı kaldırıldı; lisans sorusu gerekirse kendi paketleme aşamasında gündeme gelir.)
 
