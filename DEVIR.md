@@ -77,7 +77,7 @@ Kullanıcı verisi: `%APPDATA%\tr.yama.rehber` (yedekler, `kurulumlar.json`, gü
 ## 8) Dosyaları taşırken
 Proje belgeleri, tasarım ve devir notları GitHub deposunda; depoyu kopyalamak yeterli. Depoda olmayanlar: `node_modules`, `target`, `dist` (yeniden üretilir) ve kullanıcı verisi.
 
-## 9) Faz 6 Makine Çeviri — güncel durum (19 Ara gece: 6f-4 Kena TAMAM, beş ağ testi birlikte yeşil; sıradaki 6f-5 belge+push → v0.5.0 taslak release)
+## 9) Faz 6 Makine Çeviri — güncel durum (19 Ara gece: 6f TAMAM — 6f-5 belge+push bitti; sıradaki: v0.5.0 taslak release)
 Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Python prototip: `katalog/makine_ac.py`.
 
 **Tamamlananlar:** 6a format çözümü, 6b indirme aracı, 6c Python prototipi (commit'li: `5090d0d`, `6d36454`, `0843930`).
@@ -93,6 +93,8 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 - Yeni test: `makine_paketi_kurulumu_ve_geri_almasi` (FRAME_KUCUK_TAR + delete adımı; kur/kaldır doğrulanır). installFont/copyToDesktop akis testinde KULLANILMAZ (Ortam::uret gerçek sistem dizinlerine yazar).
 
 **Push TAMAM (18 Ara):** Tüm commit'ler GitHub'da; son: `cff43eb`. Testler yeşil: 176 Rust + 42 npm, denetle 0 hata.
+
+**6f-5 TAMAM (19 Ara):** Belgeler güncellendi (bu dosya §9 + YOL_HARITASI.md §3-D 6f satırları; 6f-1..6f-4 tamam işaretli, çelişki yok). QC yeniden yeşil: `cargo test --lib` **176 geçti / 0 failed / 5 ignored**; `npm test` 42 geçti; tsc temiz; denetle.py 0 hata. Commit+push yapıldı (6f-2/3/4 commit'leri zaten push edilmişti: son kod commit'i `7acefe5`). **Faz 6 zinciri kapandı** → sıradaki parça: v0.5.0 taslak release (bkz. aşağıdaki tanım).
 
 **6f-2 TAMAM (19 Ara):** Lies of P E2E testi yazıldı ve yeşil — `akis.rs` test modülünde `gercek_lies_of_p_yamasi_indir_kur_kaldir` (#\[ignore = "ağ gerekir"]). Direct tür doğrulaması: adım listesi boş → paket tamamen zip planıyla kuruluyor; test indirme dosyasını (`indirilenler/{sha}.makine`) `makine::mkpk_coz+zstd_coze+tar_ac` ile kendi çözüp referans alıyor, TR_P.pak birebir + dosya listesi eşitliği + sha önbellek kalıcılığı + `_gecici` temizliği + kaldırma sonrası boş klasör denetleniyor. QC: `cargo test --lib` 176 geçti / 0 failed / **3 ignored**; `--ignored` ile üç ağ testi (tarama, Mafia II, Lies of P) birlikte yeşil.
 
@@ -111,7 +113,7 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
    - Bulgu: gerçek veride adım türleri yalnız copy+copyDir → test "3 kurulum türü" ile yapılacak.
    - Oyunlar: Lies of P 1627720 (direct) · Sekiro 814380 (script+copy) · Kena 1954200 (overlay). Hepsi küçük paket.
    - Kalıp: akis.rs `gercek_mafia_ii_yamasi_indir_kur_kaldir` testi (#\[ignore], gerçek ağ + sahte oyun klasörü).
-   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → 6f-4 Kena+beş testin birlikte yeşilliği ✅ (19 Ara) → **sıradaki 6f-5 belge+push** → v0.5.0 taslak release (gece zinciri, bkz. yukarı).
+   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → 6f-4 Kena+beş testin birlikte yeşilliği ✅ (19 Ara) → 6f-5 belge+push ✅ (19 Ara) → **sıradaki v0.5.0 taslak release** (gece zinciri, bkz. yukarı).
 2. ~~Yeni inceleme görevi~~ = Anonymous Çeviri incelemesi; **19 Ara'da rafa kaldırıldı** (gece zincirinde de yok) (özet: `C:\Users\ramaz\.lmstudio\scratchpads\ty\mitm\` + devir notu; açık soru: indirme dosyalarının kaynağı yakalanmadı).
 3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
