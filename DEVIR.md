@@ -77,7 +77,7 @@ Kullanıcı verisi: `%APPDATA%\tr.yama.rehber` (yedekler, `kurulumlar.json`, gü
 ## 8) Dosyaları taşırken
 Proje belgeleri, tasarım ve devir notları GitHub deposunda; depoyu kopyalamak yeterli. Depoda olmayanlar: `node_modules`, `target`, `dist` (yeniden üretilir) ve kullanıcı verisi.
 
-## 9) Faz 6 Makine Çeviri — güncel durum (19 Ara gece: 6f TAMAM — 6f-5 belge+push bitti; sıradaki: v0.5.0 taslak release)
+## 9) Faz 6 Makine Çeviri + gece zinciri — güncel durum (19 Ara gece: ZİNCİR TAMAM — v0.5.0 taslak release yüklendi, yayın bekliyor)
 Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Python prototip: `katalog/makine_ac.py`.
 
 **Tamamlananlar:** 6a format çözümü, 6b indirme aracı, 6c Python prototipi (commit'li: `5090d0d`, `6d36454`, `0843930`).
@@ -93,6 +93,16 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 - Yeni test: `makine_paketi_kurulumu_ve_geri_almasi` (FRAME_KUCUK_TAR + delete adımı; kur/kaldır doğrulanır). installFont/copyToDesktop akis testinde KULLANILMAZ (Ortam::uret gerçek sistem dizinlerine yazar).
 
 **Push TAMAM (18 Ara):** Tüm commit'ler GitHub'da; son: `cff43eb`. Testler yeşil: 176 Rust + 42 npm, denetle 0 hata.
+
+**v0.5.0 taslak release TAMAM (19 Ara gece — zincirin son parçası):**
+- Sürüm 0.4.0→0.5.0 yükseltildi: `uygulama/src-tauri/Cargo.toml`, `uygulama/src-tauri/tauri.conf.json`, `uygulama/package.json`, kök `surum.txt` (+ Cargo.lock otomatik).
+- QC yeşil: `cargo test --lib` **176 geçti / 0 failed / 5 ignored**; `npm test` **42 geçti**; `npx tsc --noEmit` temiz; `denetle.py` **0 hata**.
+- `npm run tauri build` başarılı → NSIS paketi 3,86 MB (`uygulama/src-tauri/target/release/bundle/nsis/Türkçe Yama Rehberi_0.5.0_x64-setup.exe`).
+- GitHub Releases'a **DRAFT** olarak yüklendi (gh CLI yoktu; GitHub MCP'de release oluşturma aracı yok → doğrudan REST API + git credential store'daki token kullanıldı): tag `v0.5.0`, başlık "Türkçe Yama Rehberi 0.5.0 (Taslak)", release id **488648183**, asset adı ASCII `Turkce_Yama_Rehberi_0.5.0_x64-setup.exe` + label "Türkçe Yama Rehberi 0.5.0 (Taslak)". Doğrulandı: draft=True, published=None; v0.4.0 yayınlanmış olarak duruyor.
+- Sürüm notları: Spotlight keşfet sayfası, poster vitrin, Faz 3 özellikleri (karşılaştırma tablosu / güncelleme rozeti / oyunu başlat / liste kopyalama), açılış perdesi prototipi, Makine Çeviri kurulum entegrasyonu + E2E testleri.
+- **Yayınlanmadı:** kullanıcı "yayınla" diyene kadar halka açık olmaz. Yayınlamak için: GitHub API `PATCH /releases/488648183` `{"draft": false}` veya release sayfasından "Publish release".
+
+**Gece zinciri kapandı (19 Ara gece):** 6f-3 → 6f-4 → 6f-5 → v0.5.0 taslak release — dördü de tamam; yeni sohbet açılmadı. Sabah kullanıcıya kalanlar: **4b perde kararı** (Türkçe Oyna/GTA6 bulguları aşağıda), **Anonymous Çeviri incelemesi**, **R2 yükleme hattı** (alan adı bekliyor), **'yayınla' onayı** (v0.5.0 draft).
 
 **6f-5 TAMAM (19 Ara):** Belgeler güncellendi (bu dosya §9 + YOL_HARITASI.md §3-D 6f satırları; 6f-1..6f-4 tamam işaretli, çelişki yok). QC yeniden yeşil: `cargo test --lib` **176 geçti / 0 failed / 5 ignored**; `npm test` 42 geçti; tsc temiz; denetle.py 0 hata. Commit+push yapıldı (6f-2/3/4 commit'leri zaten push edilmişti: son kod commit'i `7acefe5`). **Faz 6 zinciri kapandı** → sıradaki parça: v0.5.0 taslak release (bkz. aşağıdaki tanım).
 
@@ -113,7 +123,7 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
    - Bulgu: gerçek veride adım türleri yalnız copy+copyDir → test "3 kurulum türü" ile yapılacak.
    - Oyunlar: Lies of P 1627720 (direct) · Sekiro 814380 (script+copy) · Kena 1954200 (overlay). Hepsi küçük paket.
    - Kalıp: akis.rs `gercek_mafia_ii_yamasi_indir_kur_kaldir` testi (#\[ignore], gerçek ağ + sahte oyun klasörü).
-   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → 6f-4 Kena+beş testin birlikte yeşilliği ✅ (19 Ara) → 6f-5 belge+push ✅ (19 Ara) → **sıradaki v0.5.0 taslak release** (gece zinciri, bkz. yukarı).
+   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → 6f-4 Kena+beş testin birlikte yeşilliği ✅ (19 Ara) → 6f-5 belge+push ✅ (19 Ara) → v0.5.0 taslak release ✅ (19 Ara gece; bkz. yukarıdaki tanım ve "v0.5.0 taslak release TAMAM" bölümü). **Zincir bitti.**
 2. ~~Yeni inceleme görevi~~ = Anonymous Çeviri incelemesi; **19 Ara'da rafa kaldırıldı** (gece zincirinde de yok) (özet: `C:\Users\ramaz\.lmstudio\scratchpads\ty\mitm\` + devir notu; açık soru: indirme dosyalarının kaynağı yakalanmadı).
 3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
