@@ -77,7 +77,7 @@ Kullanıcı verisi: `%APPDATA%\tr.yama.rehber` (yedekler, `kurulumlar.json`, gü
 ## 8) Dosyaları taşırken
 Proje belgeleri, tasarım ve devir notları GitHub deposunda; depoyu kopyalamak yeterli. Depoda olmayanlar: `node_modules`, `target`, `dist` (yeniden üretilir) ve kullanıcı verisi.
 
-## 9) Faz 6 Makine Çeviri — güncel durum (18 Ara: 6d-A + 6d-B TAMAM; sıradaki 6f E2E + yeni inceleme görevi)
+## 9) Faz 6 Makine Çeviri — güncel durum (19 Ara gece: 6f-4 Kena TAMAM, beş ağ testi birlikte yeşil; sıradaki 6f-5 belge+push → v0.5.0 taslak release)
 Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Python prototip: `katalog/makine_ac.py`.
 
 **Tamamlananlar:** 6a format çözümü, 6b indirme aracı, 6c Python prototipi (commit'li: `5090d0d`, `6d36454`, `0843930`).
@@ -98,6 +98,8 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
 
 **6f-3 TAMAM (19 Ara):** Sekiro E2E testi yazıldı ve yeşil — `akis.rs` test modülünde `gercek_sekiro_yamasi_indir_kur_kaldir` (#\[ignore = "ağ gerekir"]). Script+copy türü doğrulaması: katalogdaki 3 adım (copy dinput8.dll, copy modengine.ini, copyDir mods) hedefleri kurulum sonrası birebir doğrulanıyor (paket `makine::mkpk_coz+zstd_coze+tar_ac` ile kendi çözüp referans alınıyor; dosya listesi eşitliği mods/ içeriğini de kapsıyor); kaldırma sonrası klasör yeniden boş; .makine sha önbelleği kur VE kaldırma sonrası korunuyor; `_gecici` kok+zip siliniyor. Not: paket kökü yalnız bu üç öğe (dinput8.dll, modengine.ini, mods/) — zip planı tümünü yazıyor, adımlar üstüne kopyalıyor (idempotent). QC: `cargo test --lib` 176 geçti / 0 failed / **4 ignored**; `--ignored` ile dört ağ testi (tarama, Mafia II, Lies of P, Sekiro) birlikte yeşil.
 
+**6f-4 TAMAM (19 Ara):** Kena E2E testi yazıldı ve yeşil — `akis.rs` test modülünde `gercek_kena_yamasi_indir_kur_kaldir` (#\[ignore = "ağ gerekir"]). Overlay türü doğrulaması: katalog kaydı (`kena-bridge-of-spirits--makine-ceviri`, steam_appid 1954200, ~0,1 MB) overlay + boş adım listesi olarak test içinde denetleniyor; `adimlari_calistir`'da 'overlay' => {} olduğu için paket tamamen zip planıyla yazılıyor — kurulum sonrası dosya listesi paketle birebir (indirme dosyası `makine::mkpk_coz+zstd_coze+tar_ac` ile kendi çözülüp referans alınıyor), kaldırma sonrası klasör yeniden boş; .makine sha önbelleği kur VE kaldırma sonrası korunuyor; `_gecici` kok+zip siliniyor. QC: `cargo test --lib` 176 geçti / 0 failed / **5 ignored**; `--ignored` ile beş ağ testi (tarama, Mafia II, Lies of P, Sekiro, Kena) birlikte yeşil.
+
 **6d-A + 6d-B TAMAM (18 Ara, commit `988f47b` + `cff43eb`):**
 - `katalog/makine_katalog.py`: üretim script'i. **KRİTİK BULGU: `veri/makine-api/*.json` içindeki `compressedChecksum`/`compressedSize` BAYAT** (MK1 1971870'de CDN doğruladı) → sha/boyut/url artık **manifest esas** (`veri/makine-paketler/manifest.json` güvenilir); detay JSON yalnız installMethod/steps için. Script sonunda kalıcı manifest doğrulama bloğu var (uyumsuzluk = exit 2).
 - Sonuç: **21 kurulabilir, 29 link-only, 5 katalogda eşleşmeyen** (Far Cry 6, AC Unity, AC Syndicate, Skyrim SE, BioShock Infinite). Çıktı: `katalog/makine-kurulumlar.json`.
@@ -109,7 +111,7 @@ Rehber: `YOL_HARITASI.md` §3-D. Format referansı: `veri/MAKINE_FORMAT.md`. Pyt
    - Bulgu: gerçek veride adım türleri yalnız copy+copyDir → test "3 kurulum türü" ile yapılacak.
    - Oyunlar: Lies of P 1627720 (direct) · Sekiro 814380 (script+copy) · Kena 1954200 (overlay). Hepsi küçük paket.
    - Kalıp: akis.rs `gercek_mafia_ii_yamasi_indir_kur_kaldir` testi (#\[ignore], gerçek ağ + sahte oyun klasörü).
-   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → **sıradaki 6f-4 Kena+yeşillik** → 6f-5 belge+push → v0.5.0 taslak release (gece zinciri, bkz. yukarı).
+   - Parçalar: 6f-1 plan ✅ → 6f-2 Lies of P ✅ (19 Ara) → 6f-3 Sekiro ✅ (19 Ara) → 6f-4 Kena+beş testin birlikte yeşilliği ✅ (19 Ara) → **sıradaki 6f-5 belge+push** → v0.5.0 taslak release (gece zinciri, bkz. yukarı).
 2. ~~Yeni inceleme görevi~~ = Anonymous Çeviri incelemesi; **19 Ara'da rafa kaldırıldı** (gece zincirinde de yok) (özet: `C:\Users\ramaz\.lmstudio\scratchpads\ty\mitm\` + devir notu; açık soru: indirme dosyalarının kaynağı yakalanmadı).
 3. **Faz 5 kalanı:** R2 yükleme hattı (alan adı kullanıcı alımını bekliyor).
 
